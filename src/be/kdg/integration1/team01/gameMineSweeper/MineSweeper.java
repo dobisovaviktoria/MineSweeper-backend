@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 public class MineSweeper {
 
+    // This is a test comment
     static Board board;
     static Scanner keyboard;
     public static void main(String[] args) {
