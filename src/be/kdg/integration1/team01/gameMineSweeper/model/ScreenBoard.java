@@ -2,19 +2,19 @@ package be.kdg.integration1.team01.gameMineSweeper.model;
 
 import java.util.Scanner;
 
-public class Board {
+public class ScreenBoard {
     private final Scanner keyboard;
-    private final MineSweeperGridBoard mineSweeperGridBoard;
+    private final MineSweeperBoard mineSweeperBoard;
     public static final int GRID_SIZE = 9;
     public static final int MINE_COUNT = 10;
 
-    public Board() {
+    public ScreenBoard() {
         keyboard = new Scanner(System.in);
-        mineSweeperGridBoard = new MineSweeperGridBoard(GRID_SIZE, MINE_COUNT);
+        mineSweeperBoard = new MineSweeperBoard(GRID_SIZE, MINE_COUNT);
     }
 
     public void start() {
-        while (!mineSweeperGridBoard.isWon()){
+        while (!mineSweeperBoard.isWon()){
             switchScreen(ScreenName.MainScreen);
         }
     }

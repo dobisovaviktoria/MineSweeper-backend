@@ -1,13 +1,12 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
-public class MineSweeperGridBoard {
+public class MineSweeperBoard {
     private int gridSize;
     private int mineCount;
     private int revealedCellCount;
     private Cell[][] cells;
-    private Position position;
 
-    public MineSweeperGridBoard(int gridSize, int mineCount) {
+    public MineSweeperBoard(int gridSize, int mineCount) {
         this.gridSize = gridSize;
         this.mineCount = mineCount;
     }
@@ -16,23 +15,23 @@ public class MineSweeperGridBoard {
 
     }
 
-    public boolean isInputPositionValid(Position position) {
+    public boolean isInputPositionValid(int row, int column) {
         return true;
     }
 
-    public boolean isCellRevealed(Position position) {
+    public boolean isCellRevealed(int row, int column) {
         return true;
     }
 
-    public boolean isCellMine(Position position) {
+    public boolean isCellMine(int row, int column) {
         return true;
     }
 
-    public boolean isCellFlagged(Position position) {
+    public boolean isCellFlagged(int row, int column) {
         return true;
     }
 
-    public void changeFlagCell(Position position) {
+    public void changeFlagCell(int row, int column) {
 
     }
 
