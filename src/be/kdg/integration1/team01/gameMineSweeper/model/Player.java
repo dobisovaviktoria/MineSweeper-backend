@@ -39,10 +39,6 @@ public class Player {
     }
 
     public void setScore(int score) {
-        if (score >= 0) {
             this.score = score;
-        } else {
-            System.err.println(TextConstant.SCORE_INVALID);
-        }
     }
 }

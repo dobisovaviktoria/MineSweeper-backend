@@ -1,5 +1,6 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
+import java.util.Random;
 import java.util.Scanner;
 
 public class ScreenBoard {
@@ -7,20 +8,39 @@ public class ScreenBoard {
     private final MineSweeperBoard mineSweeperBoard;
     public static final int GRID_SIZE = 9;
     public static final int MINE_COUNT = 10;
+    protected Player player;
 
     public ScreenBoard() {
         keyboard = new Scanner(System.in);
         mineSweeperBoard = new MineSweeperBoard(GRID_SIZE, MINE_COUNT);
+        player = new Player();
     }
 
     public void start() {
+        DisplayView.displayAskPlayerInformation();
+        getPlayerInformation();
+
         while (!mineSweeperBoard.isWon()){
-            switchScreen(ScreenName.MainScreen);
+        switchScreen(ScreenName.MineSweeperBoard);
         }
     }
 
     public void playGame() {
+        DisplayView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount());
+        getInputPosition();
+    }
 
+    public void getInputPosition(){
+        DisplayView.displayAskUserRowNumber();
+        int row = keyboard.nextInt();
+        DisplayView.displayAskUserColumnNumber();
+        int column = keyboard.nextInt();
+        if (mineSweeperBoard.isInputPositionValid(row,column)){
+            System.out.println("Still working on it");
+        }else {
+            DisplayView.displayInvalidPosition(GRID_SIZE);
+            getInputPosition();
+        }
     }
 
     public void switchScreen(ScreenName screenName) {
@@ -41,10 +61,11 @@ public class ScreenBoard {
                 getUserInputAndSwitchScreen();
             }
             case MineSweeperBoard -> {
-                DisplayView.displayMineSweeperBoard();
+                DisplayView.displayMineSweeperBoardTitle();
+                playGame();
             }
             case LeaderboardScreen -> {
-                DisplayView.displayLeaderBoard();
+                DisplayView.displayLeaderBoard(null);
                 getUserInputAndSwitchScreen();
             }
             case Exit -> System.exit(0);
@@ -76,8 +97,17 @@ public class ScreenBoard {
         };
     }
 
-    public boolean isInputOptionValid(int userInput, ScreenName screenName) {
+    public boolean isInputScreenOptionValid(int userInput, ScreenName screenName) {
         return true;
+    }
+
+    public void getPlayerInformation() {
+        String playerName = keyboard.nextLine();
+        if (playerName == null || playerName.isEmpty() || playerName.isBlank()) {
+            Random random = new Random();
+            playerName = TextConstant.DEFAULT_PLAYER_NAME + random.nextInt(1000);
+        }
+        player.setName(playerName);
     }
 }
 

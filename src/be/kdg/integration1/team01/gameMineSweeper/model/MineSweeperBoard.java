@@ -6,20 +6,33 @@ public class MineSweeperBoard {
     private int revealedCellCount;
     private Cell[][] cells;
 
-    private Player player;
-
     public MineSweeperBoard(int gridSize, int mineCount) {
         this.gridSize = gridSize;
         this.mineCount = mineCount;
+        initMineSweeperGridBoard();
     }
 
     public void initMineSweeperGridBoard() {
 
-        player = new Player();
+        /*
+         * Declaration of empty cells based on GRID SIZE
+         * */
+        cells = new Cell[gridSize][gridSize];
+
+        /*
+         * Declaration of empty inner cells
+         * */
+        for (int row = 0; row < gridSize; row++) {
+            for (int column = 0; column < gridSize; column++) {
+                cells[row][column] = new Cell();
+            }
+        }
     }
 
     public boolean isInputPositionValid(int row, int column) {
-        return true;
+        if (row > 0 && row <= gridSize && column > 0 && column <= gridSize)
+            return true;
+        return false;
     }
 
     public boolean isCellRevealed(int row, int column) {
@@ -48,6 +61,18 @@ public class MineSweeperBoard {
 
     public void revealAllNeighbours() {
 
+    }
+
+    public Cell[][] getCells() {
+        return cells;
+    }
+
+    public int getRevealedCellCount() {
+        return revealedCellCount;
+    }
+
+    private int positionToListIndex(int value){
+        return value - 1;
     }
 }
 

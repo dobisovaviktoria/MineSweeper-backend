@@ -1,12 +1,14 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
 public final class DisplayView {
-    public static void displayLeaderBoard() {
+    public static void displayLeaderBoard(Player[] players ) {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 
-        System.out.println("10/11/2023 Score: 10 ");
-        System.out.println("10/11/2023 Score: 10 ");
-        System.out.println("10/11/2023 Score: 10 ");
+        System.out.println("Player 10/11/2023 Score: 10 ");
+        System.out.println("Player 10/11/2023 Score: 10 ");
+        System.out.println("Player 10/11/2023 Score: 10 ");
+
+        System.out.println();
 
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
         System.out.println(TextConstant.EXIT_OPTION);
@@ -22,6 +24,8 @@ public final class DisplayView {
                 "or detonate naval mines. Using various mechanisms \n" +
                 "intended to counter the threat posed by naval mines, \n" +
                 "minesweepers keep waterways clear for safe shipping.");
+
+        System.out.println();
 
         System.out.println(TextConstant.RULES_PAGE_OPTION);
         System.out.println(TextConstant.HELP_PAGE_OPTION);
@@ -48,6 +52,8 @@ public final class DisplayView {
                 "7. If you open all of the safe squares and avoid detonating any mines, you \n" +
                 "win the game.");
 
+        System.out.println();
+
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
         System.out.println(TextConstant.EXIT_OPTION);
 
@@ -70,21 +76,26 @@ public final class DisplayView {
                 "7. If you open all of the safe squares and avoid detonating any mines, you \n" +
                 "win the game.");
 
+        System.out.println();
+
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
         System.out.println(TextConstant.EXIT_OPTION);
 
         displayAskUserEnterOption();
     }
 
-    public static void displayMineSweeperBoard() {
+    public static void displayMineSweeperBoardTitle() {
         displayScreenTitle(TextConstant.MINESWEEPER_GAME_BOARD_SCREEN_TITLE);
     }
 
     public static void displayScreenTitle(String title) {
+        System.out.println();
         System.out.println(title);
+        System.out.println();
     }
 
     public static void displayAskUserEnterOption() {
+        System.out.println();
         System.out.println(TextConstant.ENTER_NUMBER_OF_OPTION);
     }
 
@@ -96,9 +107,50 @@ public final class DisplayView {
         System.out.println(TextConstant.INVALID_COMMAND);
     }
 
-    public static void displayMineSweeperBoard(Cell[][] cells) {
-        System.out.println("1 2 3 4 5 6 7 8 9");
-        System.out.println("? ? ? ? ? ? ? ? ?");
+    public static void displayInvalidPosition(int gridSize) {
+        System.out.printf(TextConstant.INVALID_ROW_COLUMN_NUMBER,gridSize);
+    }
+
+    public static void displayMineSweeperBoard(Cell[][] cells, int mineCount, int revealCount) {
+
+        /*
+         * Get grid size from cells.length
+         * */
+        int gridSize = cells.length;
+
+        /*
+         * Print numbers at the top
+         * */
+        System.out.printf("%-3s"," ");
+        for (int number = 0; number < gridSize; number++) {
+            System.out.printf("%-5s", number + 1);
+        }
+        System.out.println();
+
+        /*
+         * Print cells value
+         * */
+        for (int row = 0; row < gridSize; row++) {
+            System.out.printf("%-3s", row + 1);
+            for (int column = 0; column < gridSize; column++) {
+                System.out.printf("%-5s", cells[row][column]);
+            }
+            System.out.println();
+        }
+
+        for (int i = 0; i < gridSize; i++) {
+            System.out.printf("%-5s","-");
+        }
+
+        System.out.println();
+
+        displayMineAndRevealCount(mineCount, revealCount, gridSize * gridSize);
+
+        for (int i = 0; i < gridSize; i++) {
+            System.out.printf("%-5s","-");
+        }
+
+        System.out.println();
     }
 
     public static void displayAskUserRowNumber() {
@@ -111,6 +163,12 @@ public final class DisplayView {
 
     public static void displayMineAndRevealCount(int mineCount, int revealCount, int gridSize) {
         System.out.printf(TextConstant.MINE_AND_REVEAL_COUNT, mineCount, revealCount, gridSize);
+    }
+
+    public static void displayAskPlayerInformation() {
+        displayScreenTitle(TextConstant.MINESWEEPER_GAME_TITLE);
+        System.out.println(TextConstant.PLAYER_INFORMATION_SUB_TITLE);
+        System.out.println(TextConstant.ENTER_NAME);
     }
 }
 

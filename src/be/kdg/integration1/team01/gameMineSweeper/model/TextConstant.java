@@ -15,10 +15,14 @@ public final class TextConstant {
     public static final String LEADERBOARD_SCREEN_TITLE = "Leaderboard";
     public static final String RULES_SCREEN_TITLE = "RULES";
     public static final String HELP_SCREEN_TITLE = "Help";
-    public static final String MINESWEEPER_GAME_BOARD_SCREEN_TITLE = "Mine sweeper game";
-    public static final String INVALID_COMMAND = "Invalid command! please enter a valid option.";
-    public static final String MINE_AND_REVEAL_COUNT = "Mine: %s - Revealed Cells: %s of %s \n";
+    public static final String MINESWEEPER_GAME_BOARD_SCREEN_TITLE = "Mine Sweeper Game";
+    public static final String INVALID_COMMAND = "Invalid option! please enter a valid option.";
+    public static final String INVALID_ROW_COLUMN_NUMBER = "Invalid row or column number!\n please enter a valid row and column between 1 and %s\n.";
+    public static final String MINE_AND_REVEAL_COUNT = "Mine: %-14s Revealed Cells: %s of %s \n";
     public static final String NAME_INVALID = "Name is invalid";
-    public static final String SCORE_INVALID = "Score is invalid";
+    public static final String MINESWEEPER_GAME_TITLE = "Mine Sweeper Game";
+    public static final String PLAYER_INFORMATION_SUB_TITLE = "Player Information";
+    public static final String ENTER_NAME = "Please enter your name: ";
+    public static final String DEFAULT_PLAYER_NAME = "Player ";
 }
 
