@@ -18,5 +18,7 @@ public final class TextConstant {
     public static final String MINESWEEPER_GAME_BOARD_SCREEN_TITLE = "Mine sweeper game";
     public static final String INVALID_COMMAND = "Invalid command! please enter a valid option.";
     public static final String MINE_AND_REVEAL_COUNT = "Mine: %s - Revealed Cells: %s of %s \n";
+    public static final String NAME_INVALID = "Name is invalid";
+    public static final String SCORE_INVALID = "Score is invalid";
 }
 

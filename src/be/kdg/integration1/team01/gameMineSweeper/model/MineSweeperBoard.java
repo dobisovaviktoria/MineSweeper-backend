@@ -6,6 +6,8 @@ public class MineSweeperBoard {
     private int revealedCellCount;
     private Cell[][] cells;
 
+    private Player player;
+
     public MineSweeperBoard(int gridSize, int mineCount) {
         this.gridSize = gridSize;
         this.mineCount = mineCount;
@@ -13,6 +15,7 @@ public class MineSweeperBoard {
 
     public void initMineSweeperGridBoard() {
 
+        player = new Player();
     }
 
     public boolean isInputPositionValid(int row, int column) {
