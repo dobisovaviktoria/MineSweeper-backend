@@ -13,4 +13,4 @@ CREATE TABLE INT_leaderboard(
     score int not null ,
     scoreTime timestamp not null ,
 
-)
+);
