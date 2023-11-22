@@ -10,6 +10,10 @@ public class Cell {
         isRevealed = true;
     }
 
+    public boolean getRevealed() {
+        return isRevealed;
+    }
+
     public void setMineCell() {
         isMine = true;
     }
@@ -18,19 +22,19 @@ public class Cell {
         neighbours++;
     }
 
-    public boolean getIsMine() {
+    public boolean getMine() {
         return isMine;
     }
 
-    public void toggleIsFlagged() {
+    public void toggleFlagged() {
         isFlagged = !isFlagged;
     }
 
-    public boolean getIsFlagged() {
+    public boolean getFlagged() {
         return isFlagged;
     }
 
-    public void setIsFlagged(boolean flagged) {
+    public void setFlagged(boolean flagged) {
         isFlagged = flagged;
     }
 
