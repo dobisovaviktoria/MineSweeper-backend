@@ -17,7 +17,7 @@ public final class TextConstant {
     public static final String HELP_SCREEN_TITLE = "Help";
     public static final String MINESWEEPER_GAME_BOARD_SCREEN_TITLE = "Mine Sweeper Game";
     public static final String INVALID_COMMAND = "Invalid option! please enter a valid option.";
-    public static final String INVALID_ROW_COLUMN_NUMBER = "Invalid row or column number!\n please enter a valid row and column between 1 and %s\n.";
+    public static final String INVALID_ROW_COLUMN_NUMBER = "Invalid row or column number!\nPlease enter a valid row and column between 1 and %s\n";
     public static final String MINE_AND_REVEAL_COUNT = "Mine: %-14s Revealed Cells: %s of %s \n";
     public static final String NAME_INVALID = "Name is invalid";
     public static final String MINESWEEPER_GAME_TITLE = "Mine Sweeper Game";

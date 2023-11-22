@@ -21,7 +21,7 @@ public class ScreenBoard {
         getPlayerInformation();
 
         while (!mineSweeperBoard.isWon()){
-        switchScreen(ScreenName.MineSweeperBoard);
+        switchScreen(ScreenName.MainScreen);
         }
     }
 
