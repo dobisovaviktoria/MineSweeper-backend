@@ -20,8 +20,8 @@ public class ScreenBoard {
         DisplayView.displayAskPlayerInformation();
         getPlayerInformation();
 
-        while (!mineSweeperBoard.isWon()){
-        switchScreen(ScreenName.MainScreen);
+        while (!mineSweeperBoard.isWon()) {
+            switchScreen(ScreenName.MainScreen);
         }
     }
 
@@ -30,14 +30,14 @@ public class ScreenBoard {
         getInputPosition();
     }
 
-    public void getInputPosition(){
+    public void getInputPosition() {
         DisplayView.displayAskUserRowNumber();
         int row = keyboard.nextInt();
         DisplayView.displayAskUserColumnNumber();
         int column = keyboard.nextInt();
-        if (mineSweeperBoard.isInputPositionValid(row,column)){
+        if (mineSweeperBoard.isInputPositionValid(row, column)) {
             System.out.println("Still working on it");
-        }else {
+        } else {
             DisplayView.displayInvalidPosition(GRID_SIZE);
             getInputPosition();
         }
@@ -47,7 +47,7 @@ public class ScreenBoard {
         ScreenName tempScreenName;
         switch (screenName) {
             case MainScreen -> {
-                DisplayView.displayMainScreen();
+                DisplayView.displayMainScreen(player);
                 int input = keyboard.nextInt();
                 tempScreenName = convertMainScreenNumberToName(input);
                 switchScreen(tempScreenName);
@@ -95,10 +95,6 @@ public class ScreenBoard {
             case 0 -> ScreenName.Exit;
             default -> ScreenName.MainScreen;
         };
-    }
-
-    public boolean isInputScreenOptionValid(int userInput, ScreenName screenName) {
-        return true;
     }
 
     public void getPlayerInformation() {

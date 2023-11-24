@@ -24,5 +24,6 @@ public final class TextConstant {
     public static final String PLAYER_INFORMATION_SUB_TITLE = "Player Information";
     public static final String ENTER_NAME = "Please enter your name: ";
     public static final String DEFAULT_PLAYER_NAME = "Player ";
+    public static final String OPTIONS = "The options:";
 }
 

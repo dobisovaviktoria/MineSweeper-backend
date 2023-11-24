@@ -1,7 +1,7 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
 public final class DisplayView {
-    public static void displayLeaderBoard(Player[] players ) {
+    public static void displayLeaderBoard(Player[] players) {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 
         System.out.println("Player 10/11/2023 Score: 10 ");
@@ -9,6 +9,7 @@ public final class DisplayView {
         System.out.println("Player 10/11/2023 Score: 10 ");
 
         System.out.println();
+        System.out.println(TextConstant.OPTIONS);
 
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
         System.out.println(TextConstant.EXIT_OPTION);
@@ -16,8 +17,8 @@ public final class DisplayView {
         displayAskUserEnterOption();
     }
 
-    public static void displayMainScreen() {
-        displayScreenTitle(TextConstant.MAIN_SCREEN_TITLE);
+    public static void displayMainScreen(Player player) {
+        displayScreenTitle(TextConstant.MAIN_SCREEN_TITLE,player.getName());
 
         System.out.println("Team 1 is developing mine sweeper ASCII game.\n" +
                 "A minesweeper is a small warship designed to remove \n" +
@@ -26,6 +27,7 @@ public final class DisplayView {
                 "minesweepers keep waterways clear for safe shipping.");
 
         System.out.println();
+        System.out.println(TextConstant.OPTIONS);
 
         System.out.println(TextConstant.RULES_PAGE_OPTION);
         System.out.println(TextConstant.HELP_PAGE_OPTION);
@@ -53,6 +55,7 @@ public final class DisplayView {
                 "win the game.");
 
         System.out.println();
+        System.out.println(TextConstant.OPTIONS);
 
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
         System.out.println(TextConstant.EXIT_OPTION);
@@ -77,6 +80,7 @@ public final class DisplayView {
                 "win the game.");
 
         System.out.println();
+        System.out.println(TextConstant.OPTIONS);
 
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
         System.out.println(TextConstant.EXIT_OPTION);
@@ -89,8 +93,12 @@ public final class DisplayView {
     }
 
     public static void displayScreenTitle(String title) {
+        displayScreenTitle(title, "");
+    }
+
+    public static void displayScreenTitle(String title, String playerName) {
         System.out.println();
-        System.out.println(title);
+        System.out.printf("%s %s\n", title, playerName);
         System.out.println();
     }
 
@@ -108,7 +116,7 @@ public final class DisplayView {
     }
 
     public static void displayInvalidPosition(int gridSize) {
-        System.out.printf(TextConstant.INVALID_ROW_COLUMN_NUMBER,gridSize);
+        System.out.printf(TextConstant.INVALID_ROW_COLUMN_NUMBER, gridSize);
     }
 
     public static void displayMineSweeperBoard(Cell[][] cells, int mineCount, int revealCount) {
@@ -121,7 +129,7 @@ public final class DisplayView {
         /*
          * Print numbers at the top
          * */
-        System.out.printf("%-3s"," ");
+        System.out.printf("%-3s", " ");
         for (int number = 0; number < gridSize; number++) {
             System.out.printf("%-5s", number + 1);
         }
@@ -139,7 +147,7 @@ public final class DisplayView {
         }
 
         for (int i = 0; i < gridSize; i++) {
-            System.out.printf("%-5s","-");
+            System.out.printf("%-5s", "-");
         }
 
         System.out.println();
@@ -147,7 +155,7 @@ public final class DisplayView {
         displayMineAndRevealCount(mineCount, revealCount, gridSize * gridSize);
 
         for (int i = 0; i < gridSize; i++) {
-            System.out.printf("%-5s","-");
+            System.out.printf("%-5s", "-");
         }
 
         System.out.println();
