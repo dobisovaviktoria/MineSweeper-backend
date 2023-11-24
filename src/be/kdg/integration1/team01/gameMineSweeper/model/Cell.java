@@ -6,6 +6,9 @@ public class Cell {
     private boolean isFlagged;
     private int neighbours;
 
+    /**
+    * Changing the status of isRevealed to true
+    */
     public void reveal() {
         isRevealed = true;
     }
@@ -26,6 +29,11 @@ public class Cell {
         return isMine;
     }
 
+    /**
+    * Toggle the value of isFlagged
+    * If the value is true then change it to false
+    * If the value is false then change it to true
+    */
     public void toggleFlagged() {
         isFlagged = !isFlagged;
     }
@@ -42,6 +50,11 @@ public class Cell {
         return neighbours;
     }
 
+    /**
+     * toString to return the value of the cell.
+     * If isRevealed -> if isMine then return * else if neighbours > 0 return neighbours else return " "
+     * If not isRevealed -> if isFlagged then return F else return ?
+     */
     @Override
     public String toString() {
         return "?";

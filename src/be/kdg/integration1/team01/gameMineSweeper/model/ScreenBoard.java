@@ -3,6 +3,9 @@ package be.kdg.integration1.team01.gameMineSweeper.model;
 import java.util.Random;
 import java.util.Scanner;
 
+/**
+ * The type Screen board.
+ */
 public class ScreenBoard {
     private final Scanner keyboard;
     private final MineSweeperBoard mineSweeperBoard;
@@ -10,12 +13,19 @@ public class ScreenBoard {
     public static final int MINE_COUNT = 10;
     protected Player player;
 
+    /**
+     * Instantiates a new Screen board - constructor.
+     */
     public ScreenBoard() {
         keyboard = new Scanner(System.in);
         mineSweeperBoard = new MineSweeperBoard(GRID_SIZE, MINE_COUNT);
         player = new Player();
     }
 
+    /**
+     * Start.
+     * The screens of the game are starting from here
+     */
     public void start() {
         DisplayView.displayAskPlayerInformation();
         getPlayerInformation();
@@ -25,16 +35,32 @@ public class ScreenBoard {
         }
     }
 
+    /**
+     * Play game.
+     * When the user choose Game board screen
+     * then the game start from here
+     * and display the game board
+     */
     public void playGame() {
         DisplayView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount());
         getInputPosition();
     }
 
+    /**
+     * Gets input position.
+     * Asking player to enter row and column number
+     * then validate the input within the range of the board
+     */
     public void getInputPosition() {
+        // Ask player for row number
         DisplayView.displayAskUserRowNumber();
         int row = keyboard.nextInt();
+
+        // Ask player for column number
         DisplayView.displayAskUserColumnNumber();
         int column = keyboard.nextInt();
+
+        // Check if the values with the range of the board
         if (mineSweeperBoard.isInputPositionValid(row, column)) {
             System.out.println("Still working on it");
         } else {
@@ -43,6 +69,13 @@ public class ScreenBoard {
         }
     }
 
+    /**
+     * Switch screen.
+     * This method filters the screen and display
+     * the one that player chose.
+     *
+     * @param screenName the screen name
+     */
     public void switchScreen(ScreenName screenName) {
         ScreenName tempScreenName;
         switch (screenName) {
@@ -97,6 +130,11 @@ public class ScreenBoard {
         };
     }
 
+    /**
+     * Gets player information.
+     * Get the input information from the player
+     * If the input is empty then generate a name
+     */
     public void getPlayerInformation() {
         String playerName = keyboard.nextLine();
         if (playerName == null || playerName.isEmpty() || playerName.isBlank()) {
