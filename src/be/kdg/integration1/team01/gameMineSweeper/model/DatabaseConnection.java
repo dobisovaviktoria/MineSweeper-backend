@@ -7,21 +7,26 @@ import java.sql.SQLException;
 /**
  * java connection to database.
  */
-public class DatabaseConnection { public static void main(String[] args) {
+public class DatabaseConnection {
         // JDBC URL, username, and password of PostgreSQL server
-        String url = "jdbc:postgresql://localhost:5432/ascii01";
-        String user = "postgres";
-        String password = "Student_1234";
+       private static final String url = "jdbc:postgresql://localhost:5432/ascii01";
+       private static final String user = "postgres";
+       private static final String password = "Student_1234";
 
         // Load PostgreSQL JDBC Driver
-        try {
-            Class.forName("org.postgresql.Driver");
-        } catch (ClassNotFoundException e) {
-            e.printStackTrace();
-        }
-
+       static {
+           try {
+                Class.forName("org.postgresql.Driver");
+            } catch (ClassNotFoundException e) {
+                e.printStackTrace();
+            }
+    }
         // Establish a connection
-        try (Connection connection = DriverManager.getConnection(url, user, password)) {
+        public static Connection getConnection() throws SQLException{
+            return DriverManager.getConnection(url,user,password);
+        }
+    public static void main(String[] args) {
+        try (Connection connection = getConnection()) {
             if (connection != null) {
                 System.out.println("Connected to the PostgreSQL server successfully.");
             }
@@ -29,4 +34,6 @@ public class DatabaseConnection { public static void main(String[] args) {
             e.printStackTrace();
         }
     }
+
+
 }

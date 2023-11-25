@@ -11,3 +11,5 @@ CREATE TABLE INT_leaderboard (
     score_time timestamp default current_timestamp not null,
     minesweeper_board_dimension varchar(20)
 );
+
+select * from INT_leaderboard;

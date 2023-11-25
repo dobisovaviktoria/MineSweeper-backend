@@ -9,9 +9,10 @@ public class Player {
 
     }
 
-    public Player(String id, String name) {
+    public Player(String id, String name , int score) {
         this.id = id;
         setName(name);
+        this.score = score;
     }
 
     public String getId() {
