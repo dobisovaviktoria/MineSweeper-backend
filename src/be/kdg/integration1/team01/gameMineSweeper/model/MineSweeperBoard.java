@@ -43,6 +43,7 @@ public class MineSweeperBoard {
                 cells[row][column] = new Cell();
             }
         }
+        addMines(cells);
     }
 
     /**
@@ -123,8 +124,22 @@ public class MineSweeperBoard {
      */
     public void addMines(Cell[][] cells) {
         Random random = new Random();
+        int[] alreadyPicked = new int[mineCount];
+        boolean alreadyInArray = false;
         for (int number = 0; number < mineCount; number++) {
-            cells[random.nextInt(gridSize)][random.nextInt(gridSize)].setMineCell();
+            int whichCell = random.nextInt(1, gridSize*gridSize);
+            for (int element = 0; element < alreadyPicked.length; element++) {
+                if (whichCell == alreadyPicked[element]){
+                    alreadyInArray = true;
+                    break;
+                }
+            }
+            if (!alreadyInArray){
+                cells[whichCell/gridSize][whichCell%gridSize].setMineCell();
+                alreadyPicked[number] = whichCell;
+            } else {
+                number--;
+            }
         }
     }
 
