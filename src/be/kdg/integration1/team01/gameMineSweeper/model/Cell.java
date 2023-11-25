@@ -52,12 +52,28 @@ public class Cell {
 
     /**
      * toString to return the value of the cell.
-     * If isRevealed -> if isMine then return * else if neighbours > 0 return neighbours else return " "
+     * If isRevealed -> if isMine then return M else if neighbours > 0 return neighbours else return " "
      * If not isRevealed -> if isFlagged then return F else return ?
      */
     @Override
     public String toString() {
-        return "?";
+        if (isRevealed){
+            if (isMine){
+                return "M";
+            } else if (neighbours > 0) {
+                return "" + neighbours;
+            } else {
+                return " ";
+        }
+        }
+        else {
+            if (isFlagged){
+                return "F";
+            }
+            else {
+                return "?";
+            }
+        }
     }
 }
 

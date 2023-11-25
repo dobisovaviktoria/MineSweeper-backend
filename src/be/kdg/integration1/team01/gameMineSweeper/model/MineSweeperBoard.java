@@ -1,5 +1,7 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
+import java.util.Random;
+
 /**
  * The type Mine sweeper board.
  */
@@ -120,7 +122,10 @@ public class MineSweeperBoard {
      * @param cells the cells
      */
     public void addMines(Cell[][] cells) {
-
+        Random random = new Random();
+        for (int number = 0; number < mineCount; number++) {
+            cells[random.nextInt(gridSize)][random.nextInt(gridSize)].setMineCell();
+        }
     }
 
     /**
