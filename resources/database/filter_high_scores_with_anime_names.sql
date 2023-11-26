@@ -1,5 +1,5 @@
 -- insert this dummy data into the data bank
--- Natsu will always have top high score
+-- Natsu will always have the top high score
 insert into INT_leaderboard (player_name, score) values ('Natsu',200);
 insert into INT_leaderboard (player_name, score) values
      ('Naruto Uzumaki',     floor(random() * 200) + 1),
