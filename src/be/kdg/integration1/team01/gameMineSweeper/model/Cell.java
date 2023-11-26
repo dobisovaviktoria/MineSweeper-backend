@@ -1,7 +1,7 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
 public class Cell {
-    private boolean isRevealed = true;
+    private boolean isRevealed;
     private boolean isMine;
     private boolean isFlagged;
     private int neighbours;
@@ -48,6 +48,10 @@ public class Cell {
 
     public int getNeighbours() {
         return neighbours;
+    }
+
+    public void setNeighbours(int neighbours) {
+        this.neighbours = neighbours;
     }
 
     /**
