@@ -60,9 +60,14 @@ public class ScreenBoard {
         DisplayView.displayAskUserColumnNumber();
         int column = keyboard.nextInt();
 
-        // Check if the values with the range of the board
+        /* Check if the values with the range of the board
+        * if they are, the cell gets revealed
+        * if not, asks for input once again
+         */
         if (mineSweeperBoard.isInputPositionValid(row, column)) {
-            System.out.println("Still working on it");
+            Cell[][] cells = mineSweeperBoard.getCells();
+            cells[row-1][column-1].reveal();
+            playGame();
         } else {
             DisplayView.displayInvalidPosition(GRID_SIZE);
             getInputPosition();

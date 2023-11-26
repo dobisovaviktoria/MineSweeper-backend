@@ -44,6 +44,7 @@ public class MineSweeperBoard {
             }
         }
         addMines(cells);
+        addNeighbours(cells);
     }
 
     /**
@@ -144,15 +145,30 @@ public class MineSweeperBoard {
     }
 
     /**
-     * Add mine and neighbours.
-     * 1. Checking if the cells[row][column]
-     *      is not mine then add mine.
-     *
-     * @param row    the row
-     * @param column the column
+     * Add neighbours.
+     * Check all neighbours of the cell
+     * and returns the number of neighbours containing a mine
      */
-    public void addMineAndNeighbours(int row, int column){
-
+    public void addNeighbours(Cell[][] cells){
+        for (int row = 0; row < gridSize; row++) {
+            for (int column = 0; column < gridSize; column++) {
+                int numberOfNeighbours = 0;
+                if (cells[row][column].getMine()){
+                    cells[row][column].setNeighbours(-1);
+                }else {
+                    for (int x = -1; x <= 1; x++) {
+                        for (int y = -1; y <= 1; y++) {
+                            if (row+x >= 0 && column+y >= 0 && row+x < gridSize && column+y < gridSize){
+                                if(cells[row+x][column+y].getMine()){
+                                    numberOfNeighbours++;
+                            }
+                            }
+                        }
+                    }
+                    cells[row][column].setNeighbours(numberOfNeighbours);
+                }
+            }
+        }
     }
 
     /**
@@ -189,6 +205,10 @@ public class MineSweeperBoard {
      */
     public int getRevealedCellCount() {
         return revealedCellCount;
+    }
+
+    public void setRevealedCellCount(int revealedCellCount) {
+        this.revealedCellCount = revealedCellCount;
     }
 
     /**
