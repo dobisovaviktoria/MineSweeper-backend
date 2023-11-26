@@ -11,13 +11,20 @@ CREATE TABLE INT_leaderboard (
     score_time timestamp default current_timestamp not null,
     minesweeper_board_dimension varchar(20)
 );
+-- insert this dummy data into the data bank
+-- Natsu will always  be have top high score
+insert into INT_leaderboard (player_name, score) values ('Natsu',200);
+insert into INT_leaderboard (player_name, score) values
+     ('Naruto Uzumaki',     floor(random() * 200) + 1),
+     ('Son Goku',           floor(random() * 200) + 1),
+     ('Monkey D. Luffy',    floor(random() * 200) + 1),
+     ('Edward Elric',       floor(random() * 200) + 1),
+     ('Saitama',            floor(random() * 200) + 1),
+     ('Vegeta',             floor(random() * 200) + 1),
+     ('Ichigo Kurosaki',    floor(random() * 200) + 1),
+     ('Levi Ackerman',      floor(random() * 200) + 1),
+     ('Eren Yeager',        floor(random() * 200) + 1),
+     ('Spike Spiegel',      floor(random() * 200) + 1);
 
--- INSERT INTO INT_leaderboard (player_name, score)
--- VALUES ('Natsu fairy tail', 100);
---
--- update  INT_leaderboard
--- set minesweeper_board_dimension = '9x9'
--- where minesweeper_board_dimension = 'Beginner';
---
 select * from INT_leaderboard;
 
