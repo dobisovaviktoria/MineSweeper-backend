@@ -8,7 +8,7 @@ public class MineSweeper {
     public static void main(String[] args) {
 //        Player newPlayer = new Player(null,"Eren Yeager", 89);
 //        Insert.insertPlayer(newPlayer);
-        Select.showHighScores();
+//        Select.showHighScores();
         screenBoard = new ScreenBoard();
         screenBoard.start();
 
