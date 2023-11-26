@@ -26,5 +26,15 @@ insert into INT_leaderboard (player_name, score) values
      ('Eren Yeager',        floor(random() * 200) + 1),
      ('Spike Spiegel',      floor(random() * 200) + 1);
 
+-- select high scores
+select player_name, score , score_time from INT_leaderboard
+order by score desc;
+
+-- select the first 5 high scores;
+select player_name, score, score_time from INT_leaderboard
+order by score desc
+limit 5;
+
+-- select then whole table
 select * from INT_leaderboard;
 
