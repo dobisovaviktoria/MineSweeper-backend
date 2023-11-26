@@ -7,7 +7,7 @@ import java.sql.SQLException;
 public class Insert {
     public static void insertPlayer(Player player){
         try (Connection connection = DatabaseConnection.getConnection()){
-            String sql = "INSERT INTO INT_leaderboard(id, player_name, score) Values (?,?)";
+            String sql = "INSERT INTO INT_leaderboard( player_name, score) Values (?,?)";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)){
                 // Set parameters for query
                 preparedStatement.setString(1, player.getName());

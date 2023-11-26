@@ -12,4 +12,12 @@ CREATE TABLE INT_leaderboard (
     minesweeper_board_dimension varchar(20)
 );
 
+-- INSERT INTO INT_leaderboard (player_name, score)
+-- VALUES ('Natsu fairy tail', 100);
+--
+-- update  INT_leaderboard
+-- set minesweeper_board_dimension = '9x9'
+-- where minesweeper_board_dimension = 'Beginner';
+--
 select * from INT_leaderboard;
+
