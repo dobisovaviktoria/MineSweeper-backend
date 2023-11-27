@@ -1,6 +1,6 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
-public final class DisplayView {
+public final class DisplayConsoleView {
     public static void displayLeaderBoard(Player[] players) {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 

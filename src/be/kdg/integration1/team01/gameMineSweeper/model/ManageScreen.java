@@ -6,7 +6,7 @@ import java.util.Scanner;
 /**
  * The type Screen board.
  */
-public class ScreenBoard {
+public class ManageScreen {
     private final Scanner keyboard;
     private final MineSweeperBoard mineSweeperBoard;
     public static final int GRID_SIZE = 9;
@@ -16,7 +16,7 @@ public class ScreenBoard {
     /**
      * Instantiates a new Screen board - constructor.
      */
-    public ScreenBoard() {
+    public ManageScreen() {
         keyboard = new Scanner(System.in);
         mineSweeperBoard = new MineSweeperBoard(GRID_SIZE, MINE_COUNT);
         player = new Player();
@@ -27,7 +27,7 @@ public class ScreenBoard {
      * The screens of the game are starting from here
      */
     public void start() {
-        DisplayView.displayAskPlayerInformation();
+        DisplayConsoleView.displayAskPlayerInformation();
         getPlayerInformation();
 
         while (!mineSweeperBoard.isWon()) {
@@ -42,7 +42,7 @@ public class ScreenBoard {
      * and display the game board
      */
     public void playGame() {
-        DisplayView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount());
+        DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount());
         getInputPosition();
     }
 
@@ -53,11 +53,11 @@ public class ScreenBoard {
      */
     public void getInputPosition() {
         // Ask player for row number
-        DisplayView.displayAskUserRowNumber();
+        DisplayConsoleView.displayAskUserRowNumber();
         int row = keyboard.nextInt();
 
         // Ask player for column number
-        DisplayView.displayAskUserColumnNumber();
+        DisplayConsoleView.displayAskUserColumnNumber();
         int column = keyboard.nextInt();
 
         /* Check if the values with the range of the board
@@ -70,7 +70,7 @@ public class ScreenBoard {
             mineSweeperBoard.increaseRevealedCellCount();
             playGame();
         } else {
-            DisplayView.displayInvalidPosition(GRID_SIZE);
+            DisplayConsoleView.displayInvalidPosition(GRID_SIZE);
             getInputPosition();
         }
     }
@@ -86,29 +86,29 @@ public class ScreenBoard {
         ScreenName tempScreenName;
         switch (screenName) {
             case MainScreen -> {
-                DisplayView.displayMainScreen(player);
+                DisplayConsoleView.displayMainScreen(player);
                 int input = keyboard.nextInt();
                 tempScreenName = convertMainScreenNumberToName(input);
                 switchScreen(tempScreenName);
             }
             case HelpScreen -> {
-                DisplayView.displayHelpScreen();
+                DisplayConsoleView.displayHelpScreen();
                 getUserInputAndSwitchScreen();
             }
             case RulesScreen -> {
-                DisplayView.displayRulesScreen();
+                DisplayConsoleView.displayRulesScreen();
                 getUserInputAndSwitchScreen();
             }
             case MineSweeperBoard -> {
-                DisplayView.displayMineSweeperBoardTitle();
+                DisplayConsoleView.displayMineSweeperBoardTitle();
                 playGame();
             }
             case LeaderboardScreen -> {
-                DisplayView.displayLeaderBoard(null);
+                DisplayConsoleView.displayLeaderBoard(null);
                 getUserInputAndSwitchScreen();
             }
             case Exit -> System.exit(0);
-            default -> DisplayView.displayInvalidCommand();
+            default -> DisplayConsoleView.displayInvalidCommand();
         }
     }
 
