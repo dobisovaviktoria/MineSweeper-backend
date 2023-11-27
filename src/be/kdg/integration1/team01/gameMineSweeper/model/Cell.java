@@ -1,7 +1,7 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
 public class Cell {
-    private boolean isRevealed;
+    private boolean isRevealed = true;
     private boolean isMine;
     private boolean isFlagged;
     private int neighbours;

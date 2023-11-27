@@ -125,22 +125,22 @@ public class MineSweeperBoard {
      */
     public void addMines(Cell[][] cells) {
         Random random = new Random();
-        int[] alreadyPicked = new int[mineCount];
-        boolean alreadyInArray = false;
         for (int number = 0; number < mineCount; number++) {
-            int whichCell = random.nextInt(1, gridSize*gridSize);
-            for (int element = 0; element < alreadyPicked.length; element++) {
-                if (whichCell == alreadyPicked[element]){
-                    alreadyInArray = true;
-                    break;
-                }
-            }
-            if (!alreadyInArray){
-                cells[whichCell/gridSize][whichCell%gridSize].setMineCell();
-                alreadyPicked[number] = whichCell;
+            int row = random.nextInt(gridSize);
+            int column = random.nextInt(gridSize);
+            if (cells[row][column].getMine()) {
+                checkCellMine(row, column, random);
             } else {
-                number--;
+                cells[row][column].setMineCell();
             }
+        }
+    }
+
+    private void checkCellMine(int row, int column, Random random) {
+        row = random.nextInt(gridSize);
+        column = random.nextInt(gridSize);
+        if (cells[row][column].getMine()) {
+            checkCellMine(row, column, random);
         }
     }
 
@@ -152,21 +152,21 @@ public class MineSweeperBoard {
     public void addNeighbours(Cell[][] cells){
         for (int row = 0; row < gridSize; row++) {
             for (int column = 0; column < gridSize; column++) {
+
                 int numberOfNeighbours = 0;
-                if (cells[row][column].getMine()){
-                    cells[row][column].setNeighbours(-1);
-                }else {
-                    for (int x = -1; x <= 1; x++) {
-                        for (int y = -1; y <= 1; y++) {
-                            if (row+x >= 0 && column+y >= 0 && row+x < gridSize && column+y < gridSize){
-                                if(cells[row+x][column+y].getMine()){
-                                    numberOfNeighbours++;
-                            }
-                            }
+                int minRow = Math.max(0 , row - 1);
+                int maxRow = Math.min(gridSize - 1 , row + 1);
+                int minColumn = Math.max(0 , column - 1);
+                int maxColumn = Math.min(gridSize - 1 , column + 1);
+
+                for (int x = minRow; x <= maxRow; x++) {
+                    for (int y = minColumn; y <= maxColumn; y++) {
+                        if (cells[x][y].getMine()) {
+                            numberOfNeighbours++;
                         }
                     }
-                    cells[row][column].setNeighbours(numberOfNeighbours);
                 }
+               cells[row][column].setNeighbours(numberOfNeighbours);
             }
         }
     }
@@ -207,19 +207,12 @@ public class MineSweeperBoard {
         return revealedCellCount;
     }
 
-    public void setRevealedCellCount(int revealedCellCount) {
-        this.revealedCellCount = revealedCellCount;
+    public void increaseRevealedCellCount(){
+        revealedCellCount++;
     }
 
-    /**
-     * Position to list index.
-     * List index is starting from 0
-     * The player enters row and column starting from 1
-     *
-     * @return index
-     */
-    private int positionToListIndex(int value){
-        return value - 1;
+    public void setRevealedCellCount(int revealedCellCount) {
+        this.revealedCellCount = revealedCellCount;
     }
 }
 

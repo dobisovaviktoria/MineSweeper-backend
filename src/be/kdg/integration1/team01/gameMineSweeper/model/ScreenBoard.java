@@ -10,7 +10,7 @@ public class ScreenBoard {
     private final Scanner keyboard;
     private final MineSweeperBoard mineSweeperBoard;
     public static final int GRID_SIZE = 9;
-    public static final int MINE_COUNT = 10;
+    public static final int MINE_COUNT = 20;
     protected Player player;
 
     /**
@@ -66,7 +66,8 @@ public class ScreenBoard {
          */
         if (mineSweeperBoard.isInputPositionValid(row, column)) {
             Cell[][] cells = mineSweeperBoard.getCells();
-            cells[row-1][column-1].reveal();
+            cells[positionToListIndex(row)][positionToListIndex(column)].reveal();
+            mineSweeperBoard.increaseRevealedCellCount();
             playGame();
         } else {
             DisplayView.displayInvalidPosition(GRID_SIZE);
@@ -147,6 +148,17 @@ public class ScreenBoard {
             playerName = TextConstant.DEFAULT_PLAYER_NAME + random.nextInt(1000);
         }
         player.setName(playerName);
+    }
+
+    /**
+     * Position to list index.
+     * List index is starting from 0
+     * The player enters row and column starting from 1
+     *
+     * @return index
+     */
+    private int positionToListIndex(int value){
+        return value - 1;
     }
 }
 

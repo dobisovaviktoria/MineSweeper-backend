@@ -116,7 +116,9 @@ public final class DisplayView {
     }
 
     public static void displayInvalidPosition(int gridSize) {
+        System.out.println();
         System.out.printf(TextConstant.INVALID_ROW_COLUMN_NUMBER, gridSize);
+        System.out.println();
     }
 
     public static void displayMineSweeperBoard(Cell[][] cells, int mineCount, int revealCount) {
