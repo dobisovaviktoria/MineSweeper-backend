@@ -37,11 +37,32 @@ public class DBoperations {
         }
     }
 
+    public static void showPlayerPersonalScore(Player player) {
+        try(Connection connection = DatabaseConnection.getConnection()){
+            Statement stmt = connection.createStatement();
+            String sql = "select player_name, score, score_time from INT_leaderboard " +
+                    "where player_name = ? " +
+                    "order by score desc fetch first 5 rows  with ties";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+                preparedStatement.setString(1, player.getName());
+                ResultSet resultSet = preparedStatement.executeQuery();
+                while (resultSet.next()){
+                    System.out.println("Name:" + resultSet.getString("player_name"));
+                    System.out.println("Score:" + resultSet.getString("score"));
+                    System.out.println("Time:" + resultSet.getString("score_time"));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 
 
     public static void main(String[] args) {
-//        Player newPlayer = new Player(null,"Ichigo", 199);
+        Player newPlayer = new Player(null,"Eren Yeager", 180);
 //        DBoperations.insertPlayer(newPlayer);
-        DBoperations.showHighScores();
+//        DBoperations.showHighScores();
+        DBoperations.showPlayerPersonalScore(newPlayer);
+//        System.out.println(newPlayer.getName());
     }
 }

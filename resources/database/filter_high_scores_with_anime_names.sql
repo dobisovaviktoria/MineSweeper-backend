@@ -67,3 +67,5 @@ from (SELECT int_leaderboard.*,
              rank() OVER (PARTITION BY player_name ORDER BY score DESC)
       FROM int_leaderboard) top_players
 where rank <= 5;
+
+select player_name, score , score_time from int_leaderboard;
