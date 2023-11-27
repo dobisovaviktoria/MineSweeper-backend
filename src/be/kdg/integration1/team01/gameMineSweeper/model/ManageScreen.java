@@ -119,19 +119,22 @@ public class ManageScreen {
             ScreenName screenName = convertScreenNumberToName(input);
             switchScreen(screenName);
         } catch (Exception ex){
+            keyboard.nextLine();
             DisplayConsoleView.displayInvalidCommand();
+            DisplayConsoleView.displayAskUserEnterOption();
             getUserInputAndSwitchScreen();
         }
-
     }
+
     public void getUserInputAndSwitchMainScreen(){
         try {
-            keyboard.nextLine();
             int input = keyboard.nextInt();
             ScreenName screenName = convertMainScreenNumberToName(input);
             switchScreen(screenName);
         } catch (Exception ex){
+            keyboard.nextLine();
             DisplayConsoleView.displayInvalidCommand();
+            DisplayConsoleView.displayAskUserEnterOption();
             getUserInputAndSwitchMainScreen();
         }
     }
