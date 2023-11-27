@@ -89,9 +89,7 @@ public class ManageScreen {
         switch (screenName) {
             case MainScreen -> {
                 DisplayConsoleView.displayMainScreen(player);
-                int input = keyboard.nextInt();
-                tempScreenName = convertMainScreenNumberToName(input);
-                switchScreen(tempScreenName);
+                getUserInputAndSwitchMainScreen();
             }
             case HelpScreen -> {
                 DisplayConsoleView.displayHelpScreen();
@@ -115,9 +113,27 @@ public class ManageScreen {
     }
 
     private void getUserInputAndSwitchScreen() {
-        int input = keyboard.nextInt();
-        ScreenName screenName = convertScreenNumberToName(input);
-        switchScreen(screenName);
+        try {
+            keyboard.nextLine();
+            int input = keyboard.nextInt();
+            ScreenName screenName = convertScreenNumberToName(input);
+            switchScreen(screenName);
+        } catch (Exception ex){
+            DisplayConsoleView.displayInvalidCommand();
+            getUserInputAndSwitchScreen();
+        }
+
+    }
+    public void getUserInputAndSwitchMainScreen(){
+        try {
+            keyboard.nextLine();
+            int input = keyboard.nextInt();
+            ScreenName screenName = convertMainScreenNumberToName(input);
+            switchScreen(screenName);
+        } catch (Exception ex){
+            DisplayConsoleView.displayInvalidCommand();
+            getUserInputAndSwitchMainScreen();
+        }
     }
 
     private ScreenName convertMainScreenNumberToName(int userInput) {
