@@ -66,8 +66,10 @@ public class ManageScreen {
          */
         if (mineSweeperBoard.isInputPositionValid(row, column)) {
             Cell[][] cells = mineSweeperBoard.getCells();
-            cells[positionToListIndex(row)][positionToListIndex(column)].reveal();
-            mineSweeperBoard.increaseRevealedCellCount();
+            if (!cells[positionToListIndex(row)][positionToListIndex(column)].getRevealed()){
+                cells[positionToListIndex(row)][positionToListIndex(column)].reveal();
+                mineSweeperBoard.increaseRevealedCellCount();
+            }
             playGame();
         } else {
             DisplayConsoleView.displayInvalidPosition(GRID_SIZE);
