@@ -1,7 +1,6 @@
 package be.kdg.integration1.team01.gameMineSweeper;
 
 import be.kdg.integration1.team01.gameMineSweeper.model.ScreenBoard;
-import be.kdg.integration1.team01.gameMineSweeper.model.Select;
 
 public class MineSweeper {
     static ScreenBoard screenBoard;
