@@ -87,6 +87,18 @@ public class MineSweeperBoard {
     }
 
     /**
+     * Reveal all cell.
+     *
+     */
+    public void revealAllCell() {
+        for (int row = 0; row < gridSize; row++) {
+            for (int column = 0; column < gridSize; column++) {
+                cells[row][column].reveal();
+            }
+        }
+    }
+
+    /**
      * Get cell neighbours.
      *
      * @param row    the row
