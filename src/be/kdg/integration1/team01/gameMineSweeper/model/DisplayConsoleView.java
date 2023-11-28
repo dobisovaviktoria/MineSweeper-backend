@@ -190,7 +190,7 @@ public final class DisplayConsoleView {
         System.out.printf(TextConstant.MINE_AND_REVEAL_COUNT, mineCount, revealCount, gridSize);
     }
     public static void displayScore(Player player){
-        System.out.printf("Your Score: %d%n", player.getScore());
+        System.out.printf(TextConstant.SCORE, player.getScore());
     }
 
     public static void displayAskPlayerInformation() {
@@ -201,6 +201,9 @@ public final class DisplayConsoleView {
 
     public static void displayNoPlayers(){
         System.out.println(TextConstant.NO_PLAYERS);
+    }
+    public static void lostGame(){
+        System.out.println(TextConstant.LOST_GAME);
     }
 }
 

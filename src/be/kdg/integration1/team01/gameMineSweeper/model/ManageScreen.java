@@ -79,7 +79,7 @@ public class ManageScreen {
 
                 if (mineSweeperBoard.isCellMine(positionToListIndex(row), positionToListIndex(column))){
                     DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
-                    System.out.println("Sorry! You have lost the game, good luck next time.");
+                    DisplayConsoleView.lostGame();
                     System.exit(0);
                 }
                 else{
