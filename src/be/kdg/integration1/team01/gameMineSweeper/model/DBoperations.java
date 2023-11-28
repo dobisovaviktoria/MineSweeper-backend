@@ -26,10 +26,12 @@ public class DBoperations {
             Statement stmt = connection.createStatement();
             String sql = "select player_name, score, score_time from INT_leaderboard order by score desc fetch first 5 rows  with ties";
             try (ResultSet resultSet = stmt.executeQuery(sql)){
+                System.out.printf("%-15s | %-6s | %-15s\n","Name", "Score", "Time");
                 while (resultSet.next()){
-                    System.out.println("Name:" + resultSet.getString("player_name"));
-                    System.out.println("Score:" + resultSet.getString("score"));
-                    System.out.println("Time:" + resultSet.getString("score_time"));
+                    System.out.printf( "%-15s | %-6s | %-15s\n",
+                           resultSet.getString("player_name"),
+                             resultSet.getString("score"),  resultSet.getString("score_time"));
+
                 }
             }
         } catch (SQLException e) {
@@ -61,8 +63,8 @@ public class DBoperations {
     public static void main(String[] args) {
         Player newPlayer = new Player(null,"Eren Yeager", 180);
 //        DBoperations.insertPlayer(newPlayer);
-//        DBoperations.showHighScores();
-        DBoperations.showPlayerPersonalScore(newPlayer);
+        DBoperations.showHighScores();
+//        DBoperations.showPlayerPersonalScore(newPlayer);
 //        System.out.println(newPlayer.getName());
     }
 }
