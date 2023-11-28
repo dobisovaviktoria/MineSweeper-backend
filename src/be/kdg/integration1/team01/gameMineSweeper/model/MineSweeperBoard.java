@@ -87,10 +87,10 @@ public class MineSweeperBoard {
     }
 
     /**
-     * Reveal all cell.
+     * Reveal all cells.
      *
      */
-    public void revealAllCell() {
+    public void revealAllCells() {
         for (int row = 0; row < gridSize; row++) {
             for (int column = 0; column < gridSize; column++) {
                 cells[row][column].reveal();
