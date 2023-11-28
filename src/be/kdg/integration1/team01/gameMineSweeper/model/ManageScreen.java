@@ -42,7 +42,7 @@ public class ManageScreen {
      * and display the game board
      */
     public void playGame() {
-        DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount());
+        DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
         getInputPosition();
     }
 
@@ -69,6 +69,14 @@ public class ManageScreen {
             if (!cells[positionToListIndex(row)][positionToListIndex(column)].getRevealed()){
                 cells[positionToListIndex(row)][positionToListIndex(column)].reveal();
                 mineSweeperBoard.increaseRevealedCellCount();
+                if (cells[positionToListIndex(row)][positionToListIndex(column)].getMine()){
+                    DisplayConsoleView.displayMineSweeperBoard(cells, MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
+                    System.out.println("Sorry! You have lost the game, good luck next time.");
+                    System.exit(0);
+                }
+                else{
+                    player.setScore(player.getScore()+5);
+                }
             }
             playGame();
         } else {

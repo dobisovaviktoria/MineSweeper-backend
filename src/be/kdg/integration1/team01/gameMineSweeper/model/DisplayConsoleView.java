@@ -119,7 +119,7 @@ public final class DisplayConsoleView {
         System.out.println();
     }
 
-    public static void displayMineSweeperBoard(Cell[][] cells, int mineCount, int revealCount) {
+    public static void displayMineSweeperBoard(Cell[][] cells, int mineCount, int revealCount, Player player) {
 
         /*
          * Get grid size from cells.length
@@ -154,6 +154,8 @@ public final class DisplayConsoleView {
 
         displayMineAndRevealCount(mineCount, revealCount, gridSize * gridSize);
 
+        displayScore(player);
+
         for (int i = 0; i < gridSize; i++) {
             System.out.printf("%-5s", "-");
         }
@@ -171,6 +173,9 @@ public final class DisplayConsoleView {
 
     public static void displayMineAndRevealCount(int mineCount, int revealCount, int gridSize) {
         System.out.printf(TextConstant.MINE_AND_REVEAL_COUNT, mineCount, revealCount, gridSize);
+    }
+    public static void displayScore(Player player){
+        System.out.printf("Your Score: %d%n", player.getScore());
     }
 
     public static void displayAskPlayerInformation() {
