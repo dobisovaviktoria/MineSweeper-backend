@@ -215,8 +215,24 @@ public class MineSweeperBoard {
     /**
      * Reveal all neighbours.
      */
-    public void revealAllNeighbours() {
+    public void revealAllNeighbours(int row, int column, Player player) {
+        int minRow = Math.max(0 , row - 1);
+        int maxRow = Math.min(gridSize - 1 , row + 1);
+        int minColumn = Math.max(0 , column - 1);
+        int maxColumn = Math.min(gridSize - 1 , column + 1);
 
+        for (int x = minRow; x <= maxRow; x++) {
+            for (int y = minColumn; y <= maxColumn; y++) {
+                if (!cells[x][y].getMine() && !cells[x][y].getRevealed()) {
+                    cells[x][y].reveal();
+                    player.setScore(player.getScore()+5);
+                    revealedCellCount++;
+                    if (cells[x][y].getNeighbours() == 0){
+                        revealAllNeighbours(x, y, player);
+                    }
+                }
+            }
+        }
     }
 
     /**
