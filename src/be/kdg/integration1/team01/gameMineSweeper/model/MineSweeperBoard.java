@@ -73,7 +73,27 @@ public class MineSweeperBoard {
      * @return the boolean
      */
     public boolean isCellRevealed(int row, int column) {
-        return true;
+        return cells[row][column].getRevealed();
+    }
+
+    /**
+     * Reveal cell.
+     *
+     * @param row    the row
+     * @param column the column
+     */
+    public void revealCell(int row, int column) {
+        cells[row][column].reveal();
+    }
+
+    /**
+     * Get cell neighbours.
+     *
+     * @param row    the row
+     * @param column the column
+     */
+    public int getCellNeighbours(int row, int column) {
+        return  cells[row][column].getNeighbours();
     }
 
     /**
@@ -86,7 +106,7 @@ public class MineSweeperBoard {
      * @return the boolean
      */
     public boolean isCellMine(int row, int column) {
-        return true;
+        return cells[row][column].getMine();
     }
 
     /**
@@ -99,7 +119,7 @@ public class MineSweeperBoard {
      * @return the boolean
      */
     public boolean isCellFlagged(int row, int column) {
-        return true;
+        return cells[row][column].getFlagged();
     }
 
     /**
@@ -113,7 +133,17 @@ public class MineSweeperBoard {
      * @param column the column
      */
     public void changeFlagCell(int row, int column) {
+        cells[row][column].toggleFlagged();
+    }
 
+    /**
+     * Set flag cell.
+     *
+     * @param row    the row
+     * @param column the column
+     */
+    public void setFlagCell(int row, int column) {
+        cells[row][column].setFlagged(true);
     }
 
     /**
@@ -179,7 +209,7 @@ public class MineSweeperBoard {
      * @return the boolean
      */
     public boolean isWon() {
-        return false;
+        return (revealedCellCount + mineCount) == (gridSize * gridSize);
     }
 
     /**

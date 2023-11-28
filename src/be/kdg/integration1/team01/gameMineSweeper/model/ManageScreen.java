@@ -1,5 +1,6 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
+import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -65,12 +66,17 @@ public class ManageScreen {
         * if not, asks for input once again
          */
         if (mineSweeperBoard.isInputPositionValid(row, column)) {
-            Cell[][] cells = mineSweeperBoard.getCells();
-            if (!cells[positionToListIndex(row)][positionToListIndex(column)].getRevealed()){
-                cells[positionToListIndex(row)][positionToListIndex(column)].reveal();
+            /*
+            * Check if cell is not revealed to reveal it
+            * and the neighbours must be ZERO
+            * ZERO neighbour means EMPTY cell
+            * */
+            if (!mineSweeperBoard.isCellRevealed(positionToListIndex(row), positionToListIndex(column)) &&
+                    mineSweeperBoard.getCellNeighbours(positionToListIndex(row), positionToListIndex(column)) != 0){
+                mineSweeperBoard.revealCell(positionToListIndex(row), positionToListIndex(column));
                 mineSweeperBoard.increaseRevealedCellCount();
-                if (cells[positionToListIndex(row)][positionToListIndex(column)].getMine()){
-                    DisplayConsoleView.displayMineSweeperBoard(cells, MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
+                if (mineSweeperBoard.isCellMine(positionToListIndex(row), positionToListIndex(column))){
+                    DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
                     System.out.println("Sorry! You have lost the game, good luck next time.");
                     System.exit(0);
                 }
@@ -112,7 +118,8 @@ public class ManageScreen {
                 playGame();
             }
             case LeaderboardScreen -> {
-                DisplayConsoleView.displayLeaderBoard(null);
+                List<Player> players = DBoperations.getHighPlayersScores();
+                DisplayConsoleView.displayLeaderBoard(players);
                 getUserInputAndSwitchScreen();
             }
             case Exit -> System.exit(0);

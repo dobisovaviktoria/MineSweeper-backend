@@ -16,6 +16,6 @@ VALUES
 SELECT player_name, score, score_time
 FROM int_leaderboard
 group by player_name, score, score_time
-ORDER BY score DESC
+ORDER BY score DESC, score_time DESC
 FETCH FIRST 5 ROWS WITH TIES;
 

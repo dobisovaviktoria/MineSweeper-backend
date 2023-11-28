@@ -33,7 +33,7 @@ order by score desc;
 -- select the first 5 high scores;
 select player_name, score, score_time from INT_leaderboard
 where player_name = 'Natsu'
-order by score desc
+order by score desc, score_time desc
 fetch first 5 rows  with ties;
 
 -- select then whole table

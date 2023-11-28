@@ -1,10 +1,25 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
+import java.util.List;
+
 public final class DisplayConsoleView {
-    public static void displayLeaderBoard(Player[] players) {
+    public static void displayLeaderBoard(List<Player> players) {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 
-        DBoperations.showHighScores();
+        if (players != null && !players.isEmpty()){
+            System.out.printf("%-15s | %-6s | %-20s | %-6s\n", "Name", "Score", "Time", "Board Dimension");
+
+            for (Player player: players) {
+                System.out.printf( "%-15s | %-6s | %-20s | %-6s\n",
+                        player.getName(),
+                        player.getScore(),
+                        player.getScore_time(),
+                        player.getBoard_dimension()
+                );
+            }
+        }else {
+            displayNoPlayers();
+        }
 
         System.out.println();
         System.out.println(TextConstant.OPTIONS);
@@ -182,6 +197,10 @@ public final class DisplayConsoleView {
         displayScreenTitle(TextConstant.MINESWEEPER_GAME_TITLE);
         System.out.println(TextConstant.PLAYER_INFORMATION_SUB_TITLE);
         System.out.println(TextConstant.ENTER_NAME);
+    }
+
+    public static void displayNoPlayers(){
+        System.out.println(TextConstant.NO_PLAYERS);
     }
 }
 

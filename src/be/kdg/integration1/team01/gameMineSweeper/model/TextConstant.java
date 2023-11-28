@@ -25,5 +25,6 @@ public final class TextConstant {
     public static final String ENTER_NAME = "Please enter your name: ";
     public static final String DEFAULT_PLAYER_NAME = "Player ";
     public static final String OPTIONS = "The options:";
+    public static final String NO_PLAYERS = "There are no players stored";
 }
 
