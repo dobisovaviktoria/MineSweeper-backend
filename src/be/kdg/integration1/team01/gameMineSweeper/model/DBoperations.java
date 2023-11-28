@@ -48,10 +48,11 @@ public class DBoperations {
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)){
                 preparedStatement.setString(1, player.getName());
                 ResultSet resultSet = preparedStatement.executeQuery();
+                System.out.printf("%-15s | %-6s | %-15s\n","Name", "Score", "Time");
                 while (resultSet.next()){
-                    System.out.println("Name:" + resultSet.getString("player_name"));
-                    System.out.println("Score:" + resultSet.getString("score"));
-                    System.out.println("Time:" + resultSet.getString("score_time"));
+                    System.out.printf( "%-15s | %-6s | %-15s\n",
+                            resultSet.getString("player_name"),
+                            resultSet.getString("score"),  resultSet.getString("score_time"));
                 }
             }
         } catch (SQLException e) {
