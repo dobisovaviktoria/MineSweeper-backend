@@ -9,5 +9,5 @@ CREATE TABLE INT_leaderboard (
     player_name varchar(255) not null,
     score numeric  not null,
     score_time timestamp default current_timestamp not null,
-    minesweeper_board_dimension varchar(20) default ''
+    minesweeper_board_dimension varchar(20)
 );

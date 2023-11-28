@@ -4,14 +4,15 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DBoperations {
+public class DBOperations {
     public static void insertPlayer(Player player){
         try (Connection connection = DatabaseConnection.getConnection()){
-            String sql = "INSERT INTO INT_leaderboard( player_name, score, minesweeper_board_dimension) Values (?,?,?)";
+            String sql = "INSERT INTO INT_leaderboard( player_name, score, minesweeper_board_dimension) " +
+                    "Values (?,?,?)";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)){
                 // Set parameters for query
                 preparedStatement.setString(1, player.getName());
-                preparedStatement.setInt(2, Integer.parseInt(player.getScore()));
+                preparedStatement.setInt(2, player.getScore());
                 preparedStatement.setString(3, player.getBoard_dimension());
 
                 //Execute the query
@@ -21,7 +22,6 @@ public class DBoperations {
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
     }
 
     public static List<Player> getHighPlayersScores() {
@@ -31,7 +31,7 @@ public class DBoperations {
                     "initCap(player_name) as player_name, " +
                     "score, " +
                     "to_char(score_time,'yyyy/mm/dd HH:MI:SS') as score_time, " +
-                    "minesweeper_board_dimension " +
+                    "coalesce(minesweeper_board_dimension,'') as board_dimension " +
                     "from INT_leaderboard " +
                     "order by score desc, score_time desc " +
                     "fetch first 5 rows with ties";
@@ -41,9 +41,9 @@ public class DBoperations {
                 while (resultSet.next()){
                     Player player = new Player(
                             resultSet.getString("player_name"),
-                            resultSet.getString("score"),
+                            resultSet.getInt("score"),
                             resultSet.getString("score_time"),
-                            resultSet.getString("minesweeper_board_dimension")
+                            resultSet.getString("board_dimension")
                     );
                     players.add(player);
 //                    System.out.printf( "%-15s | %-6s | %-15s\n",
@@ -66,7 +66,7 @@ public class DBoperations {
                     "initCap(player_name) as player_name, " +
                     "score, " +
                     "to_char(score_time,'yyyy/mm/dd HH:MI:SS') as score_time, " +
-                    "minesweeper_board_dimension " +
+                    "coalesce(minesweeper_board_dimension,'') as board_dimension " +
                     "where player_name = ? " +
                     "order by score desc, score_time desc " +
                     "fetch first 5 rows  with ties";
@@ -88,10 +88,10 @@ public class DBoperations {
 
 
     public static void main(String[] args) {
-        Player newPlayer = new Player(null,"Eren Yeager", "180");
-//        DBoperations.insertPlayer(newPlayer);
-//        DBoperations.showHighScores();
-        DBoperations.showPlayerPersonalScore(newPlayer);
+        Player newPlayer = new Player("Test",10, "180");
+//        DBOperations.insertPlayer(newPlayer);
+//        DBOperations.showHighScores();
+        DBOperations.showPlayerPersonalScore(newPlayer);
 //        System.out.println(newPlayer.getName());
     }
 }

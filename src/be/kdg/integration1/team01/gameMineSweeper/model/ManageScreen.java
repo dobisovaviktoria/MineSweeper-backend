@@ -73,8 +73,10 @@ public class ManageScreen {
             * */
             if (!mineSweeperBoard.isCellRevealed(positionToListIndex(row), positionToListIndex(column)) &&
                     mineSweeperBoard.getCellNeighbours(positionToListIndex(row), positionToListIndex(column)) != 0){
+
                 mineSweeperBoard.revealCell(positionToListIndex(row), positionToListIndex(column));
                 mineSweeperBoard.increaseRevealedCellCount();
+
                 if (mineSweeperBoard.isCellMine(positionToListIndex(row), positionToListIndex(column))){
                     DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
                     System.out.println("Sorry! You have lost the game, good luck next time.");
@@ -87,6 +89,7 @@ public class ManageScreen {
             playGame();
         } else {
             DisplayConsoleView.displayInvalidPosition(GRID_SIZE);
+            keyboard.nextLine();
             getInputPosition();
         }
     }
@@ -118,7 +121,7 @@ public class ManageScreen {
                 playGame();
             }
             case LeaderboardScreen -> {
-                List<Player> players = DBoperations.getHighPlayersScores();
+                List<Player> players = DBOperations.getHighPlayersScores();
                 DisplayConsoleView.displayLeaderBoard(players);
                 getUserInputAndSwitchScreen();
             }

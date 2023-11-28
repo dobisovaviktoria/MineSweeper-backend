@@ -3,7 +3,7 @@ package be.kdg.integration1.team01.gameMineSweeper.model;
 public class Player {
     private String id;
     private String name;
-    private String score;
+    private int score;
     private String score_time;
     private String board_dimension;
 
@@ -11,14 +11,14 @@ public class Player {
 
     }
 
-    public Player(String name , String score, String score_time, String board_dimension) {
+    public Player(String name , int score, String score_time, String board_dimension) {
         setName(name);
         this.score = score;
         this.score_time = score_time;
         this.board_dimension = board_dimension;
     }
 
-    public Player(String name , String score, String score_time) {
+    public Player(String name , int score, String score_time) {
         this(name,score,score_time,"");
     }
 
@@ -42,11 +42,11 @@ public class Player {
         }
     }
 
-    public String getScore() {
+    public int getScore() {
         return score;
     }
 
-    public void setScore(String score) {
+    public void setScore(int score) {
             this.score = score;
     }
 
