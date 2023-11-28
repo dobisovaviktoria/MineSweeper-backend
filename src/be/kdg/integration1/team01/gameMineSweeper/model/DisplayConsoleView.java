@@ -4,9 +4,7 @@ public final class DisplayConsoleView {
     public static void displayLeaderBoard(Player[] players) {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 
-        System.out.println("Player 10/11/2023 Score: 10 ");
-        System.out.println("Player 10/11/2023 Score: 10 ");
-        System.out.println("Player 10/11/2023 Score: 10 ");
+        DBoperations.showHighScores();
 
         System.out.println();
         System.out.println(TextConstant.OPTIONS);

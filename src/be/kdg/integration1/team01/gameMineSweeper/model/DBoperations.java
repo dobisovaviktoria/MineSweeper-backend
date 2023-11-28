@@ -64,8 +64,8 @@ public class DBoperations {
     public static void main(String[] args) {
         Player newPlayer = new Player(null,"Eren Yeager", 180);
 //        DBoperations.insertPlayer(newPlayer);
-        DBoperations.showHighScores();
-//        DBoperations.showPlayerPersonalScore(newPlayer);
+//        DBoperations.showHighScores();
+        DBoperations.showPlayerPersonalScore(newPlayer);
 //        System.out.println(newPlayer.getName());
     }
 }
