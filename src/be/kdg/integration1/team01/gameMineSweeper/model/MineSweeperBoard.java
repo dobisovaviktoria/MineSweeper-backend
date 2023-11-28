@@ -29,7 +29,7 @@ public class MineSweeperBoard {
      * It could be used to reset the game when needed
      */
     public void initMineSweeperGridBoard() {
-
+        revealedCellCount = 0;
         /*
          * Declaration of empty cells based on GRID SIZE
          * */

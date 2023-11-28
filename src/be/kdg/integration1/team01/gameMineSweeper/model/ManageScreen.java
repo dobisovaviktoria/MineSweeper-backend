@@ -81,6 +81,12 @@ public class ManageScreen {
                     mineSweeperBoard.revealAllCells();
                     DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
                     DisplayConsoleView.lostGame();
+                    System.out.print(TextConstant.PRESS_ENTER);
+                    try {
+                        System.in.read();
+                    } catch (Exception e) { }
+                    mineSweeperBoard.initMineSweeperGridBoard();
+                    player.setScore(0);
                     switchScreen(ScreenName.LeaderboardScreen);
                 }
                 else{
