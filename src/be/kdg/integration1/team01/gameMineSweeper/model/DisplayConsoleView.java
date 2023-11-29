@@ -216,5 +216,8 @@ public final class DisplayConsoleView {
     public static void wonGame(){
         System.out.println(TextConstant.WON_GAME);
     }
+    public static void displayInvalidInput(){
+        System.out.println(TextConstant.INVALID_INPUT);
+    }
 }
 

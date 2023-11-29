@@ -54,13 +54,24 @@ public class ManageScreen {
      * then validate the input within the range of the board
      */
     public void getInputPosition() {
-        // Ask player for row number
-        DisplayConsoleView.displayAskUserRowNumber();
-        int row = keyboard.nextInt();
 
-        // Ask player for column number
-        DisplayConsoleView.displayAskUserColumnNumber();
-        int column = keyboard.nextInt();
+        int row = 0;
+        int column = 0;
+
+        try {
+            // Ask player for row number
+            DisplayConsoleView.displayAskUserRowNumber();
+            row = keyboard.nextInt();
+
+            // Ask player for column number
+            DisplayConsoleView.displayAskUserColumnNumber();
+            column = keyboard.nextInt();
+
+        }catch (Exception ex){
+            keyboard.nextLine();
+            DisplayConsoleView.displayInvalidInput();
+            getInputPosition();
+        }
 
         /* Check if the values with the range of the board
         * if they are, the cell gets revealed

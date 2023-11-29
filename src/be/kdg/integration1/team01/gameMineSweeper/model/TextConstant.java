@@ -19,8 +19,9 @@ public final class TextConstant {
     public static final String RULES_SCREEN_TITLE = "RULES";
     public static final String HELP_SCREEN_TITLE = "Help";
     public static final String MINESWEEPER_GAME_BOARD_SCREEN_TITLE = "Mine Sweeper Game";
-    public static final String INVALID_COMMAND = "Invalid option! please enter a valid option.";
-    public static final String INVALID_ROW_COLUMN_NUMBER = "Invalid row or column number!\nPlease enter a valid row and column between 1 and %s\n";
+    public static final String INVALID_COMMAND = ConsoleColorConstant.getRedText("Invalid option! please enter a valid option.");
+    public static final String INVALID_INPUT = ConsoleColorConstant.getRedText("Invalid input! please enter a valid input.\n");
+    public static final String INVALID_ROW_COLUMN_NUMBER = ConsoleColorConstant.getRedText("Invalid row or column number!\nPlease enter a valid row and column between 1 and %s\n");
     public static final String MINE_AND_REVEAL_COUNT = "Mine: %-14s Revealed Cells: %s of %s \n";
     public static final String NAME_INVALID = "Name is invalid";
     public static final String MINESWEEPER_GAME_TITLE = "Mine Sweeper Game";
@@ -32,6 +33,6 @@ public final class TextConstant {
     public static final String LOST_GAME = "Sorry! You have lost the game, good luck next time.";
     public static final String WON_GAME = "Well done! You have won.";
     public static final String SCORE = "Your Score: %d%n";
-    public static final String PRESS_ENTER = "Press enter to continue: ";
+    public static final String PRESS_ENTER = ConsoleColorConstant.getColorfulText("Press enter to continue!", ConsoleColorConstant.GREEN_TEXT);
 }
 
