@@ -3,6 +3,13 @@ package be.kdg.integration1.team01.gameMineSweeper.model;
 import java.util.List;
 
 public final class DisplayConsoleView {
+    public static void displayLeaderBoardSearch(){
+        displayScreenTitle(TextConstant.LEADERBOARD_SEARCH_SCREEN_TITLE);
+        System.out.println(TextConstant.OPTIONS);
+        System.out.println(TextConstant.MAIN_PAGE_OPTION);
+        System.out.println(TextConstant.LEADERBOARD_BACK_OPTION);
+        System.out.println(TextConstant.EXIT_OPTION);
+    }
     public static void displayLeaderBoard(List<Player> players) {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 
@@ -25,6 +32,7 @@ public final class DisplayConsoleView {
         System.out.println(TextConstant.OPTIONS);
 
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
+        System.out.println(TextConstant.LEADERBOARD_SEARCH_OPTION);
         System.out.println(TextConstant.EXIT_OPTION);
 
         displayAskUserEnterOption();

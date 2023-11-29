@@ -123,13 +123,41 @@ public class ManageScreen {
             case LeaderboardScreen -> {
                 List<Player> players = DBOperations.getHighPlayersScores();
                 DisplayConsoleView.displayLeaderBoard(players);
-                getUserInputAndSwitchScreen();
+                getUserInputSearchScreen();
+            }
+            case SearchLeaderBoardScreen -> {
+                DisplayConsoleView.displayLeaderBoardSearch();
+                getUserInputSearchScreenBack();
             }
             case Exit -> System.exit(0);
             default -> DisplayConsoleView.displayInvalidCommand();
         }
     }
 
+    private void getUserInputSearchScreenBack(){
+        try {
+            int input = keyboard.nextInt();
+            ScreenName screenName = convertLeaderBoardScreenNumberToNameBack(input);
+            switchScreen(screenName);
+        } catch (Exception ex){
+            DisplayConsoleView.displayInvalidCommand();
+            DisplayConsoleView.displayAskUserEnterOption();
+            getUserInputSearchScreenBack();
+        }
+
+    }
+    private void getUserInputSearchScreen(){
+        try {
+            int input = keyboard.nextInt();
+            ScreenName screenName = convertLeaderBoardScreenNumberToName(input);
+            switchScreen(screenName);
+        } catch (Exception ex){
+            DisplayConsoleView.displayInvalidCommand();
+            DisplayConsoleView.displayAskUserEnterOption();
+            getUserInputSearchScreen();
+        }
+
+    }
     private void getUserInputAndSwitchScreen() {
         try {
             keyboard.nextLine();
@@ -170,6 +198,24 @@ public class ManageScreen {
 
     private ScreenName convertScreenNumberToName(int userInput) {
         return switch (userInput) {
+            case 0 -> ScreenName.Exit;
+            default -> ScreenName.MainScreen;
+        };
+    }
+
+    private ScreenName convertLeaderBoardScreenNumberToName(int userInput){
+        return switch (userInput){
+            case 1 -> ScreenName.MainScreen;
+            case 2 -> ScreenName.SearchLeaderBoardScreen;
+            case 0 -> ScreenName.Exit;
+            default -> ScreenName.MainScreen;
+        };
+    }
+
+    private ScreenName convertLeaderBoardScreenNumberToNameBack(int userInput){
+        return switch (userInput){
+            case 1 -> ScreenName.MainScreen;
+            case 2 -> ScreenName.LeaderboardScreen;
             case 0 -> ScreenName.Exit;
             default -> ScreenName.MainScreen;
         };
