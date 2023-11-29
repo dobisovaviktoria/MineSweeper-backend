@@ -184,6 +184,9 @@ public class MineSweeperBoard {
         if (cells[row][column].getMine()) {
             checkCellMine(row, column, random);
         }
+        else {
+            cells[row][column].setMineCell();
+        }
     }
 
     /**
