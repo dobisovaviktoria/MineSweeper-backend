@@ -31,5 +31,6 @@ public final class TextConstant {
     public static final String NO_PLAYERS = "There are no players stored";
     public static final String LOST_GAME = "Sorry! You have lost the game, good luck next time.";
     public static final String SCORE = "Your Score: %d%n";
+    public static final String PRESS_ENTER = "Press enter to continue: ";
 }
 
