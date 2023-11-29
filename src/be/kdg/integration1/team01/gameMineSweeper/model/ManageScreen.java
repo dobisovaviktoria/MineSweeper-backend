@@ -21,6 +21,7 @@ public class ManageScreen {
         keyboard = new Scanner(System.in);
         mineSweeperBoard = new MineSweeperBoard(GRID_SIZE, MINE_COUNT);
         player = new Player();
+        player.setBoard_dimension((GRID_SIZE*GRID_SIZE) + "");
     }
 
     /**
