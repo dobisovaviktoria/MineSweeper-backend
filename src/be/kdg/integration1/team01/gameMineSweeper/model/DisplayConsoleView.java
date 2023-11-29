@@ -213,5 +213,8 @@ public final class DisplayConsoleView {
     public static void lostGame(){
         System.out.println(TextConstant.LOST_GAME);
     }
+    public static void wonGame(){
+        System.out.println(TextConstant.WON_GAME);
+    }
 }
 

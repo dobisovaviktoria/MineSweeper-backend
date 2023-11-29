@@ -32,7 +32,7 @@ public class ManageScreen {
         DisplayConsoleView.displayAskPlayerInformation();
         getPlayerInformation();
 
-        while (!mineSweeperBoard.isWon()) {
+        while (true) {
             switchScreen(ScreenName.MainScreen);
         }
     }
@@ -78,8 +78,22 @@ public class ManageScreen {
                 mineSweeperBoard.revealCell(positionToListIndex(row), positionToListIndex(column));
                 mineSweeperBoard.increaseRevealedCellCount();
 
+                if (mineSweeperBoard.isWon()){
+                    DBOperations.insertPlayer(player);
+                    mineSweeperBoard.revealAllCells();
+                    DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
+                    DisplayConsoleView.wonGame();
+                    System.out.print(TextConstant.PRESS_ENTER);
+                    try {
+                        System.in.read();
+                    } catch (Exception e) { }
+                    switchScreen(ScreenName.LeaderboardScreen);
+                    return;
+                }
+
                 if (mineSweeperBoard.isCellMine(positionToListIndex(row), positionToListIndex(column))){
                     mineSweeperBoard.revealAllCells();
+                    DBOperations.insertPlayer(player);
                     DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
                     DisplayConsoleView.lostGame();
                     System.out.print(TextConstant.PRESS_ENTER);
