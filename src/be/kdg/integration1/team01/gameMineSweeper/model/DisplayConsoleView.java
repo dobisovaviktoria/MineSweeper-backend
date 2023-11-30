@@ -12,11 +12,18 @@ public final class DisplayConsoleView {
     public static void displayLeaderBoardSearch(ArrayList<Player> players){
         displayScreenTitle(TextConstant.LEADERBOARD_SEARCH_SCREEN_TITLE);
         if (players != null && !players.isEmpty()){
-            System.out.printf("%-15s | %-6s | %-20s | %-6s\n", "Name", "Score", "Time", "Board Dimension");
+            boolean name = true;
+            for(Player playerName: players){
+                if(name){
+                    System.out.println(TextConstant.LEADERBOARD_SEARCH_NAME_TEXT+playerName.getName());
+                    name = false;
+                }
+
+            }
+            System.out.printf("%-6s | %-20s | %-6s\n", "Score", "Time", "Board Dimension");
 
             for (Player player: players) {
-                System.out.printf( "%-15s | %-6s | %-20s | %-6s\n",
-                        player.getName(),
+                System.out.printf( " %-6s | %-20s | %-6s\n",
                         player.getScore(),
                         player.getScore_time(),
                         player.getBoard_dimension()

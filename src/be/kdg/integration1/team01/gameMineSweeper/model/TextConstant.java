@@ -13,6 +13,7 @@ public final class TextConstant {
     public static final String ENTER_NUMBER_OF_OPTION = "Please enter the number of the option: ";
     public static final String ENTER_ROW_NUMBER = "Enter the row number: ";
     public static final String ENTER_COLUMN_NUMBER = "Enter the column number: ";
+    public static final String LEADERBOARD_SEARCH_NAME_TEXT = "High scores of ";
     public static final String DO_YOU_WANT_FLAG = "Do you want to flag it (n default/y)? ";
     public static final String MAIN_SCREEN_TITLE = "Welcome";
     public static final String LEADERBOARD_SEARCH_TITLE = "Search";
