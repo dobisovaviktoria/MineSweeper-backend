@@ -224,7 +224,8 @@ public final class DisplayConsoleView {
     }
 
     public static void displayAskPlayerInformation() {
-        displayScreenTitle(TextConstant.MINESWEEPER_GAME_TITLE);
+        displayBanner();
+        //displayScreenTitle(TextConstant.MINESWEEPER_GAME_TITLE);
         System.out.println(TextConstant.PLAYER_INFORMATION_SUB_TITLE);
         System.out.println(TextConstant.ENTER_NAME);
     }
@@ -240,6 +241,9 @@ public final class DisplayConsoleView {
     }
     public static void displayInvalidInput(){
         System.out.println(TextConstant.INVALID_INPUT);
+    }
+    public static void displayBanner(){
+        System.out.println(TextConstant.BANNER);
     }
 }
 
