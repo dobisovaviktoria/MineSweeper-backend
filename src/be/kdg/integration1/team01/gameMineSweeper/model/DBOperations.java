@@ -59,6 +59,43 @@ public class DBOperations {
         }
     }
 
+
+
+    public  static ArrayList<Player> SearchPlayerScore(String search) {
+        System.out.println("Hey");
+        try(Connection connection = DatabaseConnection.getConnection()){
+            Statement stmt = connection.createStatement();
+            String sql = "select " +
+                    "initCap(player_name) as player_name, " +
+                    "score, " +
+                    "to_char(score_time,'yyyy/mm/dd HH:MI:SS') as score_time, " +
+                    "coalesce(minesweeper_board_dimension,'') as board_dimension " +
+                    "from INT_leaderboard "+
+                    "where player_name = ? " +
+                    "order by score desc, score_time desc " +
+                    "fetch first 5 rows  with ties";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)){
+                ArrayList<Player> players = new ArrayList<>();
+                preparedStatement.setString(1, search);
+                ResultSet resultSet = preparedStatement.executeQuery();
+//                System.out.printf("%-15s | %-6s | %-20s\n","Name", "Score", "Time");
+                while (resultSet.next()){
+                    Player player = new Player(
+                            resultSet.getString("player_name"),
+                            resultSet.getInt("score"),
+                            resultSet.getString("score_time"),
+                            resultSet.getString("board_dimension")
+                            );
+                    players.add(player);
+                }
+                return players;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return new ArrayList<Player>();
+        }
+    }
+
     public static void showPlayerPersonalScore(Player player) {
         try(Connection connection = DatabaseConnection.getConnection()){
             Statement stmt = connection.createStatement();
@@ -67,6 +104,7 @@ public class DBOperations {
                     "score, " +
                     "to_char(score_time,'yyyy/mm/dd HH:MI:SS') as score_time, " +
                     "coalesce(minesweeper_board_dimension,'') as board_dimension " +
+                    "from INT_leaderboard "+
                     "where player_name = ? " +
                     "order by score desc, score_time desc " +
                     "fetch first 5 rows  with ties";
@@ -85,13 +123,12 @@ public class DBOperations {
             e.printStackTrace();
         }
     }
-
-
     public static void main(String[] args) {
-        Player newPlayer = new Player("Test",10, "180");
+//        Player newPlayer = new Player("Natsu",10, "180");
 //        DBOperations.insertPlayer(newPlayer);
 //        DBOperations.showHighScores();
-        DBOperations.showPlayerPersonalScore(newPlayer);
+//        DBOperations.SearchPlayerScore("Natstu");
+//        DBOperations.showPlayerPersonalScore(newPlayer);
 //        System.out.println(newPlayer.getName());
     }
 }

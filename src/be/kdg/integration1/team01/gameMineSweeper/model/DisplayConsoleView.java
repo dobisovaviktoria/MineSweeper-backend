@@ -1,13 +1,35 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class DisplayConsoleView {
-    public static void displayLeaderBoardSearch(){
+    public static void displayAskUserSearchInput(){
+        displayScreenTitle(TextConstant.LEADERBOARD_SEARCH_TITLE);
+        System.out.println(TextConstant.ENTER_NAME_LEADERBOARD);
+
+    }
+    public static void displayLeaderBoardSearch(ArrayList<Player> players){
         displayScreenTitle(TextConstant.LEADERBOARD_SEARCH_SCREEN_TITLE);
+        if (players != null && !players.isEmpty()){
+            System.out.printf("%-15s | %-6s | %-20s | %-6s\n", "Name", "Score", "Time", "Board Dimension");
+
+            for (Player player: players) {
+                System.out.printf( "%-15s | %-6s | %-20s | %-6s\n",
+                        player.getName(),
+                        player.getScore(),
+                        player.getScore_time(),
+                        player.getBoard_dimension()
+                );
+            }
+        }else {
+            displayNoPlayers();
+        }
+        System.out.println();
         System.out.println(TextConstant.OPTIONS);
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
-        System.out.println(TextConstant.LEADERBOARD_BACK_OPTION);
+        System.out.println(TextConstant.LEADERBOARD_SEARCH_OPTION);
+        System.out.println(TextConstant.LEADERBOARD_PAGE_OPTION);
         System.out.println(TextConstant.EXIT_OPTION);
     }
     public static void displayLeaderBoard(List<Player> players) {

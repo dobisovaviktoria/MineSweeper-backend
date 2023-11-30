@@ -1,5 +1,6 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
@@ -162,14 +163,29 @@ public class ManageScreen {
                 getUserInputSearchScreen();
             }
             case SearchLeaderBoardScreen -> {
-                DisplayConsoleView.displayLeaderBoardSearch();
-                getUserInputSearchScreenBack();
+                DisplayConsoleView.displayAskUserSearchInput();
+//                if(getUserSearch() != null){
+                ArrayList<Player> players = DBOperations.SearchPlayerScore(getUserSearch());
+                    DisplayConsoleView.displayLeaderBoardSearch(players);
+//                    DBOperations.SearchPlayerScore(getUserSearch());
+                    getUserInputSearchScreenBack();
+//                }
+//
+            }
+            case SearchScreen -> {
+                DisplayConsoleView.displayAskUserSearchInput();
+                getUserSearch();
             }
             case Exit -> System.exit(0);
             default -> DisplayConsoleView.displayInvalidCommand();
         }
     }
 
+    public  String getUserSearch(){
+
+      String input = keyboard.next();
+        return input;
+    }
     private void getUserInputSearchScreenBack(){
         try {
             int input = keyboard.nextInt();
@@ -251,11 +267,13 @@ public class ManageScreen {
     private ScreenName convertLeaderBoardScreenNumberToNameBack(int userInput){
         return switch (userInput){
             case 1 -> ScreenName.MainScreen;
-            case 2 -> ScreenName.LeaderboardScreen;
+            case 2 -> ScreenName.SearchLeaderBoardScreen;
+            case 3 -> ScreenName.LeaderboardScreen;
             case 0 -> ScreenName.Exit;
             default -> ScreenName.MainScreen;
         };
     }
+
 
     /**
      * Gets player information.
