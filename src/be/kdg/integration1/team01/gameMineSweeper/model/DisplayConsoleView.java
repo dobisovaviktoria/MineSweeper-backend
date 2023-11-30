@@ -20,7 +20,7 @@ public final class DisplayConsoleView {
                 }
 
             }
-            System.out.printf("%-6s | %-20s | %-6s\n", "Score", "Time", "Board Dimension");
+            System.out.printf(" %-6s | %-20s | %-6s\n", "Score", "Time", "Board Dimension");
 
             for (Player player: players) {
                 System.out.printf( " %-6s | %-20s | %-6s\n",
