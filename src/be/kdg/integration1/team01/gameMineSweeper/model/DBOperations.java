@@ -62,9 +62,7 @@ public class DBOperations {
 
 
     public  static ArrayList<Player> SearchPlayerScore(String search) {
-        System.out.println("Hey");
         try(Connection connection = DatabaseConnection.getConnection()){
-            Statement stmt = connection.createStatement();
             String sql = "select " +
                     "initCap(player_name) as player_name, " +
                     "score, " +

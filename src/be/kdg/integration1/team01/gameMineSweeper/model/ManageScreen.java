@@ -182,7 +182,6 @@ public class ManageScreen {
     }
 
     public  String getUserSearch(){
-
       String input = keyboard.next();
         return input;
     }
