@@ -35,6 +35,15 @@ public final class TextConstant {
     public static final String LOST_GAME = "Sorry! You have lost the game, good luck next time.";
     public static final String WON_GAME = "Well done! You have won.";
     public static final String SCORE = "Your Score: %d%n";
+    public static final String BANNER = """
+ ___ ___  ____  ____     ___       _____ __    __    ___    ___  ____   ___  ____  
+|   |   ||    ||    \\   /  _]     / ___/|  |__|  |  /  _]  /  _]|    \\ /  _]|    \\ 
+| _   _ | |  | |  _  | /  [_     (   \\_ |  |  |  | /  [_  /  [_ |  o  )  [_ |  D  )
+|  \\_/  | |  | |  |  ||    _]     \\__  ||  |  |  ||    _]|    _]|   _/    _]|    / 
+|   |   | |  | |  |  ||   [_      /  \\ ||  `  '  ||   [_ |   [_ |  | |   [_ |    \\ 
+|   |   | |  | |  |  ||     |     \\    | \\      / |     ||     ||  | |     ||  .  \\
+|___|___||____||__|__||_____|      \\___|  \\_/\\_/  |_____||_____||__| |_____||__|\\_|
+ """;
     public static final String PRESS_ENTER = ConsoleColorConstant.getColorfulText("Press enter to continue!", ConsoleColorConstant.GREEN_TEXT);
 }
 
