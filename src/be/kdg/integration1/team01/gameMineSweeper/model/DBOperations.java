@@ -69,12 +69,12 @@ public class DBOperations {
                     "to_char(score_time,'yyyy/mm/dd HH:MI:SS') as score_time, " +
                     "coalesce(minesweeper_board_dimension,'') as board_dimension " +
                     "from INT_leaderboard "+
-                    "where player_name = ? " +
+                    "where lower(player_name) = ? " +
                     "order by score desc, score_time desc " +
                     "fetch first 5 rows  with ties";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)){
                 ArrayList<Player> players = new ArrayList<>();
-                preparedStatement.setString(1, search);
+                preparedStatement.setString(1, search.toLowerCase());
                 ResultSet resultSet = preparedStatement.executeQuery();
 //                System.out.printf("%-15s | %-6s | %-20s\n","Name", "Score", "Time");
                 while (resultSet.next()){

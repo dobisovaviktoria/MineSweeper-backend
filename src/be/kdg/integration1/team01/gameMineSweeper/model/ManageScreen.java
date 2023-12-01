@@ -164,13 +164,14 @@ public class ManageScreen {
             }
             case SearchLeaderBoardScreen -> {
                 DisplayConsoleView.displayAskUserSearchInput();
-//                if(getUserSearch() != null){
-                ArrayList<Player> players = DBOperations.SearchPlayerScore(getUserSearch());
+                String name = getUserSearch();
+                if(name != null && !name.isEmpty() && !name.isBlank()){
+                ArrayList<Player> players = DBOperations.SearchPlayerScore(name);
                     DisplayConsoleView.displayLeaderBoardSearch(players);
 //                    DBOperations.SearchPlayerScore(getUserSearch());
                     getUserInputSearchScreenBack();
-//                }
-//
+               }
+
             }
             case SearchScreen -> {
                 DisplayConsoleView.displayAskUserSearchInput();
@@ -191,6 +192,7 @@ public class ManageScreen {
             ScreenName screenName = convertLeaderBoardScreenNumberToNameBack(input);
             switchScreen(screenName);
         } catch (Exception ex){
+            keyboard.nextLine();
             DisplayConsoleView.displayInvalidCommand();
             DisplayConsoleView.displayAskUserEnterOption();
             getUserInputSearchScreenBack();
