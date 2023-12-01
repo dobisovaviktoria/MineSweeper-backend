@@ -13,6 +13,7 @@ public class ManageScreen {
     private final MineSweeperBoard mineSweeperBoard;
     public static final int GRID_SIZE = 9;
     public static final int MINE_COUNT = 10;
+    public static final int POINTS_VALUE = 5;
     protected Player player;
 
     /**
@@ -117,7 +118,7 @@ public class ManageScreen {
                     switchScreen(ScreenName.LeaderboardScreen);
                 }
                 else{
-                    player.setScore(player.getScore()+5);
+                    player.setScore(player.getScore()+POINTS_VALUE);
                 }
             } else if (!mineSweeperBoard.isCellRevealed(positionToListIndex(row), positionToListIndex(column)) &&
                     mineSweeperBoard.getCellNeighbours(positionToListIndex(row), positionToListIndex(column)) == 0) {

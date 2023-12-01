@@ -240,7 +240,7 @@ public class MineSweeperBoard {
             for (int y = minColumn; y <= maxColumn; y++) {
                 if (!cells[x][y].getMine() && !cells[x][y].getRevealed()) {
                     cells[x][y].reveal();
-                    player.setScore(player.getScore()+5);
+                    player.setScore(player.getScore()+ManageScreen.POINTS_VALUE);
                     revealedCellCount++;
                     if (cells[x][y].getNeighbours() == 0){
                         revealAllNeighbours(x, y, player);
