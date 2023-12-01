@@ -205,6 +205,7 @@ public class ManageScreen {
             ScreenName screenName = convertLeaderBoardScreenNumberToName(input);
             switchScreen(screenName);
         } catch (Exception ex){
+            keyboard.nextLine();
             DisplayConsoleView.displayInvalidCommand();
             DisplayConsoleView.displayAskUserEnterOption();
             getUserInputSearchScreen();
