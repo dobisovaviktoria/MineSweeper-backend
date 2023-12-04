@@ -7,8 +7,8 @@ public class Cell {
     private int neighbours;
 
     /**
-    * Changing the status of isRevealed to true
-    */
+     * Changing the status of isRevealed to true
+     */
     public void reveal() {
         isRevealed = true;
     }
@@ -30,10 +30,10 @@ public class Cell {
     }
 
     /**
-    * Toggle the value of isFlagged
-    * If the value is true then change it to false
-    * If the value is false then change it to true
-    */
+     * Toggle the value of isFlagged
+     * If the value is true then change it to false
+     * If the value is false then change it to true
+     */
     public void toggleFlagged() {
         isFlagged = !isFlagged;
     }
@@ -61,21 +61,19 @@ public class Cell {
      */
     @Override
     public String toString() {
-        if (isRevealed){
-            if (isMine){
-                return "M";
+        if (isRevealed) {
+            if (isMine) {
+                return Ansi.Red.colorize(Constant.MINE_CELL_SYMBOLS);
             } else if (neighbours > 0) {
-                return "" + neighbours;
+                return Ansi.Blue.colorize("" + neighbours);
             } else {
-                return " ";
-        }
-        }
-        else {
-            if (isFlagged){
-                return "F";
+                return Constant.EMPTY_CELL_SYMBOLS;
             }
-            else {
-                return "?";
+        } else {
+            if (isFlagged) {
+                return Ansi.Yellow.colorize(Constant.FLAG_CELL_SYMBOLS);
+            } else {
+                return Ansi.Green.colorize(Constant.UNREVEALED_CELL_SYMBOLS);
             }
         }
     }
