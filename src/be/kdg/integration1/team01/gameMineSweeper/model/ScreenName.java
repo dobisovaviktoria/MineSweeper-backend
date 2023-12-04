@@ -5,8 +5,11 @@ public enum ScreenName {
     HelpScreen,
     MineSweeperBoard,
     LeaderboardScreen,
-    SearchScreen,
     SearchLeaderBoardScreen,
     RulesScreen,
-    Exit;
+    Exit,
+    EmptyScreen,
+    MainScreenNotFound,
+    ScreenLeaderBoardSearchNotFound,
+    LeaderBoardScreenNotFount;
 }

@@ -4,62 +4,74 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class DisplayConsoleView {
-    public static void displayAskUserSearchInput(){
+    public static void displayAskUserSearchInput() {
         displayScreenTitle(TextConstant.LEADERBOARD_SEARCH_TITLE);
         System.out.println(TextConstant.ENTER_NAME_LEADERBOARD);
 
     }
-    public static void displayLeaderBoardSearch(ArrayList<Player> players){
+
+    public static void displayLeaderBoardSearch(ArrayList<Player> players) {
         displayScreenTitle(TextConstant.LEADERBOARD_SEARCH_SCREEN_TITLE);
-        if (players != null && !players.isEmpty()){
+        if (players != null && !players.isEmpty()) {
             boolean name = true;
-            for(Player playerName: players){
-                if(name){
-                    System.out.println(TextConstant.LEADERBOARD_SEARCH_NAME_TEXT+playerName.getName());
+            for (Player playerName : players) {
+                if (name) {
+                    System.out.println(TextConstant.LEADERBOARD_SEARCH_NAME_TEXT + playerName.getName());
                     name = false;
                 }
 
             }
             System.out.printf("%-6s | %-20s | %-6s\n", "Score", "Time", "Board Dimension");
 
-            for (Player player: players) {
-                System.out.printf( "%-6s | %-20s | %-6s\n",
+            for (Player player : players) {
+                System.out.printf("%-6s | %-20s | %-6s\n",
                         player.getScore(),
                         player.getScore_time(),
                         player.getBoard_dimension()
                 );
             }
-        }else {
+        } else {
             displayNoPlayers();
         }
+
         System.out.println();
+        displayLeaderBoardSearchOptions();
+    }
+
+    public static void displayLeaderBoardSearchOptions() {
         System.out.println(TextConstant.OPTIONS);
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
         System.out.println(TextConstant.LEADERBOARD_SEARCH_OPTION);
         System.out.println(TextConstant.LEADERBOARD_PAGE_OPTION);
         System.out.println(TextConstant.EXIT_OPTION);
+
+        displayAskUserEnterOption();
     }
+
     public static void displayLeaderBoard(List<Player> players) {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 
-        if (players != null && !players.isEmpty()){
+        if (players != null && !players.isEmpty()) {
             System.out.printf("%-15s | %-6s | %-20s | %-6s\n", "Name", "Score", "Time", "Board Dimension");
 
-            for (Player player: players) {
-                System.out.printf( "%-15s | %-6s | %-20s | %-6s\n",
+            for (Player player : players) {
+                System.out.printf("%-15s | %-6s | %-20s | %-6s\n",
                         player.getName(),
                         player.getScore(),
                         player.getScore_time(),
                         player.getBoard_dimension()
                 );
             }
-        }else {
+        } else {
             displayNoPlayers();
         }
 
         System.out.println();
-        System.out.println(TextConstant.OPTIONS);
+        displayLeaderBoardOptions();
+    }
 
+    public static void displayLeaderBoardOptions() {
+        System.out.println(TextConstant.OPTIONS);
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
         System.out.println(TextConstant.LEADERBOARD_SEARCH_OPTION);
         System.out.println(TextConstant.EXIT_OPTION);
@@ -68,7 +80,7 @@ public final class DisplayConsoleView {
     }
 
     public static void displayMainScreen(Player player) {
-        displayScreenTitle(TextConstant.MAIN_SCREEN_TITLE,player.getName());
+        displayScreenTitle(TextConstant.MAIN_SCREEN_TITLE, player.getName());
 
         System.out.println("Team 1 is developing mine sweeper ASCII game.\n" +
                 "A minesweeper is a small warship designed to remove \n" +
@@ -77,8 +89,11 @@ public final class DisplayConsoleView {
                 "minesweepers keep waterways clear for safe shipping.");
 
         System.out.println();
-        System.out.println(TextConstant.OPTIONS);
+        displayMainScreenOptions();
+    }
 
+    public static void displayMainScreenOptions() {
+        System.out.println(TextConstant.OPTIONS);
         System.out.println(TextConstant.RULES_PAGE_OPTION);
         System.out.println(TextConstant.HELP_PAGE_OPTION);
         System.out.println(TextConstant.LEADERBOARD_PAGE_OPTION);
@@ -105,8 +120,11 @@ public final class DisplayConsoleView {
                 "win the game.");
 
         System.out.println();
-        System.out.println(TextConstant.OPTIONS);
+        displayCommonSubScreenOptions();
+    }
 
+    public static void displayCommonSubScreenOptions() {
+        System.out.println(TextConstant.OPTIONS);
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
         System.out.println(TextConstant.EXIT_OPTION);
 
@@ -130,12 +148,7 @@ public final class DisplayConsoleView {
                 "win the game.");
 
         System.out.println();
-        System.out.println(TextConstant.OPTIONS);
-
-        System.out.println(TextConstant.MAIN_PAGE_OPTION);
-        System.out.println(TextConstant.EXIT_OPTION);
-
-        displayAskUserEnterOption();
+        displayCommonSubScreenOptions();
     }
 
     public static void displayMineSweeperBoardTitle() {
@@ -163,6 +176,7 @@ public final class DisplayConsoleView {
 
     public static void displayInvalidCommand() {
         System.out.println(TextConstant.INVALID_COMMAND);
+        System.out.println();
     }
 
     public static void displayInvalidPosition(int gridSize) {
@@ -181,9 +195,9 @@ public final class DisplayConsoleView {
         /*
          * Print numbers at the top
          * */
-        System.out.printf("%-3s", " ");
+        System.out.print(padRight("", 4, " "));
         for (int number = 0; number < gridSize; number++) {
-            System.out.printf("%-5s", number + 1);
+            System.out.printf(padRight((number + 1) + "", 5, " "));
         }
         System.out.println();
 
@@ -191,15 +205,15 @@ public final class DisplayConsoleView {
          * Print cells value
          * */
         for (int row = 0; row < gridSize; row++) {
-            System.out.printf("%-3s", row + 1);
+            System.out.printf(padRight((row + 1) + "", 3, " "));
             for (int column = 0; column < gridSize; column++) {
-                System.out.printf("%-5s", cells[row][column]);
+                System.out.printf(padRight(cells[row][column].toString(), 5, " "));
             }
             System.out.println();
         }
 
         for (int i = 0; i < gridSize; i++) {
-            System.out.printf("%-5s", "-");
+            System.out.printf("%-7s", "-");
         }
 
         System.out.println();
@@ -226,7 +240,8 @@ public final class DisplayConsoleView {
     public static void displayMineAndRevealCount(int mineCount, int revealCount, int gridSize) {
         System.out.printf(TextConstant.MINE_AND_REVEAL_COUNT, mineCount, revealCount, gridSize);
     }
-    public static void displayScore(Player player){
+
+    public static void displayScore(Player player) {
         System.out.printf(TextConstant.SCORE, player.getScore());
     }
 
@@ -237,20 +252,33 @@ public final class DisplayConsoleView {
         System.out.println(TextConstant.ENTER_NAME);
     }
 
-    public static void displayNoPlayers(){
+    public static void displayNoPlayers() {
         System.out.println(TextConstant.NO_PLAYERS);
     }
-    public static void lostGame(){
+
+    public static void lostGame() {
         System.out.println(TextConstant.LOST_GAME);
     }
-    public static void wonGame(){
+
+    public static void wonGame() {
         System.out.println(TextConstant.WON_GAME);
     }
-    public static void displayInvalidInput(){
+
+    public static void displayInvalidInput() {
         System.out.println(TextConstant.INVALID_INPUT);
+        System.out.println();
     }
-    public static void displayBanner(){
+
+    public static void displayBanner() {
         System.out.println(TextConstant.BANNER);
+    }
+
+    public static String padLeft(String inputString, int length, String padChar) {
+        return padChar.repeat(length) + inputString;
+    }
+
+    public static String padRight(String inputString, int length, String padChar) {
+        return inputString + padChar.repeat(length);
     }
 }
 

@@ -11,15 +11,15 @@ public class Player {
 
     }
 
-    public Player(String name , int score, String score_time, String board_dimension) {
+    public Player(String name, int score, String score_time, String board_dimension) {
         setName(name);
         this.score = score;
         this.score_time = score_time;
         this.board_dimension = board_dimension;
     }
 
-    public Player(String name , int score, String score_time) {
-        this(name,score,score_time,"");
+    public Player(String name, int score, String score_time) {
+        this(name, score, score_time, "");
     }
 
     public String getId() {
@@ -47,7 +47,7 @@ public class Player {
     }
 
     public void setScore(int score) {
-            this.score = score;
+        this.score = score;
     }
 
     public String getScore_time() {

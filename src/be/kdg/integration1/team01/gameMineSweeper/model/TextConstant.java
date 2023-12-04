@@ -22,10 +22,11 @@ public final class TextConstant {
     public static final String RULES_SCREEN_TITLE = "RULES";
     public static final String HELP_SCREEN_TITLE = "Help";
     public static final String MINESWEEPER_GAME_BOARD_SCREEN_TITLE = "Mine Sweeper Game";
-    public static final String INVALID_COMMAND = ConsoleColorConstant.getRedText("Invalid option! please enter a valid option.");
-    public static final String INVALID_INPUT = ConsoleColorConstant.getRedText("Invalid input! please enter a valid input.\n");
-    public static final String INVALID_ROW_COLUMN_NUMBER = ConsoleColorConstant.getRedText("Invalid row or column number!\nPlease enter a valid row and column between 1 and %s\n");
-    public static final String MINE_AND_REVEAL_COUNT = "Mine: %-14s Revealed Cells: %s of %s \n";
+    public static final String INVALID_COMMAND = Ansi.Red.colorize("Invalid option! please enter a valid option.");
+    public static final String INVALID_POINT = Ansi.Red.colorize("Invalid point!");
+    public static final String INVALID_INPUT = Ansi.Red.colorize("Invalid input! please enter a valid input.");
+    public static final String INVALID_ROW_COLUMN_NUMBER = Ansi.Red.colorize("Invalid row or column number!\nPlease enter a valid row and column between 1 and %s");
+    public static final String MINE_AND_REVEAL_COUNT = "Mine: %-14s Revealed Cells: %s of %s";
     public static final String NAME_INVALID = "Name is invalid";
     public static final String MINESWEEPER_GAME_TITLE = "Mine Sweeper Game";
     public static final String PLAYER_INFORMATION_SUB_TITLE = "Player Information";
@@ -37,14 +38,14 @@ public final class TextConstant {
     public static final String WON_GAME = "Well done! You have won.";
     public static final String SCORE = "Your Score: %d%n";
     public static final String BANNER = """
- ___ ___  ____  ____     ___       _____ __    __    ___    ___  ____   ___  ____  
-|   |   ||    ||    \\   /  _]     / ___/|  |__|  |  /  _]  /  _]|    \\ /  _]|    \\ 
-| _   _ | |  | |  _  | /  [_     (   \\_ |  |  |  | /  [_  /  [_ |  o  )  [_ |  D  )
-|  \\_/  | |  | |  |  ||    _]     \\__  ||  |  |  ||    _]|    _]|   _/    _]|    / 
-|   |   | |  | |  |  ||   [_      /  \\ ||  `  '  ||   [_ |   [_ |  | |   [_ |    \\ 
-|   |   | |  | |  |  ||     |     \\    | \\      / |     ||     ||  | |     ||  .  \\
-|___|___||____||__|__||_____|      \\___|  \\_/\\_/  |_____||_____||__| |_____||__|\\_|
- """;
-    public static final String PRESS_ENTER = ConsoleColorConstant.getColorfulText("Press enter to continue!", ConsoleColorConstant.GREEN_TEXT);
+             ___ ___  ____  ____     ___       _____ __    __    ___    ___  ____   ___  ____  
+            |   |   ||    ||    \\   /  _]     / ___/|  |__|  |  /  _]  /  _]|    \\ /  _]|    \\ 
+            | _   _ | |  | |  _  | /  [_     (   \\_ |  |  |  | /  [_  /  [_ |  o  )  [_ |  D  )
+            |  \\_/  | |  | |  |  ||    _]     \\__  ||  |  |  ||    _]|    _]|   _/    _]|    / 
+            |   |   | |  | |  |  ||   [_      /  \\ ||  `  '  ||   [_ |   [_ |  | |   [_ |    \\ 
+            |   |   | |  | |  |  ||     |     \\    | \\      / |     ||     ||  | |     ||  .  \\
+            |___|___||____||__|__||_____|      \\___|  \\_/\\_/  |_____||_____||__| |_____||__|\\_|
+             """;
+    public static final String PRESS_ENTER = Ansi.Green.colorize("Press enter to continue!");
 }
 
