@@ -76,7 +76,27 @@ fabric.properties
 # Android studio 3.1+ serialized cache file
 .idea/caches/build_file_checksums.ser
 
+#
 .idea/intellij-javadocs-4.0.1.xml
+
+# Cached settings for asset import wizard from the last time it was used
+.idea/assetWizardSettings.xml
+
+# Cache of local project state
+**/.idea/$CACHE_FILE$
+
+# Checksum of all Gradle build files, prompts for local project
+# sync when Gradle build changes are made
+.idea/caches
+
+# Compiler file types and bytecode target for the project
+**/.idea/compiler.xml
+
+# Dictionaries - collection of developer specific spell check ignores
+# **/.idea/dictionaries
+
+# How the project uses VCS
+.idea/vcs.xml
 
 ### Mac OS ###
 .DS_Store

@@ -7,10 +7,10 @@ public class CellBoundary {
     private int maxColumn;
 
     public CellBoundary(int minRow, int maxRow, int minColumn, int maxColumn) {
-        this.minRow = minRow;
-        this.maxRow = maxRow;
-        this.minColumn = minColumn;
-        this.maxColumn = maxColumn;
+        setMinRow(minRow);
+        setMaxRow(maxRow);
+        setMinColumn(minColumn);
+        setMaxColumn(maxColumn);
     }
 
     public int getMinRow() {
