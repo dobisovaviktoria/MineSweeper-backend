@@ -43,7 +43,7 @@ public final class DisplayConsoleView {
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
         System.out.println(TextConstant.LEADERBOARD_SEARCH_OPTION);
         System.out.println(TextConstant.LEADERBOARD_PAGE_OPTION);
-        System.out.println(TextConstant.EXIT_OPTION);
+        System.out.println(TextConstant.QUIT_OPTION);
 
         displayAskUserEnterOption();
     }
@@ -74,7 +74,7 @@ public final class DisplayConsoleView {
         System.out.println(TextConstant.OPTIONS);
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
         System.out.println(TextConstant.LEADERBOARD_SEARCH_OPTION);
-        System.out.println(TextConstant.EXIT_OPTION);
+        System.out.println(TextConstant.QUIT_OPTION);
 
         displayAskUserEnterOption();
     }
@@ -98,7 +98,7 @@ public final class DisplayConsoleView {
         System.out.println(TextConstant.HELP_PAGE_OPTION);
         System.out.println(TextConstant.LEADERBOARD_PAGE_OPTION);
         System.out.println(TextConstant.GAME_BOARD_PAGE_OPTION);
-        System.out.println(TextConstant.EXIT_OPTION);
+        System.out.println(TextConstant.QUIT_OPTION);
 
         displayAskUserEnterOption();
     }
@@ -126,7 +126,7 @@ public final class DisplayConsoleView {
     public static void displayCommonSubScreenOptions() {
         System.out.println(TextConstant.OPTIONS);
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
-        System.out.println(TextConstant.EXIT_OPTION);
+        System.out.println(TextConstant.QUIT_OPTION);
 
         displayAskUserEnterOption();
     }
@@ -195,9 +195,9 @@ public final class DisplayConsoleView {
         /*
          * Print numbers at the top
          * */
-        System.out.print(padRight("", 4, " "));
+        System.out.print(Utility.padRight("", 4, " "));
         for (int number = 0; number < gridSize; number++) {
-            System.out.printf(padRight((number + 1) + "", 5, " "));
+            System.out.printf(Utility.padRight((number + 1) + "", 5, " "));
         }
         System.out.println();
 
@@ -205,9 +205,9 @@ public final class DisplayConsoleView {
          * Print cells value
          * */
         for (int row = 0; row < gridSize; row++) {
-            System.out.printf(padRight((row + 1) + "", 3, " "));
+            System.out.printf(Utility.padRight((row + 1) + "", 3, " "));
             for (int column = 0; column < gridSize; column++) {
-                System.out.printf(padRight(cells[row][column].toString(), 5, " "));
+                System.out.printf(Utility.padRight(cells[row][column].toString(), 5, " "));
             }
             System.out.println();
         }
@@ -269,16 +269,12 @@ public final class DisplayConsoleView {
         System.out.println();
     }
 
+    public static void displayQuitMessage() {
+        System.out.println(TextConstant.QUIT_GAME);
+    }
+
     public static void displayBanner() {
         System.out.println(TextConstant.BANNER);
-    }
-
-    public static String padLeft(String inputString, int length, String padChar) {
-        return padChar.repeat(length) + inputString;
-    }
-
-    public static String padRight(String inputString, int length, String padChar) {
-        return inputString + padChar.repeat(length);
     }
 }
 
