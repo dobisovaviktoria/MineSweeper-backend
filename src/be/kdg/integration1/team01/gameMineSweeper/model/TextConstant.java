@@ -1,16 +1,15 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
 public final class TextConstant {
-    public static final String EXIT_OPTION = "0. EXIT";
-    public static final String MAIN_PAGE_OPTION = "1. Main Page";
-    public static final String RULES_PAGE_OPTION = "1. Rules";
-    public static final String HELP_PAGE_OPTION = "2. Help";
-    public static final String LEADERBOARD_PAGE_OPTION = "3. Leaderboard";
-    public static final String LEADERBOARD_SEARCH_OPTION = "2. Search player";
-    public static final String LEADERBOARD_BACK_OPTION = "2. Leaderboard";
+    public static final String QUIT_OPTION = "Q. Quit";
+    public static final String MAIN_PAGE_OPTION = "M. Main Page";
+    public static final String RULES_PAGE_OPTION = "R. Rules";
+    public static final String HELP_PAGE_OPTION = "H. Help";
+    public static final String LEADERBOARD_PAGE_OPTION = "L. Leaderboard";
+    public static final String LEADERBOARD_SEARCH_OPTION = "F. Search player";
     public static final String ENTER_NAME_LEADERBOARD = "Enter name:";
-    public static final String GAME_BOARD_PAGE_OPTION = "4. Game board (start)";
-    public static final String ENTER_NUMBER_OF_OPTION = "Please enter the number of the option: ";
+    public static final String GAME_BOARD_PAGE_OPTION = "G. Game board (start)";
+    public static final String ENTER_NUMBER_OF_OPTION = "Please enter the letter of the option: ";
     public static final String ENTER_ROW_NUMBER = "Enter the row number: ";
     public static final String ENTER_COLUMN_NUMBER = "Enter the column number: ";
     public static final String LEADERBOARD_SEARCH_NAME_TEXT = "High scores of ";
@@ -19,7 +18,7 @@ public final class TextConstant {
     public static final String LEADERBOARD_SEARCH_TITLE = "Search";
     public static final String LEADERBOARD_SCREEN_TITLE = "Leaderboard";
     public static final String LEADERBOARD_SEARCH_SCREEN_TITLE = "Leaderboard search";
-    public static final String RULES_SCREEN_TITLE = "RULES";
+    public static final String RULES_SCREEN_TITLE = "Rules";
     public static final String HELP_SCREEN_TITLE = "Help";
     public static final String MINESWEEPER_GAME_BOARD_SCREEN_TITLE = "Mine Sweeper Game";
     public static final String INVALID_COMMAND = Ansi.Red.colorize("Invalid option! please enter a valid option.");
@@ -47,5 +46,6 @@ public final class TextConstant {
             |___|___||____||__|__||_____|      \\___|  \\_/\\_/  |_____||_____||__| |_____||__|\\_|
              """;
     public static final String PRESS_ENTER = Ansi.Green.colorize("Press enter to continue!");
+    public static final String QUIT_GAME = Ansi.Purple.colorize("Thank you for playing Mine Sweeper!");
 }
 
