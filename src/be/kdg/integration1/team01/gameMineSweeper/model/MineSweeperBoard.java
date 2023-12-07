@@ -173,13 +173,13 @@ public class MineSweeperBoard {
     }
 
     private void assignUniqueMineCell() {
-        int row = random.nextInt(gridSize);
-        int column = random.nextInt(gridSize);
-        if (cells[row][column].getMine()) {
-            assignUniqueMineCell();
-        } else {
-            cells[row][column].setMineCell();
-        }
+        int row, column;
+        do {
+            row = random.nextInt(gridSize);
+            column = random.nextInt(gridSize);
+        } while (cells[row][column].getMine());
+
+        cells[row][column].setMineCell();
     }
 
     /**
@@ -228,7 +228,7 @@ public class MineSweeperBoard {
      * @param column the column
      * @return the boolean
      */
-    public boolean checkUnrevealedCell(int row, int column, Player player) {
+    public boolean handleUnrevealedCell(int row, int column) {
         if (isRevealedCell(positionToListIndex(row), positionToListIndex(column)) &&
                 getCellNeighbours(positionToListIndex(row), positionToListIndex(column)) != 0) {
 
@@ -237,7 +237,6 @@ public class MineSweeperBoard {
 
             return true;
         }
-
         return false;
     }
 
@@ -253,20 +252,17 @@ public class MineSweeperBoard {
      * @param column the column
      * @return the boolean
      */
-    public boolean checkRevealedCell(int row, int column, Player player) {
+    public boolean checkRevealedCell(int row, int column) {
         if (isRevealedCell(positionToListIndex(row), positionToListIndex(column)) &&
                 getCellNeighbours(positionToListIndex(row), positionToListIndex(column)) == 0) {
-
-            revealAllNeighbours(positionToListIndex(row), positionToListIndex(column), player);
-
+            revealAllNeighbours(positionToListIndex(row), positionToListIndex(column));
             return true;
         }
-
         return false;
     }
 
 
-    public boolean checkWin() {
+    public boolean handleWin() {
         if (isWon()) {
             revealAllCells();
             return true;
@@ -275,34 +271,59 @@ public class MineSweeperBoard {
         return false;
     }
 
-    public boolean checkMineCell(int row, int column) {
+    public boolean handleMineCell(int row, int column) {
         if (isMineCell(positionToListIndex(row), positionToListIndex(column))) {
             revealAllCells();
-//            initMineSweeperGridBoard();
             return true;
         }
-
         return false;
     }
 
     /**
      * Reveal all neighbours.
      */
-    public void revealAllNeighbours(int row, int column, Player player) {
+    public void revealAllNeighbours(int row, int column) {
         CellBoundary cb = getCellBoundary(row, column);
 
         for (int x = cb.getMinRow(); x <= cb.getMaxRow(); x++) {
             for (int y = cb.getMinColumn(); y <= cb.getMaxColumn(); y++) {
                 if (!cells[x][y].getMine() && !cells[x][y].getRevealed()) {
                     cells[x][y].reveal();
-                    player.setScore(player.getScore() + Constant.POINTS_VALUE);
                     revealedCellCount++;
                     if (cells[x][y].getNeighbours() == 0) {
-                        revealAllNeighbours(x, y, player);
+                        revealAllNeighbours(x, y);
                     }
                 }
             }
         }
+    }
+
+    public MineSweeperState gameMove(int row, int column) {
+        /* Check if the values with the range of the board
+         * if they are, the cell gets revealed
+         * if not, asks for input once again
+         */
+        if (isInputPositionValid(row, column)) {
+            /*
+             * Check if cell is not revealed to reveal it
+             * */
+            if (handleUnrevealedCell(row, column)) {
+
+                if (handleWin()) {
+                    return MineSweeperState.WonGame;
+                }
+
+                if (handleMineCell(row, column)) {
+                    return MineSweeperState.MineCell;
+                }
+
+                return MineSweeperState.ContinuePlaying;
+            } else {
+                checkRevealedCell(row, column);
+                return MineSweeperState.RevealedNeighbours;
+            }
+        }
+        return MineSweeperState.InvalidPosition;
     }
 
     private CellBoundary getCellBoundary(int row, int column) {
@@ -336,6 +357,15 @@ public class MineSweeperBoard {
         return revealedCellCount;
     }
 
+    /**
+     * Gets mine cell count.
+     *
+     * @return the mine cell count
+     */
+    public int getMineCellCount() {
+        return mineCellCount;
+    }
+
     public void increaseRevealedCellCount() {
         revealedCellCount++;
     }
@@ -353,6 +383,45 @@ public class MineSweeperBoard {
      */
     private int positionToListIndex(int value) {
         return value - 1;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder result = new StringBuilder();
+
+        /*
+         * Get grid size from cells.length
+         */
+        int gridSize = cells.length;
+
+        result.append("\n");
+        
+        /*
+         * Print numbers at the top
+         */
+        result.append(Utility.padRight("", 4, " "));
+        for (int number = 0; number < gridSize; number++) {
+            result.append(Utility.padRight((number + 1) + "", 5, " "));
+        }
+        result.append("\n");
+
+        /*
+         * Print cells value
+         */
+        for (int row = 0; row < gridSize; row++) {
+            result.append(Utility.padRight((row + 1) + "", 3, " "));
+            for (int column = 0; column < gridSize; column++) {
+                result.append(Utility.padRight(cells[row][column].toString(), 5, " "));
+            }
+            result.append("\n");
+        }
+
+        for (int i = 0; i < gridSize; i++) {
+            result.append(String.format("%-7s", "-"));
+        }
+        result.append("\n");
+
+        return result.toString();
     }
 }
 

@@ -12,6 +12,7 @@ public class ManageScreen {
     private final Scanner keyboard;
     private final MineSweeperBoard mineSweeperBoard;
     protected Player player;
+    private ScreenName currentScreen;
 
     /**
      * Instantiates a new Screen board - constructor.
@@ -32,7 +33,7 @@ public class ManageScreen {
         getPlayerInformation();
 
         while (true) {
-            switchScreen(ScreenName.MainScreen);
+            switchScreen(ScreenName.MainScreen.letter);
         }
     }
 
@@ -43,7 +44,8 @@ public class ManageScreen {
      * and display the game board
      */
     public void playGame() {
-        DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), Constant.MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
+//        DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), Constant.MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
+        System.out.println(mineSweeperBoard.toString());
         getInputPosition();
     }
 
@@ -76,52 +78,70 @@ public class ManageScreen {
     }
 
     private void gameMove(int row, int column) {
-        /* Check if the values with the range of the board
-         * if they are, the cell gets revealed
-         * if not, asks for input once again
-         */
-        if (mineSweeperBoard.isInputPositionValid(row, column)) {
-            /*
-             * Check if cell is not revealed to reveal it
-             * */
-            if (mineSweeperBoard.checkUnrevealedCell(row, column, player)) {
 
-                if (mineSweeperBoard.checkWin()) {
-                    DBOperations.insertPlayer(player);
-                    DisplayConsoleView
-                            .displayMineSweeperBoard(mineSweeperBoard.getCells(),
-                                    Constant.MINE_COUNT,
-                                    mineSweeperBoard.getRevealedCellCount(),
-                                    player);
-                    DisplayConsoleView.wonGame();
-                    pressEnterToContinue();
+        MineSweeperState mineSweeperState = mineSweeperBoard.gameMove(row, column);
 
-                    switchScreen(ScreenName.LeaderboardScreen);
-                    return;
-                }
-
-                if (mineSweeperBoard.checkMineCell(row, column)) {
-                    DBOperations.insertPlayer(player);
-                    DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), Constant.MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
-                    DisplayConsoleView.lostGame();
-                    mineSweeperBoard.initMineSweeperGridBoard();
-                    pressEnterToContinue();
-                    player.setScore(0);
-                    switchScreen(ScreenName.LeaderboardScreen);
-                } else {
-                    player.setScore(player.getScore() + Constant.POINTS_VALUE);
-                }
-            } else {
-                mineSweeperBoard.checkRevealedCell(row, column, player);
-            }
-
-            playGame();
-
-        } else {
+        if (mineSweeperState == MineSweeperState.InvalidPosition) {
             DisplayConsoleView.displayInvalidPosition(Constant.GRID_SIZE);
             keyboard.nextLine();
             getInputPosition();
+        } else if (mineSweeperState == MineSweeperState.WonGame ||
+                mineSweeperState == MineSweeperState.LostGame ||
+                mineSweeperState == MineSweeperState.MineCell) {
+            System.out.println(mineSweeperBoard.toString());
+            goToLeaderboard();
+        } else if (mineSweeperState == MineSweeperState.ContinuePlaying ||
+                mineSweeperState == MineSweeperState.RevealedNeighbours) {
+            System.out.println(mineSweeperBoard.toString());
+            getInputPosition();
         }
+
+//        /* Check if the values with the range of the board
+//         * if they are, the cell gets revealed
+//         * if not, asks for input once again
+//         */
+//        if (mineSweeperBoard.isInputPositionValid(row, column)) {
+//            /*
+//             * Check if cell is not revealed to reveal it
+//             * */
+//            if (mineSweeperBoard.checkUnrevealedCell(row, column, player)) {
+//
+//                if (mineSweeperBoard.checkWin()) {
+//                    DBOperations.insertPlayer(player);
+//                    DisplayConsoleView
+//                            .displayMineSweeperBoard(mineSweeperBoard.getCells(),
+//                                    Constant.MINE_COUNT,
+//                                    mineSweeperBoard.getRevealedCellCount(),
+//                                    player);
+//                    DisplayConsoleView.wonGame();
+//                    pressEnterToContinue();
+//
+//                    switchScreen(ScreenName.LeaderboardScreen);
+//                    return;
+//                }
+//
+//                if (mineSweeperBoard.checkMineCell(row, column)) {
+//                    DBOperations.insertPlayer(player);
+//                    DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), Constant.MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
+//                    DisplayConsoleView.lostGame();
+//                    mineSweeperBoard.initMineSweeperGridBoard();
+//                    pressEnterToContinue();
+//                    player.setScore(0);
+//                    switchScreen(ScreenName.LeaderboardScreen);
+//                } else {
+//                    player.setScore(player.getScore() + Constant.POINTS_VALUE);
+//                }
+//            } else {
+//                mineSweeperBoard.checkRevealedCell(row, column, player);
+//            }
+//
+//            playGame();
+//
+//        }
+    }
+
+    private void goToLeaderboard() {
+        switchScreen(ScreenName.LeaderboardScreen.letter);
     }
 
     private void pressEnterToContinue() {
@@ -137,65 +157,112 @@ public class ManageScreen {
      * This method filters the screen and display
      * the one that player chose.
      *
-     * @param screenName the screen name
+     * @param userInputOption the screen name
      */
-    public void switchScreen(ScreenName screenName) {
-        switch (screenName) {
+    public ScreenName switchScreen(String userInputOption) {
+
+        ScreenName screenName = ScreenName.valueOfLabel(userInputOption);
+        if (currentScreen == screenName)
+            return currentScreen;
+
+        if (screenName == ScreenName.MainScreen) {
+            return displaySwitchScreen(screenName);
+        } else {
+            return handleSwitchScreen(screenName);
+        }
+    }
+
+    public ScreenName handleSwitchScreen(ScreenName screenName) {
+        if (currentScreen.subScreen.contains(screenName.letter.toLowerCase())) {
+            return displaySwitchScreen(screenName);
+        }
+        return displaySwitchScreen(ScreenName.InvalidScreen);
+    }
+
+    private ScreenName displaySwitchScreen(ScreenName screenName) {
+        currentScreen = screenName;
+        return switch (screenName) {
             case MainScreen -> {
-                DisplayConsoleView.displayMainScreen(player);
-                getUserInputAndSwitchMainScreen();
+                showMainScreen();
+                yield ScreenName.MainScreen;
             }
             case HelpScreen -> {
-                DisplayConsoleView.displayHelpScreen();
-                getUserInputAndSwitchScreen();
+                showHelpScreen();
+                yield ScreenName.HelpScreen;
             }
             case RulesScreen -> {
-                DisplayConsoleView.displayRulesScreen();
-                getUserInputAndSwitchScreen();
+                showRulesScreen();
+                yield ScreenName.RulesScreen;
             }
             case MineSweeperBoard -> {
-                DisplayConsoleView.displayMineSweeperBoardTitle();
-                playGame();
+                showMineSweeperBoard();
+                yield ScreenName.MineSweeperBoard;
             }
             case LeaderboardScreen -> {
-                List<Player> players = DBOperations.getHighPlayersScores();
-                DisplayConsoleView.displayLeaderBoard(players);
-                getUserInputSearchScreen();
+                showLeaderBoardScreen();
+                yield ScreenName.LeaderboardScreen;
             }
             case SearchLeaderBoardScreen -> {
-                DisplayConsoleView.displayAskUserSearchInput();
-                String name = getUserSearch();
-                if (name != null && !name.isEmpty() && !name.isBlank()) {
-                    ArrayList<Player> players = DBOperations.SearchPlayerScore(name);
-                    DisplayConsoleView.displayLeaderBoardSearch(players);
-//                    DBOperations.SearchPlayerScore(getUserSearch());
-                    getUserInputSearchScreenBack();
-                }
+                showSearchLeaderBoardScreen();
+                yield ScreenName.SearchLeaderBoardScreen;
+            }
+            case InvalidScreen -> {
+                showInvalidCommandScreen();
+                yield ScreenName.InvalidScreen;
+            }
+            case Quit -> {
+                showQuitGame();
+                yield ScreenName.Quit;
+            }
+        };
+    }
 
-            }
-            case MainScreenNotFound -> {
-                DisplayConsoleView.displayInvalidCommand();
-                DisplayConsoleView.displayMainScreenOptions();
-                getUserInputAndSwitchMainScreen();
-            }
-            case LeaderBoardScreenNotFount -> {
-                DisplayConsoleView.displayInvalidCommand();
-                DisplayConsoleView.displayLeaderBoardOptions();
-                getUserInputSearchScreenBack();
-            }
-            case ScreenLeaderBoardSearchNotFound -> {
-                DisplayConsoleView.displayInvalidCommand();
-                DisplayConsoleView.displayLeaderBoardSearchOptions();
-                getUserInputSearchScreenBack();
-            }
-            case EmptyScreen -> {
-                DisplayConsoleView.displayInvalidCommand();
-                DisplayConsoleView.displayCommonSubScreenOptions();
-                getUserInputAndSwitchScreen();
-            }
-            case Exit -> System.exit(0);
-            default -> DisplayConsoleView.displayInvalidCommand();
+    private void showMainScreen() {
+        DisplayConsoleView.displayMainScreen(player);
+        getUserInputAndSwitchScreen();
+    }
+
+    private void showMineSweeperBoard() {
+        DisplayConsoleView.displayMineSweeperBoardTitle();
+        playGame();
+    }
+
+    private void showHelpScreen() {
+        DisplayConsoleView.displayHelpScreen();
+        getUserInputAndSwitchScreen();
+    }
+
+    private void showRulesScreen() {
+        DisplayConsoleView.displayRulesScreen();
+        getUserInputAndSwitchScreen();
+    }
+
+    private void showLeaderBoardScreen() {
+        List<Player> players = DBOperations.getHighPlayersScores();
+        DisplayConsoleView.displayLeaderBoard(players);
+        getUserInputAndSwitchScreen();
+    }
+
+    private void showSearchLeaderBoardScreen() {
+        DisplayConsoleView.displayAskUserSearchInput();
+        String name = getUserSearch();
+        if (name != null && !name.isEmpty() && !name.isBlank()) {
+            ArrayList<Player> players = DBOperations.SearchPlayerScore(name);
+            DisplayConsoleView.displayLeaderBoardSearch(players);
+            DBOperations.SearchPlayerScore(getUserSearch());
+            getUserInputAndSwitchScreen();
         }
+    }
+
+    private void showInvalidCommandScreen() {
+        DisplayConsoleView.displayInvalidCommand();
+        DisplayConsoleView.displayAskUserEnterOption();
+        getUserInputAndSwitchScreen();
+    }
+
+    private void showQuitGame() {
+        DisplayConsoleView.displayQuitMessage();
+        System.exit(0);
     }
 
     public String getUserSearch() {
@@ -203,99 +270,22 @@ public class ManageScreen {
         return input;
     }
 
-    private void getUserInputSearchScreenBack() {
-        try {
-            int input = keyboard.nextInt();
-            ScreenName screenName = convertLeaderBoardSearchScreenNumberToName(input);
-            switchScreen(screenName);
-        } catch (Exception ex) {
-            keyboard.nextLine();
-            DisplayConsoleView.displayInvalidCommand();
-            DisplayConsoleView.displayAskUserEnterOption();
-            getUserInputSearchScreenBack();
-        }
-
-    }
-
-    private void getUserInputSearchScreen() {
-        try {
-            int input = keyboard.nextInt();
-            ScreenName screenName = convertLeaderBoardScreenNumberToName(input);
-            switchScreen(screenName);
-        } catch (Exception ex) {
-            keyboard.nextLine();
-            DisplayConsoleView.displayInvalidCommand();
-            DisplayConsoleView.displayAskUserEnterOption();
-            getUserInputSearchScreen();
-        }
-
-    }
-
     private void getUserInputAndSwitchScreen() {
         try {
-            keyboard.nextLine();
-            int input = keyboard.nextInt();
-            ScreenName screenName = convertScreenNumberToName(input);
-            switchScreen(screenName);
+            String input = keyboard.next();
+            input = input.toLowerCase().charAt(0) + "";
+            switchScreen(input);
         } catch (Exception ex) {
-            keyboard.nextLine();
-            DisplayConsoleView.displayInvalidCommand();
-            DisplayConsoleView.displayAskUserEnterOption();
-            getUserInputAndSwitchScreen();
+            handleUserInputAndSwitchScreenException();
         }
     }
 
-    public void getUserInputAndSwitchMainScreen() {
-        try {
-            int input = keyboard.nextInt();
-            ScreenName screenName = convertMainScreenNumberToName(input);
-            switchScreen(screenName);
-        } catch (Exception ex) {
-            keyboard.nextLine();
-            DisplayConsoleView.displayInvalidCommand();
-            DisplayConsoleView.displayAskUserEnterOption();
-            getUserInputAndSwitchMainScreen();
-        }
+    private void handleUserInputAndSwitchScreenException() {
+        keyboard.nextLine();
+        DisplayConsoleView.displayInvalidCommand();
+        DisplayConsoleView.displayAskUserEnterOption();
+        getUserInputAndSwitchScreen();
     }
-
-    private ScreenName convertMainScreenNumberToName(int userInput) {
-        return switch (userInput) {
-            case 1 -> ScreenName.RulesScreen;
-            case 2 -> ScreenName.HelpScreen;
-            case 3 -> ScreenName.LeaderboardScreen;
-            case 4 -> ScreenName.MineSweeperBoard;
-            case 0 -> ScreenName.Exit;
-            default -> ScreenName.MainScreenNotFound;
-        };
-    }
-
-    private ScreenName convertScreenNumberToName(int userInput) {
-        return switch (userInput) {
-            case 1 -> ScreenName.MainScreen;
-            case 0 -> ScreenName.Exit;
-            default -> ScreenName.EmptyScreen;
-        };
-    }
-
-    private ScreenName convertLeaderBoardScreenNumberToName(int userInput) {
-        return switch (userInput) {
-            case 1 -> ScreenName.MainScreen;
-            case 2 -> ScreenName.SearchLeaderBoardScreen;
-            case 0 -> ScreenName.Exit;
-            default -> ScreenName.LeaderBoardScreenNotFount;
-        };
-    }
-
-    private ScreenName convertLeaderBoardSearchScreenNumberToName(int userInput) {
-        return switch (userInput) {
-            case 1 -> ScreenName.MainScreen;
-            case 2 -> ScreenName.SearchLeaderBoardScreen;
-            case 3 -> ScreenName.LeaderboardScreen;
-            case 0 -> ScreenName.Exit;
-            default -> ScreenName.ScreenLeaderBoardSearchNotFound;
-        };
-    }
-
 
     /**
      * Gets player information.
@@ -305,10 +295,14 @@ public class ManageScreen {
     public void getPlayerInformation() {
         String playerName = keyboard.nextLine();
         if (playerName == null || playerName.isEmpty() || playerName.isBlank()) {
-            Random random = new Random();
-            playerName = TextConstant.DEFAULT_PLAYER_NAME + random.nextInt(Constant.RANDOM_PLAYER_NUMBER_RANGE);
+            generateDefaultPlayerName();
         }
         player.setName(playerName);
+    }
+
+    private void generateDefaultPlayerName() {
+        Random random = new Random();
+        player.setName(TextConstant.DEFAULT_PLAYER_NAME + random.nextInt(Constant.RANDOM_PLAYER_NUMBER_RANGE));
     }
 }
 
