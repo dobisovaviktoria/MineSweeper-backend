@@ -15,12 +15,76 @@ public final class TextConstant {
     public static final String LEADERBOARD_SEARCH_NAME_TEXT = "High scores of ";
     public static final String DO_YOU_WANT_FLAG = "Do you want to flag it (n default/y)? ";
     public static final String MAIN_SCREEN_TITLE = "Welcome";
-    public static final String LEADERBOARD_SEARCH_TITLE = "Search";
-    public static final String LEADERBOARD_SCREEN_TITLE = "Leaderboard";
-    public static final String LEADERBOARD_SEARCH_SCREEN_TITLE = "Leaderboard search";
-    public static final String RULES_SCREEN_TITLE = "Rules";
-    public static final String HELP_SCREEN_TITLE = "Help";
-    public static final String MINESWEEPER_GAME_BOARD_SCREEN_TITLE = "Mine Sweeper Game";
+    public static final String LEADERBOARD_SEARCH_TITLE = """
+              _____   ___   ____  ____      __  __ __
+             / ___/  /  _] /    ||    \\    /  ]|  |  |
+            (   \\_  /  [_ |  o  ||  D  )  /  / |  |  |
+             \\__  ||    _]|     ||    /  /  /  |  _  |
+             /  \\ ||   [_ |  _  ||    \\ /   \\_ |  |  |
+             \\    ||     ||  |  ||  .  \\\\     ||  |  |
+              \\___||_____||__|__||__|\\_| \\____||__|__|
+            """;
+    public static final String LEADERBOARD_SCREEN_TITLE = """
+             _        ___   ____  ___      ___  ____   ____    ___    ____  ____   ___ 
+            | |      /  _] /    ||   \\    /  _]|    \\ |    \\  /   \\  /    ||    \\ |   \\
+            | |     /  [_ |  o  ||    \\  /  [_ |  D  )|  o  )|     ||  o  ||  D  )|    \\
+            | |___ |    _]|     ||  D  ||    _]|    / |     ||  O  ||     ||    / |  D  |
+            |     ||   [_ |  _  ||     ||   [_ |    \\ |  O  ||     ||  _  ||    \\ |     |
+            |     ||     ||  |  ||     ||     ||  .  \\|     ||     ||  |  ||  .  \\|     |
+            |_____||_____||__|__||_____||_____||__|\\_||_____| \\___/ |__|__||__|\\_||_____|
+            """;
+    public static final String LEADERBOARD_SEARCH_SCREEN_TITLE = """
+             _        ___   ____  ___      ___  ____   ____    ___    ____  ____   ___ 
+            | |      /  _] /    ||   \\    /  _]|    \\ |    \\  /   \\  /    ||    \\ |   \\
+            | |     /  [_ |  o  ||    \\  /  [_ |  D  )|  o  )|     ||  o  ||  D  )|    \\
+            | |___ |    _]|     ||  D  ||    _]|    / |     ||  O  ||     ||    / |  D  |
+            |     ||   [_ |  _  ||     ||   [_ |    \\ |  O  ||     ||  _  ||    \\ |     |
+            |     ||     ||  |  ||     ||     ||  .  \\|     ||     ||  |  ||  .  \\|     |
+            |_____||_____||__|__||_____||_____||__|\\_||_____| \\___/ |__|__||__|\\_||_____|
+                                                                                        
+                          _____   ___   ____  ____      __  __ __                       
+                         / ___/  /  _] /    ||    \\    /  ]|  |  |                      
+                        (   \\_  /  [_ |  o  ||  D  )  /  / |  |  |                      
+                         \\__  ||    _]|     ||    /  /  /  |  _  |                      
+                         /  \\ ||   [_ |  _  ||    \\ /   \\_ |  |  |                      
+                         \\    ||     ||  |  ||  .  \\\\     ||  |  |                      
+                          \\___||_____||__|__||__|\\_| \\____||__|__|
+            """;
+    public static final String RULES_SCREEN_TITLE = """
+             ____  __ __  _        ___  _____
+            |    \\|  |  || |      /  _]/ ___/
+            |  D  )  |  || |     /  [_(   \\_
+            |    /|  |  || |___ |    _]\\__  |
+            |    \\|  :  ||     ||   [_ /  \\ |
+            |  .  \\     ||     ||     |\\    |
+            |__|\\_|\\__,_||_____||_____| \\___|
+            """;
+    public static final String HELP_SCREEN_TITLE = """
+             __ __    ___  _      ____ 
+            |  |  |  /  _]| |    |    \\
+            |  |  | /  [_ | |    |  o  )
+            |  _  ||    _]| |___ |   _/
+            |  |  ||   [_ |     ||  |  
+            |  |  ||     ||     ||  |  
+            |__|__||_____||_____||__|
+            """;
+    public static final String MINESWEEPER_GAME_BOARD_SCREEN_TITLE = """
+            ___ ___  ____  ____     ___  _____ __    __    ___    ___  ____   ___  ____ 
+            |   |   ||    ||    \\   /  _]/ ___/|  |__|  |  /  _]  /  _]|    \\ /  _]|    \\
+            | _   _ | |  | |  _  | /  [_(   \\_ |  |  |  | /  [_  /  [_ |  o  )  [_ |  D  )
+            |  \\_/  | |  | |  |  ||    _]\\__  ||  |  |  ||    _]|    _]|   _/    _]|    /
+            |   |   | |  | |  |  ||   [_ /  \\ ||  `  '  ||   [_ |   [_ |  | |   [_ |    \\
+            |   |   | |  | |  |  ||     |\\    | \\      / |     ||     ||  | |     ||  .  \\
+            |___|___||____||__|__||_____| \\___|  \\_/\\_/  |_____||_____||__| |_____||__|\\_|
+                                                                                         
+                                  ____   ____  ___ ___    ___                            
+                                 /    | /    ||   |   |  /  _]                           
+                                |   __||  o  || _   _ | /  [_                            
+                                |  |  ||     ||  \\_/  ||    _]                           
+                                |  |_ ||  _  ||   |   ||   [_                            
+                                |     ||  |  ||   |   ||     |                           
+                                |___,_||__|__||___|___||_____|
+            """;
     public static final String INVALID_COMMAND = Ansi.Red.colorize("Invalid option! please enter a valid option.");
     public static final String INVALID_POINT = Ansi.Red.colorize("Invalid point!");
     public static final String INVALID_INPUT = Ansi.Red.colorize("Invalid input! please enter a valid input.");
@@ -33,8 +97,48 @@ public final class TextConstant {
     public static final String DEFAULT_PLAYER_NAME = "Player ";
     public static final String OPTIONS = "The options:";
     public static final String NO_PLAYERS = "There are no players stored";
-    public static final String LOST_GAME = "Sorry! You have lost the game, good luck next time.";
-    public static final String WON_GAME = "Well done! You have won.";
+    public static final String LOST_GAME = """
+                                                              _____  ___   ____   ____   __ __  __                                                                  
+                                                             / ___/ /   \\ |    \\ |    \\ |  |  ||  |                                                                 
+                                                            (   \\_ |     ||  D  )|  D  )|  |  ||  |                                                                 
+                                                             \\__  ||  O  ||    / |    / |  ~  ||__|                                                                 
+                                                             /  \\ ||     ||    \\ |    \\ |___, | __                                                                  
+                                                             \\    ||     ||  .  \\|  .  \\|     ||  |                                                                 
+                                                              \\___| \\___/ |__|\\_||__|\\_||____/ |__|                                                                 
+                                                                                                                                                                    
+             __ __   ___   __ __      __ __   ____  __ __    ___      _       ___   _____ ______      ______  __ __    ___       ____   ____  ___ ___    ___        
+            |  |  | /   \\ |  |  |    |  |  | /    ||  |  |  /  _]    | |     /   \\ / ___/|      |    |      ||  |  |  /  _]     /    | /    ||   |   |  /  _]       
+            |  |  ||     ||  |  |    |  |  ||  o  ||  |  | /  [_     | |    |     (   \\_ |      |    |      ||  |  | /  [_     |   __||  o  || _   _ | /  [_        
+            |  ~  ||  O  ||  |  |    |  _  ||     ||  |  ||    _]    | |___ |  O  |\\__  ||_|  |_|    |_|  |_||  _  ||    _]    |  |  ||     ||  \\_/  ||    _]       
+            |___, ||     ||  :  |    |  |  ||  _  ||  :  ||   [_     |     ||     |/  \\ |  |  |        |  |  |  |  ||   [_     |  |_ ||  _  ||   |   ||   [_  __    
+            |     ||     ||     |    |  |  ||  |  | \\   / |     |    |     ||     |\\    |  |  |        |  |  |  |  ||     |    |     ||  |  ||   |   ||     ||  |   
+            |____/  \\___/  \\__,_|    |__|__||__|__|  \\_/  |_____|    |_____| \\___/  \\___|  |__|        |__|  |__|__||_____|    |___,_||__|__||___|___||_____||_ |   
+                                                                                                                                                               \\|   
+              ____   ___    ___   ___        _      __ __    __  __  _      ____     ___  __ __  ______      ______  ____  ___ ___    ___                           
+             /    | /   \\  /   \\ |   \\      | |    |  |  |  /  ]|  |/ ]    |    \\   /  _]|  |  ||      |    |      ||    ||   |   |  /  _]                          
+            |   __||     ||     ||    \\     | |    |  |  | /  / |  ' /     |  _  | /  [_ |  |  ||      |    |      | |  | | _   _ | /  [_                           
+            |  |  ||  O  ||  O  ||  D  |    | |___ |  |  |/  /  |    \\     |  |  ||    _]|_   _||_|  |_|    |_|  |_| |  | |  \\_/  ||    _]                          
+            |  |_ ||     ||     ||     |    |     ||  :  /   \\_ |     \\    |  |  ||   [_ |     |  |  |        |  |   |  | |   |   ||   [_                           
+            |     ||     ||     ||     |    |     ||     \\     ||  .  |    |  |  ||     ||  |  |  |  |        |  |   |  | |   |   ||     |                          
+            |___,_| \\___/  \\___/ |_____|    |_____| \\__,_|\\____||__|\\_|    |__|__||_____||__|__|  |__|        |__|  |____||___|___||_____|
+            """;
+    public static final String WON_GAME = """
+                 __    __    ___  _      _          ___     ___   ____     ___  __          
+                |  |__|  |  /  _]| |    | |        |   \\   /   \\ |    \\   /  _]|  |         
+                |  |  |  | /  [_ | |    | |        |    \\ |     ||  _  | /  [_ |  |         
+                |  |  |  ||    _]| |___ | |___     |  D  ||  O  ||  |  ||    _]|__|         
+                |  `  '  ||   [_ |     ||     |    |     ||     ||  |  ||   [_  __          
+                 \\      / |     ||     ||     |    |     ||     ||  |  ||     ||  |         
+                  \\_/\\_/  |_____||_____||_____|    |_____| \\___/ |__|__||_____||__|         
+                                                                                            
+             __ __   ___   __ __      __ __   ____  __ __    ___      __    __   ___   ____ 
+            |  |  | /   \\ |  |  |    |  |  | /    ||  |  |  /  _]    |  |__|  | /   \\ |    \\
+            |  |  ||     ||  |  |    |  |  ||  o  ||  |  | /  [_     |  |  |  ||     ||  _  |
+            |  ~  ||  O  ||  |  |    |  _  ||     ||  |  ||    _]    |  |  |  ||  O  ||  |  |
+            |___, ||     ||  :  |    |  |  ||  _  ||  :  ||   [_     |  `  '  ||     ||  |  |
+            |     ||     ||     |    |  |  ||  |  | \\   / |     |     \\      / |     ||  |  |
+            |____/  \\___/  \\__,_|    |__|__||__|__|  \\_/  |_____|      \\_/\\_/   \\___/ |__|__|
+            """;
     public static final String SCORE = "Your Score: %d%n";
     public static final String BANNER = """
              ___ ___  ____  ____     ___       _____ __    __    ___    ___  ____   ___  ____  
