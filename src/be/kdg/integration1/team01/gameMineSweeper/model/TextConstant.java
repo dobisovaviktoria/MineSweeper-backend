@@ -6,9 +6,9 @@ public final class TextConstant {
     public static final String RULES_PAGE_OPTION = "R. Rules";
     public static final String HELP_PAGE_OPTION = "H. Help";
     public static final String LEADERBOARD_PAGE_OPTION = "L. Leaderboard";
-    public static final String LEADERBOARD_SEARCH_OPTION = "F. Search player";
-    public static final String ENTER_NAME_LEADERBOARD = "Enter name:";
+    public static final String LEADERBOARD_SEARCH_OPTION = "E. Search player";
     public static final String GAME_BOARD_PAGE_OPTION = "G. Game board (start)";
+    public static final String ENTER_NAME_LEADERBOARD = "Enter name:";
     public static final String ENTER_NUMBER_OF_OPTION = "Please enter the letter of the option: ";
     public static final String ENTER_ROW_NUMBER = "Enter the row number: ";
     public static final String ENTER_COLUMN_NUMBER = "Enter the column number: ";

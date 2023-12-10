@@ -26,6 +26,20 @@ public final class Ansi {
     // http://www.topmudsites.com/forums/mud-coding/413-java-ansi.html
     public static final String SANE = "\u001B[0m";  // Reset
 
+    // Drawing Box
+    public static final String LIGHT_DOWN_RIGHT = "\u250c"; // ┌
+    public static final String LIGHT_DOWN_LEFT = "\u2510"; // ┐
+    public static final String LIGHT_DOWN_HORIZONTAL = "\u252c"; // ┬
+    public static final String LIGHT_LINE_HORIZONTAL = "\u2500"; // ─
+    public static final String DOWN_LIGHT_RIGHT_UP_HEAVY = "\u2521"; // ┡
+    public static final String LIGHT_VERTICAL_RIGHT = "\u251c"; // ├
+    public static final String LIGHT_VERTICAL_LEFT = "\u2524"; // ┤
+    public static final String LIGHT_VERTICAL_HORIZONTAL = "\u253c"; // ┼
+    public static final String LIGHT_UP_HORIZONTAL = "\u2534"; // ┴
+    public static final String LIGHT_UP_LEFT = "\u2518"; // ┘
+    public static final String LIGHT_UP_RIGHT = "\u2514"; // └
+    public static final String LIGHT_LINE_VERTICAL = "\u2502"; // │
+
     public static final String HIGH_INTENSITY = "\u001B[1m";
     public static final String LOW_INTENSITY = "\u001B[2m";
 

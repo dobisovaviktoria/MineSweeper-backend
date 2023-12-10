@@ -4,12 +4,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 public enum ScreenName {
-    MainScreen("m", "hglsrq"),
+    MainScreen("m", "rhlgq"),
     HelpScreen("h", "mq"),
-    MineSweeperBoard("g", ""),
-    LeaderboardScreen("l", ""),
-    SearchLeaderBoardScreen("s", ""),
-    RulesScreen("r", ""),
+    MineSweeperBoard("g", "l"),
+    LeaderboardScreen("l", "meq"),
+    SearchLeaderBoardScreen("e", "mlq"),
+    RulesScreen("r", "mq"),
     InvalidScreen("invalid", ""),
     Quit("q", "");
 

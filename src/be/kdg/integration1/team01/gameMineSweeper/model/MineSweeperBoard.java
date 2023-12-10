@@ -385,17 +385,17 @@ public class MineSweeperBoard {
         return value - 1;
     }
 
-    public void asciiBoard(StringBuilder result, int padding, int ultimatePadding, String char1, String char2, String char3, String char4){
+    private void asciiBoard(StringBuilder result, int padding, int ultimatePadding, String char1, String char2, String char3, String char4) {
         result.append(Utility.padRight("", padding, " "));
         result.append(char1);
         for (int numberOfCells = 0; numberOfCells < gridSize; numberOfCells++) {
             for (int lengthOfCells = 0; lengthOfCells < ultimatePadding; lengthOfCells++) {
                 result.append(char2);
-                if (numberOfCells == gridSize-1 && lengthOfCells == ultimatePadding-1) {
+                if (numberOfCells == gridSize - 1 && lengthOfCells == ultimatePadding - 1) {
                     result.append(char3);
                 }
             }
-            if (numberOfCells != gridSize-1){
+            if (numberOfCells != gridSize - 1) {
                 result.append(char4);
             }
         }
@@ -408,17 +408,7 @@ public class MineSweeperBoard {
         int padding2 = 2;
         int padding3 = 3;
         int padding4 = 4;
-        String upperLeftCorner = "\u250c";
-        String line = "\u2500";
-        String upperRightCorner = "\u2510";
-        String upperdivider = "\u252c";
-        String right = "\u2521";
-        String left = "\u2524";
-        String plusDivider = "\u253c";
-        String bottomDivider = "\u2534";
-        String bottomRightCorner = "\u2518";
-        String bottomLeftCorner = "\u2514";
-        int ultimatePadding = padding2+padding3+2;
+        int ultimatePadding = padding2 + padding3 + 2;
 
         /*
          * Get grid size from cells.length
@@ -426,7 +416,7 @@ public class MineSweeperBoard {
         int gridSize = cells.length;
 
         result.append("\n");
-        
+
         /*
          * Print numbers at the top
          */
@@ -441,7 +431,7 @@ public class MineSweeperBoard {
          * Print the upper row
          */
 
-        asciiBoard(result, padding4, ultimatePadding, upperLeftCorner, line, upperRightCorner, upperdivider);
+        asciiBoard(result, padding4, ultimatePadding, Ansi.LIGHT_DOWN_RIGHT, Ansi.LIGHT_LINE_HORIZONTAL, Ansi.LIGHT_DOWN_LEFT, Ansi.LIGHT_DOWN_HORIZONTAL);
 
         /*
          * Print cells value within a box
@@ -449,23 +439,22 @@ public class MineSweeperBoard {
         for (int row = 0; row < gridSize; row++) {
             result.append(Utility.padRight((row + 1) + "", padding3, " "));
             for (int column = 0; column < gridSize; column++) {
-                result.append("\u2502");
+                result.append(Ansi.LIGHT_LINE_VERTICAL);
                 result.append(Utility.padLeft(" ", padding2, " "));
-                result.append(Utility.padRight(cells[row][column].toString(), padding3 , " "));
+                result.append(Utility.padRight(cells[row][column].toString(), padding3, " "));
             }
-            result.append("\u2502");
+            result.append(Ansi.LIGHT_LINE_VERTICAL);
             result.append("\n");
 
-            if (row != gridSize-1){
-                asciiBoard(result, padding4, ultimatePadding, right, line, left, plusDivider);
-            }
-            else {
-                asciiBoard(result, padding4, ultimatePadding, bottomLeftCorner, line, bottomRightCorner, bottomDivider);
+            if (row != (gridSize - 1)) {
+                asciiBoard(result, padding4, ultimatePadding, Ansi.LIGHT_VERTICAL_RIGHT, Ansi.LIGHT_LINE_HORIZONTAL, Ansi.LIGHT_VERTICAL_LEFT, Ansi.LIGHT_VERTICAL_HORIZONTAL);
+            } else {
+                asciiBoard(result, padding4, ultimatePadding, Ansi.LIGHT_UP_RIGHT, Ansi.LIGHT_LINE_HORIZONTAL, Ansi.LIGHT_UP_LEFT, Ansi.LIGHT_UP_HORIZONTAL);
             }
         }
 
         for (int i = 0; i < gridSize; i++) {
-            result.append(String.format("%-7s", "-"));
+            result.append(String.format("%-9s", "---"));
         }
         result.append("\n");
 

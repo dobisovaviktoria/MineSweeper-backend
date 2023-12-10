@@ -8,7 +8,7 @@ import java.util.Scanner;
 /**
  * The type Screen board.
  */
-public class ManageScreen {
+public class ScreenManager {
     private final Scanner keyboard;
     private final MineSweeperBoard mineSweeperBoard;
     protected Player player;
@@ -17,7 +17,7 @@ public class ManageScreen {
     /**
      * Instantiates a new Screen board - constructor.
      */
-    public ManageScreen() {
+    public ScreenManager() {
         keyboard = new Scanner(System.in);
         mineSweeperBoard = new MineSweeperBoard(Constant.GRID_SIZE, Constant.MINE_COUNT);
         player = new Player();
@@ -74,10 +74,10 @@ public class ManageScreen {
             getInputPosition();
         }
 
-        gameMove(row, column);
+        processMove(row, column);
     }
 
-    private void gameMove(int row, int column) {
+    private void processMove(int row, int column) {
 
         MineSweeperState mineSweeperState = mineSweeperBoard.gameMove(row, column);
 
