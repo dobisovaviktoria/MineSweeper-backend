@@ -250,9 +250,9 @@ public class ScreenManager {
         DisplayConsoleView.displayAskUserSearchInput();
         String name = getUserSearch();
         if (name != null && !name.isEmpty() && !name.isBlank()) {
-            ArrayList<IntPlayer> intPlayers = DBOperations.SearchPlayerScore(name);
+            ArrayList<IntPlayer> intPlayers = DBOperations.searchPlayerScore(name);
             DisplayConsoleView.displayLeaderBoardSearch(intPlayers);
-            DBOperations.SearchPlayerScore(getUserSearch());
+            DBOperations.searchPlayerScore(getUserSearch());
             getUserInputAndSwitchScreen();
         }
     }

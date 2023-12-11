@@ -51,6 +51,8 @@ select ip.id,
        ib.row_count,
        ib.column_count,
        ib.score,
+       ib.level,
+       igd.board_id,
        igd.duration,
        to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at
 from int_player ip
@@ -67,11 +69,14 @@ select ip.id,
        ib.row_count,
        ib.column_count,
        ib.score,
+       ib.level,
+       igd.board_id,
+       igd.duration,
        to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at
 from int_player ip
          join int_board ib on ip.id = ib.player_id
-where lower(ip.first_name) like 'intPlayer 1%'
-   or lower(ip.last_name) like 'intPlayer 2%'
+         join int_game_duration igd on ib.id = igd.board_id
+where lower(concat(first_name, ' ', last_name)) like lower('intplayer 3%')
 order by ib.score desc, ib.created_at desc;
 
 

@@ -6,17 +6,91 @@ import java.util.List;
 
 public class DBOperations {
     public static void insertPlayer(IntPlayer intPlayer) {
-        try (Connection connection = DatabaseConnection.getConnection()) {
-            String sql = "INSERT INTO INT_leaderboard( player_name, score, minesweeper_board_dimension) " +
-                    "Values (?,?,?)";
+        Connection connection = null;
+        ResultSet resultSet = null;
+        try {
+            connection = DatabaseConnection.getConnection();
+            String sql = "insert into int_player (first_name, last_name) " +
+                    "values (?, ?) returning *; ";
             try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
                 // Set parameters for query
-//                preparedStatement.setString(1, intPlayer.getName());
-//                preparedStatement.setInt(2, intPlayer.getScore());
-//                preparedStatement.setString(3, intPlayer.getBoard_dimension());
+                preparedStatement.setString(1, intPlayer.getFirstName());
+                preparedStatement.setString(2, intPlayer.getLastName());
 
                 //Execute the query
                 preparedStatement.executeUpdate();
+                resultSet = preparedStatement.getGeneratedKeys();
+                System.out.println("IntPlayer inserted successfully");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void insertBoard(IntBoard intBoard, IntPlayer intPlayer) {
+        Connection connection = null;
+        ResultSet resultSet = null;
+        try {
+            connection = DatabaseConnection.getConnection();
+            String sql = "insert into int_board (player_id, row_count, column_count, score, level) " +
+                    "values (?, ?, ?, ?, ?) returning *; ";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                // Set parameters for query
+                preparedStatement.setInt(1, intPlayer.getId());
+                preparedStatement.setInt(2, intBoard.getRowCount());
+                preparedStatement.setInt(3, intBoard.getColumnCount());
+                preparedStatement.setInt(4, intBoard.getScore());
+                preparedStatement.setString(5, intBoard.getLevel());
+
+                //Execute the query
+                preparedStatement.executeUpdate();
+                resultSet = preparedStatement.getGeneratedKeys();
+                System.out.println("IntPlayer inserted successfully");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void insertDuration(IntGameDuration intGameDuration) {
+        Connection connection = null;
+        ResultSet resultSet = null;
+        try {
+            connection = DatabaseConnection.getConnection();
+            String sql = "insert into int_game_duration (board_id, duration) " +
+                    "values (?, ?) returning *; ";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                // Set parameters for query
+                preparedStatement.setInt(1, intGameDuration.getBoard_id());
+                preparedStatement.setFloat(2, intGameDuration.getDuration());
+
+                //Execute the query
+                preparedStatement.executeUpdate();
+                resultSet = preparedStatement.getGeneratedKeys();
+                System.out.println("IntPlayer inserted successfully");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void insertSquare(IntSquare intSquare) {
+        Connection connection = null;
+        ResultSet resultSet = null;
+        try {
+            connection = DatabaseConnection.getConnection();
+            String sql = "insert into int_square (board_id, row_number, column_number, cell_content) " +
+                    "values (?, ?, ?, ?) returning *; ";
+            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+                // Set parameters for query
+                preparedStatement.setInt(1, intSquare.getBoardId());
+                preparedStatement.setInt(2, intSquare.getRowNumber());
+                preparedStatement.setInt(2, intSquare.getColumnNumber());
+                preparedStatement.setString(2, intSquare.getCellContent());
+
+                //Execute the query
+                preparedStatement.executeUpdate();
+                resultSet = preparedStatement.getGeneratedKeys();
                 System.out.println("IntPlayer inserted successfully");
             }
         } catch (SQLException e) {
@@ -25,99 +99,139 @@ public class DBOperations {
     }
 
     public static List<IntPlayer> getHighPlayersScores() {
-        try (Connection connection = DatabaseConnection.getConnection()) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet resultSet = null;
+
+        try {
+            connection = DatabaseConnection.getConnection();
             Statement stmt = connection.createStatement();
-            String query = "select " +
-                    "initCap(player_name) as player_name, " +
-                    "score, " +
-                    "to_char(score_time,'yyyy/mm/dd HH:MI:SS') as score_time, " +
-                    "coalesce(minesweeper_board_dimension,'') as board_dimension " +
-                    "from INT_leaderboard " +
-                    "order by score desc, score_time desc " +
-                    "fetch first 5 rows with ties";
-            try (ResultSet resultSet = stmt.executeQuery(query)) {
-                ArrayList<IntPlayer> intPlayers = new ArrayList<>();
+            String query = "select ip.id, " +
+                    "initcap(ip.first_name) as first_name, " +
+                    "initcap(ip.last_name) as last_name, " +
+                    "ib.row_count, " +
+                    "ib.column_count, " +
+                    "ib.score, " +
+                    "ib.level, " +
+                    "igd.board_id, " +
+                    "igd.duration, " +
+                    "to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at " +
+                    "from int_player ip " +
+                    "join int_board ib on ip.id = ib.player_id " +
+                    "JOIN int_game_duration igd on ib.id = igd.board_id " +
+                    "order by ib.score desc, ib.created_at desc " +
+                    "FETCH FIRST 5 ROWS " +
+                    "WITH TIES; ";
+            resultSet = stmt.executeQuery(query);
+            ArrayList<IntPlayer> intPlayers = new ArrayList<>();
 //                System.out.printf("%-15s | %-6s | %-20s | %-6s\n","Name", "Score", "Time");
-                while (resultSet.next()) {
-//                    IntPlayer intPlayer = new IntPlayer(
-//                            resultSet.getString("player_name"),
-//                            resultSet.getInt("score"),
-//                            resultSet.getString("score_time"),
-//                            resultSet.getString("board_dimension")
-//                    );
-//                    intPlayers.add(intPlayer);
-//                    System.out.printf( "%-15s | %-6s | %-15s\n",
-//                           resultSet.getString("player_name"),
-//                             resultSet.getString("score"),
-//                            resultSet.getString("score_time"));
-                }
-                return intPlayers;
+            while (resultSet.next()) {
+                IntPlayer intPlayer = new IntPlayer(
+                        resultSet.getInt("id"),
+                        resultSet.getString("first_name"),
+                        resultSet.getString("last_name")
+                );
+                IntGameDuration intGameDuration = new IntGameDuration(
+                        resultSet.getInt("id"),
+                        resultSet.getInt("board_id"),
+                        resultSet.getFloat("duration")
+                );
+                IntBoard intBoard = new IntBoard(
+                        resultSet.getInt("id"),
+                        resultSet.getInt("row_count"),
+                        resultSet.getInt("column_count"),
+                        resultSet.getInt("score"),
+                        resultSet.getString("level"),
+                        resultSet.getString("board_created_at")
+                );
+                intBoard.setIntGameDuration(intGameDuration);
+                intPlayer.setIntBoard(intBoard);
+                intPlayers.add(intPlayer);
+                System.out.printf("%-15s | %-6s | %-15s\n",
+                        resultSet.getString("column_count"),
+                        resultSet.getString("first_name"),
+                        resultSet.getString("board_created_at"));
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return new ArrayList<IntPlayer>();
-        }
+            return intPlayers;
+    } catch(
+    SQLException e)
+
+    {
+        e.printStackTrace();
+        return new ArrayList<IntPlayer>();
+    }
+        finally
+
+    {
+        closeConnection(connection);
+        closePrepareStatement(preparedStatement);
+        closeResultSet(resultSet);
     }
 
+}
 
-    public static ArrayList<IntPlayer> SearchPlayerScore(String search) {
-        try (Connection connection = DatabaseConnection.getConnection()) {
-            String sql = "select " +
-                    "initCap(player_name) as player_name, " +
-                    "score, " +
-                    "to_char(score_time,'yyyy/mm/dd HH:MI:SS') as score_time, " +
-                    "coalesce(minesweeper_board_dimension,'') as board_dimension " +
-                    "from INT_leaderboard " +
-                    "where lower(player_name) = ? " +
-                    "order by score desc, score_time desc " +
-                    "fetch first 5 rows  with ties";
-            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+    public static ArrayList<IntPlayer> searchPlayerScore(String searchInput) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet resultSet = null;
+        try {
+            connection = DatabaseConnection.getConnection();
+            String sql = "select ip.id, " +
+                    "       initcap(ip.first_name) as first_name, " +
+                    "       initcap(ip.last_name) as last_name, " +
+                    "       ib.row_count, " +
+                    "       ib.column_count, " +
+                    "       ib.score, " +
+                    "       ib.level, " +
+                    "       igd.board_id, " +
+                    "       igd.duration, " +
+                    "       to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at " +
+                    "from int_player ip " +
+                    "         join int_board ib on ip.id = ib.player_id " +
+                    "         join int_game_duration igd on ib.id = igd.board_id " +
+                    "where lower(concat(first_name, ' ', last_name)) like concat(lower(?), '%') " +
+                    "order by ib.score desc, ib.created_at desc; ";
+                preparedStatement = connection.prepareStatement(sql);
                 ArrayList<IntPlayer> intPlayers = new ArrayList<>();
-                preparedStatement.setString(1, search.toLowerCase());
-                ResultSet resultSet = preparedStatement.executeQuery();
+                preparedStatement.setString(1, searchInput);
+                resultSet = preparedStatement.executeQuery();
 //                System.out.printf("%-15s | %-6s | %-20s\n","Name", "Score", "Time");
                 while (resultSet.next()) {
-//                    IntPlayer intPlayer = new IntPlayer(
-//                            resultSet.getString("player_name"),
-//                            resultSet.getInt("score"),
-//                            resultSet.getString("score_time"),
-//                            resultSet.getString("board_dimension")
-//                    );
-//                    intPlayers.add(intPlayer);
+                    IntPlayer intPlayer = new IntPlayer(
+                            resultSet.getInt("id"),
+                            resultSet.getString("first_name"),
+                            resultSet.getString("last_name")
+                    );
+                    IntGameDuration intGameDuration = new IntGameDuration(
+                            resultSet.getInt("id"),
+                            resultSet.getInt("board_id"),
+                            resultSet.getFloat("duration")
+                    );
+                    IntBoard intBoard = new IntBoard(
+                            resultSet.getInt("id"),
+                            resultSet.getInt("row_count"),
+                            resultSet.getInt("column_count"),
+                            resultSet.getInt("score"),
+                            resultSet.getString("level"),
+                            resultSet.getString("board_created_at")
+                    );
+                    intBoard.setIntGameDuration(intGameDuration);
+                    intPlayer.setIntBoard(intBoard);
+                    intPlayers.add(intPlayer);
+                    System.out.printf( "%-15s | %-6s | %-15s\n",
+                            resultSet.getString("column_count"),
+                            resultSet.getString("first_name"),
+                            resultSet.getString("board_created_at"));
                 }
                 return intPlayers;
-            }
         } catch (SQLException e) {
             e.printStackTrace();
             return new ArrayList<IntPlayer>();
         }
-    }
-
-    public static void showPlayerPersonalScore(IntPlayer intPlayer) {
-        try (Connection connection = DatabaseConnection.getConnection()) {
-            Statement stmt = connection.createStatement();
-            String sql = "select " +
-                    "initCap(player_name) as player_name, " +
-                    "score, " +
-                    "to_char(score_time,'yyyy/mm/dd HH:MI:SS') as score_time, " +
-                    "coalesce(minesweeper_board_dimension,'') as board_dimension " +
-                    "from INT_leaderboard " +
-                    "where player_name = ? " +
-                    "order by score desc, score_time desc " +
-                    "fetch first 5 rows  with ties";
-            try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-//                preparedStatement.setString(1, intPlayer.getName());
-                ResultSet resultSet = preparedStatement.executeQuery();
-                System.out.printf("%-15s | %-6s | %-20s\n", "Name", "Score", "Time");
-                while (resultSet.next()) {
-                    System.out.printf("%-15s | %-6s | %-20s\n",
-                            resultSet.getString("player_name"),
-                            resultSet.getString("score"),
-                            resultSet.getString("score_time"));
-                }
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
+        finally {
+            closeConnection(connection);
+            closePrepareStatement(preparedStatement);
+            closeResultSet(resultSet);
         }
     }
 
@@ -283,6 +397,6 @@ public class DBOperations {
     }
 
     public static void main(String[] args) {
-        configDatabase();
+        searchPlayerScore("intplayer");
     }
 }

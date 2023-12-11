@@ -7,9 +7,10 @@ public class IntBoard {
     private int rowCount;
     private int columnCount;
     private int score;
-    private String level;
+    private String level = "1";
     private String createdAt;
     private ArrayList<IntGameDuration> intGameDurations;
+    private IntGameDuration intGameDuration;
     private ArrayList<IntSquare> intSquares;
 
     public IntBoard() {
@@ -80,6 +81,17 @@ public class IntBoard {
 
     public void setIntGameDurations(ArrayList<IntGameDuration> intGameDurations) {
         this.intGameDurations = intGameDurations;
+    }
+
+    public void setIntGameDuration(IntGameDuration intGameDuration){
+        this.intGameDuration = intGameDuration;
+    }
+
+    public IntGameDuration getIntGameDuration(){
+        if (intGameDuration == null){
+            return intGameDuration = new IntGameDuration();
+        }
+        return intGameDuration;
     }
 
     public ArrayList<IntSquare> getIntSquares() {
