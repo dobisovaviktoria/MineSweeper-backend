@@ -1,5 +1,7 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
+import be.kdg.integration1.team01.gameMineSweeper.view.TextConstant;
+
 public class CellBoundary {
     private int minRow;
     private int maxRow;

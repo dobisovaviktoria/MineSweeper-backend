@@ -8,4 +8,12 @@ public class Utility {
     public static String padRight(String inputString, int length, String padChar) {
         return inputString + padChar.repeat(length);
     }
+
+    public static long getCurrentTime() {
+        return System.currentTimeMillis();
+    }
+
+    public static float getRunningTimeInSeconds(long startTime, long endTime) {
+        return (float) ((endTime - startTime) / 1000);
+    }
 }

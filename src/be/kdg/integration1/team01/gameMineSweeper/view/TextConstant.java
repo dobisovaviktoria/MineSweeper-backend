@@ -1,4 +1,6 @@
-package be.kdg.integration1.team01.gameMineSweeper.model;
+package be.kdg.integration1.team01.gameMineSweeper.view;
+
+import be.kdg.integration1.team01.gameMineSweeper.model.Ansi;
 
 public final class TextConstant {
     public static final String QUIT_OPTION = "Q. Quit";
@@ -6,7 +8,7 @@ public final class TextConstant {
     public static final String RULES_PAGE_OPTION = "R. Rules";
     public static final String HELP_PAGE_OPTION = "H. Help";
     public static final String LEADERBOARD_PAGE_OPTION = "L. Leaderboard";
-    public static final String LEADERBOARD_SEARCH_OPTION = "E. Search player";
+    public static final String LEADERBOARD_SEARCH_OPTION = "E. Search intPlayer";
     public static final String GAME_BOARD_PAGE_OPTION = "G. Game board (start)";
     public static final String ENTER_NAME_LEADERBOARD = "Enter name:";
     public static final String ENTER_NUMBER_OF_OPTION = "Please enter the letter of the option: ";
@@ -92,9 +94,9 @@ public final class TextConstant {
     public static final String MINE_AND_REVEAL_COUNT = "Mine: %-14s Revealed Cells: %s of %s";
     public static final String NAME_INVALID = "Name is invalid";
     public static final String MINESWEEPER_GAME_TITLE = "Mine Sweeper Game";
-    public static final String PLAYER_INFORMATION_SUB_TITLE = "Player Information";
+    public static final String PLAYER_INFORMATION_SUB_TITLE = "IntPlayer Information";
     public static final String ENTER_NAME = "Please enter your name: ";
-    public static final String DEFAULT_PLAYER_NAME = "Player ";
+    public static final String DEFAULT_PLAYER_NAME = "IntPlayer ";
     public static final String OPTIONS = "The options:";
     public static final String NO_PLAYERS = "There are no players stored";
     public static final String LOST_GAME = """

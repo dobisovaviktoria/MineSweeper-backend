@@ -1,6 +1,6 @@
 package be.kdg.integration1.team01.gameMineSweeper;
 
-import be.kdg.integration1.team01.gameMineSweeper.model.ScreenManager;
+import be.kdg.integration1.team01.gameMineSweeper.view.ScreenManager;
 
 public class MineSweeper {
     public static void main(String[] args) {

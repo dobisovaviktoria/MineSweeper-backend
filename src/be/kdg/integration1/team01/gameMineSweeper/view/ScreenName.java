@@ -1,7 +1,4 @@
-package be.kdg.integration1.team01.gameMineSweeper.model;
-
-import java.util.HashMap;
-import java.util.Map;
+package be.kdg.integration1.team01.gameMineSweeper.view;
 
 public enum ScreenName {
     MainScreen("m", "rhlgq"),
