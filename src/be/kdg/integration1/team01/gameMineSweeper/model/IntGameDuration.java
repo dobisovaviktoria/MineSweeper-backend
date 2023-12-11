@@ -2,15 +2,15 @@ package be.kdg.integration1.team01.gameMineSweeper.model;
 
 public class IntGameDuration {
     private int id;
-    private int board_id;
+    private int boardId;
     private float duration;
 
     public IntGameDuration() {
     }
 
-    public IntGameDuration(int id, int board_id, float duration) {
+    public IntGameDuration(int id, int boardId, float duration) {
         this.id = id;
-        this.board_id = board_id;
+        this.boardId = boardId;
         this.duration = duration;
     }
 
@@ -22,12 +22,12 @@ public class IntGameDuration {
         this.id = id;
     }
 
-    public int getBoard_id() {
-        return board_id;
+    public int getBoardId() {
+        return boardId;
     }
 
-    public void setBoard_id(int board_id) {
-        this.board_id = board_id;
+    public void setBoardId(int boardId) {
+        this.boardId = boardId;
     }
 
     public float getDuration() {

@@ -1,9 +1,11 @@
 package be.kdg.integration1.team01.gameMineSweeper.model;
 
+import java.sql.Timestamp;
 import java.util.ArrayList;
 
 public class IntBoard {
     private int id;
+    private int playerId;
     private int rowCount;
     private int columnCount;
     private int score;
@@ -16,13 +18,18 @@ public class IntBoard {
     public IntBoard() {
     }
 
-    public IntBoard(int id, int rowCount, int columnCount, int score, String level, String createdAt) {
+    public IntBoard(int id, int playerId, int rowCount, int columnCount, int score, String level, String createdAt) {
         this.id = id;
+        this.playerId = playerId;
         this.rowCount = rowCount;
         this.columnCount = columnCount;
         this.score = score;
         this.level = level;
         this.createdAt = createdAt;
+    }
+
+    public IntBoard(int id, int playerId, int rowCount, int columnCount, int score, String level) {
+        this(id, playerId, rowCount, columnCount, score, level, new Timestamp(System.currentTimeMillis()).toString());
     }
 
     public int getId() {
@@ -31,6 +38,14 @@ public class IntBoard {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public int getPlayerId() {
+        return playerId;
+    }
+
+    public void setPlayerId(int playerId) {
+        this.playerId = playerId;
     }
 
     public int getRowCount() {
@@ -83,12 +98,12 @@ public class IntBoard {
         this.intGameDurations = intGameDurations;
     }
 
-    public void setIntGameDuration(IntGameDuration intGameDuration){
+    public void setIntGameDuration(IntGameDuration intGameDuration) {
         this.intGameDuration = intGameDuration;
     }
 
-    public IntGameDuration getIntGameDuration(){
-        if (intGameDuration == null){
+    public IntGameDuration getIntGameDuration() {
+        if (intGameDuration == null) {
             return intGameDuration = new IntGameDuration();
         }
         return intGameDuration;
