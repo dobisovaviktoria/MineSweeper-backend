@@ -1,0 +1,60 @@
+package be.kdg.integration1.team01.gameMineSweeper.model;
+
+public class IntSquare {
+    private int id;
+    private int boardId;
+    private int rowNumber;
+    private int columnNumber;
+    private String cellContent;
+
+    public IntSquare() {
+    }
+
+    public IntSquare(int id, int boardId, int rowNumber, int columnNumber, String cellContent) {
+        this.id = id;
+        this.boardId = boardId;
+        this.rowNumber = rowNumber;
+        this.columnNumber = columnNumber;
+        this.cellContent = cellContent;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getBoardId() {
+        return boardId;
+    }
+
+    public void setBoardId(int boardId) {
+        this.boardId = boardId;
+    }
+
+    public int getRowNumber() {
+        return rowNumber;
+    }
+
+    public void setRowNumber(int rowNumber) {
+        this.rowNumber = rowNumber;
+    }
+
+    public int getColumnNumber() {
+        return columnNumber;
+    }
+
+    public void setColumnNumber(int columnNumber) {
+        this.columnNumber = columnNumber;
+    }
+
+    public String getCellContent() {
+        return cellContent;
+    }
+
+    public void setCellContent(String cellContent) {
+        this.cellContent = cellContent;
+    }
+}

@@ -1,0 +1,94 @@
+package be.kdg.integration1.team01.gameMineSweeper.model;
+
+import java.util.ArrayList;
+
+public class IntBoard {
+    private int id;
+    private int rowCount;
+    private int columnCount;
+    private int score;
+    private String level;
+    private String createdAt;
+    private ArrayList<IntGameDuration> intGameDurations;
+    private ArrayList<IntSquare> intSquares;
+
+    public IntBoard() {
+    }
+
+    public IntBoard(int id, int rowCount, int columnCount, int score, String level, String createdAt) {
+        this.id = id;
+        this.rowCount = rowCount;
+        this.columnCount = columnCount;
+        this.score = score;
+        this.level = level;
+        this.createdAt = createdAt;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getRowCount() {
+        return rowCount;
+    }
+
+    public void setRowCount(int rowCount) {
+        this.rowCount = rowCount;
+    }
+
+    public int getColumnCount() {
+        return columnCount;
+    }
+
+    public void setColumnCount(int columnCount) {
+        this.columnCount = columnCount;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
+
+    public String getLevel() {
+        return level;
+    }
+
+    public void setLevel(String level) {
+        this.level = level;
+    }
+
+    public String getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(String createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public ArrayList<IntGameDuration> getIntGameDurations() {
+        if (intGameDurations == null)
+            return intGameDurations = new ArrayList<IntGameDuration>();
+        return intGameDurations;
+    }
+
+    public void setIntGameDurations(ArrayList<IntGameDuration> intGameDurations) {
+        this.intGameDurations = intGameDurations;
+    }
+
+    public ArrayList<IntSquare> getIntSquares() {
+        if (intSquares == null)
+            return intSquares = new ArrayList<IntSquare>();
+        return intSquares;
+    }
+
+    public void setIntSquares(ArrayList<IntSquare> intSquares) {
+        this.intSquares = intSquares;
+    }
+}

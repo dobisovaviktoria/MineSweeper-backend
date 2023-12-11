@@ -14,12 +14,10 @@ CREATE TABLE INT_leaderboard
 -- Return inserted or modified rows
 --  Source: https://www.postgresql.org/docs/current/dml-returning.html
 insert into INT_leaderboard (player_name, score)
-values ('Natsu', 200)
-returning id;
+values ('Natsu', 200) returning id;
 
 insert into INT_leaderboard (player_name, score)
-values ('Natsu', 200)
-returning *;
+values ('Natsu', 200) returning *;
 
 -- Dummy data
 INSERT INTO INT_leaderboard (player_name, score)
@@ -111,7 +109,7 @@ from (SELECT int_leaderboard.id,
              int_leaderboard.score,
              to_char(int_leaderboard.score_time, 'yyyy/mm/dd HH:MI:SS') as score_time,
              int_leaderboard.minesweeper_board_dimension,
-             rank() OVER (PARTITION BY player_name ORDER BY score DESC)
+             rank()                                                        OVER (PARTITION BY player_name ORDER BY score DESC)
       FROM int_leaderboard) top_players
 where rank <= 5;
 

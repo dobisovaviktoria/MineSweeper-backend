@@ -1,4 +1,6 @@
-package be.kdg.integration1.team01.gameMineSweeper.model;
+package be.kdg.integration1.team01.gameMineSweeper.view;
+
+import be.kdg.integration1.team01.gameMineSweeper.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +13,7 @@ import java.util.Scanner;
 public class ScreenManager {
     private final Scanner keyboard;
     private final MineSweeperBoard mineSweeperBoard;
-    protected Player player;
+    protected IntPlayer intPlayer;
     private ScreenName currentScreen;
 
     /**
@@ -20,8 +22,9 @@ public class ScreenManager {
     public ScreenManager() {
         keyboard = new Scanner(System.in);
         mineSweeperBoard = new MineSweeperBoard(Constant.GRID_SIZE, Constant.MINE_COUNT);
-        player = new Player();
-        player.setBoard_dimension((Constant.GRID_SIZE * Constant.GRID_SIZE) + "");
+        intPlayer = new IntPlayer();
+        intPlayer.getIntBoard().setColumnCount(Constant.GRID_SIZE);
+        intPlayer.getIntBoard().setRowCount(Constant.GRID_SIZE);
     }
 
     /**
@@ -44,14 +47,14 @@ public class ScreenManager {
      * and display the game board
      */
     public void playGame() {
-//        DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), Constant.MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
+//        DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), Constant.MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), intPlayer);
         System.out.println(mineSweeperBoard.toString());
         getInputPosition();
     }
 
     /**
      * Gets input position.
-     * Asking player to enter row and column number
+     * Asking intPlayer to enter row and column number
      * then validate the input within the range of the board
      */
     public void getInputPosition() {
@@ -60,11 +63,11 @@ public class ScreenManager {
         int column = 0;
 
         try {
-            // Ask player for row number
+            // Ask intPlayer for row number
             DisplayConsoleView.displayAskUserRowNumber();
             row = keyboard.nextInt();
 
-            // Ask player for column number
+            // Ask intPlayer for column number
             DisplayConsoleView.displayAskUserColumnNumber();
             column = keyboard.nextInt();
 
@@ -104,15 +107,15 @@ public class ScreenManager {
 //            /*
 //             * Check if cell is not revealed to reveal it
 //             * */
-//            if (mineSweeperBoard.checkUnrevealedCell(row, column, player)) {
+//            if (mineSweeperBoard.checkUnrevealedCell(row, column, intPlayer)) {
 //
 //                if (mineSweeperBoard.checkWin()) {
-//                    DBOperations.insertPlayer(player);
+//                    DBOperations.insertPlayer(intPlayer);
 //                    DisplayConsoleView
 //                            .displayMineSweeperBoard(mineSweeperBoard.getCells(),
 //                                    Constant.MINE_COUNT,
 //                                    mineSweeperBoard.getRevealedCellCount(),
-//                                    player);
+//                                    intPlayer);
 //                    DisplayConsoleView.wonGame();
 //                    pressEnterToContinue();
 //
@@ -121,18 +124,18 @@ public class ScreenManager {
 //                }
 //
 //                if (mineSweeperBoard.checkMineCell(row, column)) {
-//                    DBOperations.insertPlayer(player);
-//                    DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), Constant.MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), player);
+//                    DBOperations.insertPlayer(intPlayer);
+//                    DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), Constant.MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), intPlayer);
 //                    DisplayConsoleView.lostGame();
 //                    mineSweeperBoard.initMineSweeperGridBoard();
 //                    pressEnterToContinue();
-//                    player.setScore(0);
+//                    intPlayer.setScore(0);
 //                    switchScreen(ScreenName.LeaderboardScreen);
 //                } else {
-//                    player.setScore(player.getScore() + Constant.POINTS_VALUE);
+//                    intPlayer.setScore(intPlayer.getScore() + Constant.POINTS_VALUE);
 //                }
 //            } else {
-//                mineSweeperBoard.checkRevealedCell(row, column, player);
+//                mineSweeperBoard.checkRevealedCell(row, column, intPlayer);
 //            }
 //
 //            playGame();
@@ -155,7 +158,7 @@ public class ScreenManager {
     /**
      * Switch screen.
      * This method filters the screen and display
-     * the one that player chose.
+     * the one that intPlayer chose.
      *
      * @param userInputOption the screen name
      */
@@ -218,7 +221,7 @@ public class ScreenManager {
     }
 
     private void showMainScreen() {
-        DisplayConsoleView.displayMainScreen(player);
+        DisplayConsoleView.displayMainScreen(intPlayer);
         getUserInputAndSwitchScreen();
     }
 
@@ -238,8 +241,8 @@ public class ScreenManager {
     }
 
     private void showLeaderBoardScreen() {
-        List<Player> players = DBOperations.getHighPlayersScores();
-        DisplayConsoleView.displayLeaderBoard(players);
+        List<IntPlayer> intPlayers = DBOperations.getHighPlayersScores();
+        DisplayConsoleView.displayLeaderBoard(intPlayers);
         getUserInputAndSwitchScreen();
     }
 
@@ -247,8 +250,8 @@ public class ScreenManager {
         DisplayConsoleView.displayAskUserSearchInput();
         String name = getUserSearch();
         if (name != null && !name.isEmpty() && !name.isBlank()) {
-            ArrayList<Player> players = DBOperations.SearchPlayerScore(name);
-            DisplayConsoleView.displayLeaderBoardSearch(players);
+            ArrayList<IntPlayer> intPlayers = DBOperations.SearchPlayerScore(name);
+            DisplayConsoleView.displayLeaderBoardSearch(intPlayers);
             DBOperations.SearchPlayerScore(getUserSearch());
             getUserInputAndSwitchScreen();
         }
@@ -288,8 +291,8 @@ public class ScreenManager {
     }
 
     /**
-     * Gets player information.
-     * Get the input information from the player
+     * Gets intPlayer information.
+     * Get the input information from the intPlayer
      * If the input is empty then generate a name
      */
     public void getPlayerInformation() {
@@ -297,12 +300,13 @@ public class ScreenManager {
         if (playerName == null || playerName.isEmpty() || playerName.isBlank()) {
             generateDefaultPlayerName();
         }
-        player.setName(playerName);
+        intPlayer.setFirstName(playerName);
     }
 
     private void generateDefaultPlayerName() {
         Random random = new Random();
-        player.setName(TextConstant.DEFAULT_PLAYER_NAME + random.nextInt(Constant.RANDOM_PLAYER_NUMBER_RANGE));
+        intPlayer.setFirstName(TextConstant.DEFAULT_PLAYER_NAME + random.nextInt(Constant.RANDOM_PLAYER_NUMBER_RANGE));
+        intPlayer.setLastName(TextConstant.DEFAULT_PLAYER_NAME + random.nextInt(Constant.RANDOM_PLAYER_NUMBER_RANGE) + 1);
     }
 }
 

@@ -1,4 +1,8 @@
-package be.kdg.integration1.team01.gameMineSweeper.model;
+package be.kdg.integration1.team01.gameMineSweeper.view;
+
+import be.kdg.integration1.team01.gameMineSweeper.model.Cell;
+import be.kdg.integration1.team01.gameMineSweeper.model.IntPlayer;
+import be.kdg.integration1.team01.gameMineSweeper.model.Utility;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,24 +14,24 @@ public final class DisplayConsoleView {
 
     }
 
-    public static void displayLeaderBoardSearch(ArrayList<Player> players) {
+    public static void displayLeaderBoardSearch(ArrayList<IntPlayer> intPlayers) {
         displayScreenTitle(TextConstant.LEADERBOARD_SEARCH_SCREEN_TITLE);
-        if (players != null && !players.isEmpty()) {
+        if (intPlayers != null && !intPlayers.isEmpty()) {
             boolean name = true;
-            for (Player playerName : players) {
+            for (IntPlayer intPlayerName : intPlayers) {
                 if (name) {
-                    System.out.println(TextConstant.LEADERBOARD_SEARCH_NAME_TEXT + playerName.getName());
+                    System.out.println(TextConstant.LEADERBOARD_SEARCH_NAME_TEXT + intPlayerName.getFullName());
                     name = false;
                 }
 
             }
             System.out.printf("%-6s | %-20s | %-6s\n", "Score", "Time", "Board Dimension");
 
-            for (Player player : players) {
+            for (IntPlayer intPlayer : intPlayers) {
                 System.out.printf("%-6s | %-20s | %-6s\n",
-                        player.getScore(),
-                        player.getScore_time(),
-                        player.getBoard_dimension()
+                        intPlayer.getIntBoard().getScore(),
+                        intPlayer.getIntBoard().getCreatedAt(),
+                        intPlayer.getIntBoard().getRowCount() * intPlayer.getIntBoard().getColumnCount()
                 );
             }
         } else {
@@ -48,18 +52,18 @@ public final class DisplayConsoleView {
         displayAskUserEnterOption();
     }
 
-    public static void displayLeaderBoard(List<Player> players) {
+    public static void displayLeaderBoard(List<IntPlayer> intPlayers) {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 
-        if (players != null && !players.isEmpty()) {
+        if (intPlayers != null && !intPlayers.isEmpty()) {
             System.out.printf("%-15s | %-6s | %-20s | %-6s\n", "Name", "Score", "Time", "Board Dimension");
 
-            for (Player player : players) {
+            for (IntPlayer intPlayer : intPlayers) {
                 System.out.printf("%-15s | %-6s | %-20s | %-6s\n",
-                        player.getName(),
-                        player.getScore(),
-                        player.getScore_time(),
-                        player.getBoard_dimension()
+                        intPlayer.getFullName(),
+                        intPlayer.getIntBoard().getScore(),
+                        intPlayer.getIntBoard().getCreatedAt(),
+                        intPlayer.getIntBoard().getRowCount() * intPlayer.getIntBoard().getColumnCount()
                 );
             }
         } else {
@@ -79,8 +83,8 @@ public final class DisplayConsoleView {
         displayAskUserEnterOption();
     }
 
-    public static void displayMainScreen(Player player) {
-        displayScreenTitle(TextConstant.MAIN_SCREEN_TITLE, player.getName());
+    public static void displayMainScreen(IntPlayer intPlayer) {
+        displayScreenTitle(TextConstant.MAIN_SCREEN_TITLE, intPlayer.getFullName());
 
         System.out.println("Team 1 is developing mine sweeper ASCII game.\n" +
                 "A minesweeper is a small warship designed to remove \n" +
@@ -185,7 +189,7 @@ public final class DisplayConsoleView {
         System.out.println();
     }
 
-    public static void displayMineSweeperBoard(Cell[][] cells, int mineCount, int revealCount, Player player) {
+    public static void displayMineSweeperBoard(Cell[][] cells, int mineCount, int revealCount, IntPlayer intPlayer) {
 
         /*
          * Get grid size from cells.length
@@ -220,7 +224,7 @@ public final class DisplayConsoleView {
 
         displayMineAndRevealCount(mineCount, revealCount, gridSize * gridSize);
 
-        displayScore(player);
+        displayScore(intPlayer);
 
         for (int i = 0; i < gridSize; i++) {
             System.out.printf("%-5s", "-");
@@ -241,8 +245,9 @@ public final class DisplayConsoleView {
         System.out.printf(TextConstant.MINE_AND_REVEAL_COUNT, mineCount, revealCount, gridSize);
     }
 
-    public static void displayScore(Player player) {
-        System.out.printf(TextConstant.SCORE, player.getScore());
+    public static void displayScore(IntPlayer intPlayer) {
+        int score = intPlayer.getIntBoards().isEmpty() ? 0 : intPlayer.getIntBoards().getFirst().getScore();
+        System.out.printf(TextConstant.SCORE, score);
     }
 
     public static void displayAskPlayerInformation() {
