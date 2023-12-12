@@ -160,25 +160,31 @@ public class DBOperations {
         }
     }
 
-    public static void insertSquare(IntSquare intSquare) {
+    public static void insertSquares(IntSquare[] intSquares) {
         Connection connection = null;
-        ResultSet resultSet = null;
         PreparedStatement preparedStatement = null;
         try {
             connection = DatabaseConnection.getConnection();
             String sql = "insert into int_square (board_id, row_number, column_number, cell_content, is_revealed) " +
                     "values (?, ?, ?, ?,?);";
             preparedStatement = connection.prepareStatement(sql);
-            // Set parameters for query
-            preparedStatement.setInt(1, intSquare.getBoardId());
-            preparedStatement.setInt(2, intSquare.getRowNumber());
-            preparedStatement.setInt(3, intSquare.getColumnNumber());
-            preparedStatement.setString(4, intSquare.getCellContent());
-            preparedStatement.setBoolean(5, intSquare.isRevealed());
+            int count = 0;
 
-            //Execute the query
-            preparedStatement.executeUpdate();
-            resultSet = preparedStatement.getGeneratedKeys();
+            for (IntSquare intSquare : intSquares) {
+                // Set parameters for query
+                preparedStatement.setInt(1, intSquare.getBoardId());
+                preparedStatement.setInt(2, intSquare.getRowNumber());
+                preparedStatement.setInt(3, intSquare.getColumnNumber());
+                preparedStatement.setString(4, intSquare.getCellContent());
+                preparedStatement.setBoolean(5, intSquare.isRevealed());
+
+                preparedStatement.addBatch();
+                count++;
+                // execute every 100 rows or less
+                if (count % 100 == 0 || count == intSquares.length) {
+                    preparedStatement.executeBatch();
+                }
+            }
             System.out.println("Squares inserted successfully");
 
         } catch (SQLException e) {
@@ -186,7 +192,6 @@ public class DBOperations {
         } finally {
             closeConnection(connection);
             closePrepareStatement(preparedStatement);
-            closeResultSet(resultSet);
         }
     }
 
