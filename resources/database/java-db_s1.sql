@@ -49,5 +49,6 @@ CREATE TABLE IF NOT EXISTS int_square
         CONSTRAINT fk_board_id REFERENCES int_board (id),
     row_number    int NOT NULL,
     column_number int NOT NULL,
-    cell_content  char(5)
+    cell_content  char(5),
+    is_revealed   boolean default false
 );

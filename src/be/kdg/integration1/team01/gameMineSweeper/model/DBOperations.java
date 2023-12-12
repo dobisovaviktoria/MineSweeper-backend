@@ -166,19 +166,20 @@ public class DBOperations {
         PreparedStatement preparedStatement = null;
         try {
             connection = DatabaseConnection.getConnection();
-            String sql = "insert into int_square (board_id, row_number, column_number, cell_content) " +
-                    "values (?, ?, ?, ?);";
+            String sql = "insert into int_square (board_id, row_number, column_number, cell_content, is_revealed) " +
+                    "values (?, ?, ?, ?,?);";
             preparedStatement = connection.prepareStatement(sql);
             // Set parameters for query
             preparedStatement.setInt(1, intSquare.getBoardId());
             preparedStatement.setInt(2, intSquare.getRowNumber());
-            preparedStatement.setInt(2, intSquare.getColumnNumber());
-            preparedStatement.setString(2, intSquare.getCellContent());
+            preparedStatement.setInt(3, intSquare.getColumnNumber());
+            preparedStatement.setString(4, intSquare.getCellContent());
+            preparedStatement.setBoolean(5, intSquare.isRevealed());
 
             //Execute the query
             preparedStatement.executeUpdate();
             resultSet = preparedStatement.getGeneratedKeys();
-            System.out.println("IntPlayer inserted successfully");
+            System.out.println("Squares inserted successfully");
 
         } catch (SQLException e) {
             e.printStackTrace();

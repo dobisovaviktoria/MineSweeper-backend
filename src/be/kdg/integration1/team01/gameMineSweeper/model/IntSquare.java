@@ -6,16 +6,18 @@ public class IntSquare {
     private int rowNumber;
     private int columnNumber;
     private String cellContent;
+    private boolean isRevealed;
 
     public IntSquare() {
     }
 
-    public IntSquare(int id, int boardId, int rowNumber, int columnNumber, String cellContent) {
+    public IntSquare(int id, int boardId, int rowNumber, int columnNumber, String cellContent, boolean isRevealed) {
         this.id = id;
         this.boardId = boardId;
         this.rowNumber = rowNumber;
         this.columnNumber = columnNumber;
         this.cellContent = cellContent;
+        this.isRevealed = isRevealed;
     }
 
     public int getId() {
@@ -56,5 +58,13 @@ public class IntSquare {
 
     public void setCellContent(String cellContent) {
         this.cellContent = cellContent;
+    }
+
+    public boolean isRevealed() {
+        return isRevealed;
+    }
+
+    public void setRevealed(boolean revealed) {
+        isRevealed = revealed;
     }
 }
