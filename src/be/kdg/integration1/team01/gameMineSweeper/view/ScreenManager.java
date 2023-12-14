@@ -14,6 +14,7 @@ public class ScreenManager {
     private final Scanner keyboard;
     private final MineSweeperBoard mineSweeperBoard;
     protected IntPlayer intPlayer;
+    protected IntBoard intBoard;
     private ScreenName currentScreen;
 
     /**
@@ -189,7 +190,10 @@ public class ScreenManager {
             case LoginScreen -> null;
             case RegisterScreen -> null;
             case AllPlayersScreen -> null;
-            case LoadSessionScreen -> null;
+            case LoadSessionScreen -> {
+                showLoadScreean();
+                yield ScreenName.LoadSessionScreen;
+            }
             case MainScreen -> {
                 showMainScreen();
                 yield ScreenName.MainScreen;
@@ -253,6 +257,11 @@ public class ScreenManager {
     private void showLeaderBoardScreen() {
         List<IntPlayer> intPlayers = DBOperations.getHighPlayersScores();
         DisplayConsoleView.displayLeaderBoard(intPlayers);
+        getUserInputAndSwitchScreen();
+    }
+
+    private void showLoadScreean(){
+        DisplayConsoleView.displayLoadScreen(intBoard, intPlayer);
         getUserInputAndSwitchScreen();
     }
 

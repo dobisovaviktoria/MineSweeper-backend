@@ -23,12 +23,53 @@ public final class TextConstant {
     public static final String YOUR_BOARD_ID = "Your board id is: ";
     public static final String YOUR_LEVEL = "Your level is: ";
     public static final String YOUR_BOARD_DIMENSION = "Your board dimension is: ";
+    public static final String NO_PREVIOUS_GAME = "Sorry, you don't have any saved games.";
     public static final String DO_YOU_WANT_FLAG = "Do you want to flag it (n default/y)? ";
-    public static final String MAIN_SCREEN_TITLE = "Welcome";
-    public static final String LOGIN_SCREEN_TITLE = "Login";
-    public static final String REGISTER_SCREEN_TITLE = "Register";
-    public static final String ALL_PLAYERS_SCREEN_TITLE = "All Players";
-    public static final String LOAD_SCREEN_TITLE = "Load screen";
+    public static final String MAIN_SCREEN_TITLE = """
+             __    __    ___  _        __   ___   ___ ___    ___
+            |  |__|  |  /  _]| |      /  ] /   \\ |   |   |  /  _]
+            |  |  |  | /  [_ | |     /  / |     || _   _ | /  [_
+            |  |  |  ||    _]| |___ /  /  |  O  ||  \\_/  ||    _]
+            |  `  '  ||   [_ |     /   \\_ |     ||   |   ||   [_
+             \\      / |     ||     \\     ||     ||   |   ||     |
+              \\_/\\_/  |_____||_____|\\____| \\___/ |___|___||_____|
+            """;
+    public static final String LOGIN_SCREEN_TITLE = """
+             _       ___    ____  ____  ____ 
+            | |     /   \\  /    ||    ||    \\
+            | |    |     ||   __| |  | |  _  |
+            | |___ |  O  ||  |  | |  | |  |  |
+            |     ||     ||  |_ | |  | |  |  |
+            |     ||     ||     | |  | |  |  |
+            |_____| \\___/ |___,_||____||__|__|
+            """;
+    public static final String REGISTER_SCREEN_TITLE = """
+             ____     ___   ____  ____ _____ ______    ___  ____ 
+            |    \\   /  _] /    ||    / ___/|      |  /  _]|    \\
+            |  D  ) /  [_ |   __| |  (   \\_ |      | /  [_ |  D  )
+            |    / |    _]|  |  | |  |\\__  ||_|  |_||    _]|    /
+            |    \\ |   [_ |  |_ | |  |/  \\ |  |  |  |   [_ |    \\
+            |  .  \\|     ||     | |  |\\    |  |  |  |     ||  .  \\
+            |__|\\_||_____||___,_||____|\\___|  |__|  |_____||__|\\_|
+            """;
+    public static final String ALL_PLAYERS_SCREEN_TITLE = """
+              ____  _      _          ____  _       ____  __ __    ___  ____    _____
+             /    || |    | |        |    \\| |     /    ||  |  |  /  _]|    \\  / ___/
+            |  o  || |    | |        |  o  ) |    |  o  ||  |  | /  [_ |  D  )(   \\_
+            |     || |___ | |___     |   _/| |___ |     ||  ~  ||    _]|    /  \\__  |
+            |  _  ||     ||     |    |  |  |     ||  _  ||___, ||   [_ |    \\  /  \\ |
+            |  |  ||     ||     |    |  |  |     ||  |  ||     ||     ||  .  \\ \\    |
+            |__|__||_____||_____|    |__|  |_____||__|__||____/ |_____||__|\\_|  \\___|
+            """;
+    public static final String LOAD_SCREEN_TITLE = """
+             _       ___    ____  ___    ____  ____    ____
+            | |     /   \\  /    ||   \\  |    ||    \\  /    |
+            | |    |     ||  o  ||    \\  |  | |  _  ||   __|
+            | |___ |  O  ||     ||  D  | |  | |  |  ||  |  |
+            |     ||     ||  _  ||     | |  | |  |  ||  |_ |
+            |     ||     ||  |  ||     | |  | |  |  ||     |
+            |_____| \\___/ |__|__||_____||____||__|__||___,_|
+            """;
     public static final String LEADERBOARD_SEARCH_TITLE = """
               _____   ___   ____  ____      __  __ __
              / ___/  /  _] /    ||    \\    /  ]|  |  |
