@@ -8,11 +8,12 @@ public enum ScreenName {
     MainScreen("m", "rhlgqd"), // rules, help, game, quit, load
     LoadSessionScreen("d", "mq"), // main, quit
     HelpScreen("h", "mq"), // main, quit
-    MineSweeperBoard("g", "l"), // leaderboard
+    MineSweeperBoard("g", "lm"), // leaderboard
     LeaderboardScreen("l", "meq"), // main, search, quit
     SearchLeaderBoardScreen("e", "mlq"), // main, leaderboard, quit
     RulesScreen("r", "mq"), // main, quit
     InvalidScreen("invalid", ""), //
+    EmptyScreen("empty", "m"), // main
     Quit("q", ""); //
 
     public final String letter;

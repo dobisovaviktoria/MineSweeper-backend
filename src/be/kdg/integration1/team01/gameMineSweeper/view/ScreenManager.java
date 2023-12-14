@@ -15,7 +15,8 @@ public class ScreenManager {
     private final MineSweeperBoard mineSweeperBoard;
     protected IntPlayer intPlayer;
     protected IntBoard intBoard;
-    private ScreenName currentScreen;
+    private ScreenName currentScreen = ScreenName.EmptyScreen;
+    private final String startScreen = ScreenName.MainScreen.letter;
 
     /**
      * Instantiates a new Screen board - constructor.
@@ -37,7 +38,7 @@ public class ScreenManager {
         getPlayerInformation();
 
         while (true) {
-            switchScreen(ScreenName.MainScreen.letter);
+            switchScreen(startScreen);
         }
     }
 
@@ -60,25 +61,38 @@ public class ScreenManager {
      */
     public void getInputPosition() {
 
-        int row = 0;
-        int column = 0;
+        String row;
+        String column;
 
         try {
+            DisplayConsoleView.displayPauseGame();
+
             // Ask intPlayer for row number
             DisplayConsoleView.displayAskUserRowNumber();
-            row = keyboard.nextInt();
+            row = keyboard.next();
+
+            handlePauseGame(row);
 
             // Ask intPlayer for column number
             DisplayConsoleView.displayAskUserColumnNumber();
-            column = keyboard.nextInt();
+            column = keyboard.next();
 
+            if (handlePauseGame(column)) return;
+
+            processMove(Integer.parseInt(row), Integer.parseInt(column));
         } catch (Exception ex) {
             keyboard.nextLine();
             DisplayConsoleView.displayInvalidInput();
             getInputPosition();
         }
+    }
 
-        processMove(row, column);
+    private boolean handlePauseGame(String input) {
+        if ("p".equalsIgnoreCase(input) && currentScreen == ScreenName.MineSweeperBoard) {
+            switchScreen(ScreenName.MainScreen.letter);
+            return true;
+        }
+        return false;
     }
 
     private void processMove(int row, int column) {
@@ -169,11 +183,7 @@ public class ScreenManager {
         if (currentScreen == screenName)
             return currentScreen;
 
-        if (screenName == ScreenName.MainScreen) {
-            return displaySwitchScreen(screenName);
-        } else {
-            return handleSwitchScreen(screenName);
-        }
+        return handleSwitchScreen(screenName);
     }
 
     public ScreenName handleSwitchScreen(ScreenName screenName) {
@@ -190,8 +200,9 @@ public class ScreenManager {
             case LoginScreen -> null;
             case RegisterScreen -> null;
             case AllPlayersScreen -> null;
+            case EmptyScreen -> null;
             case LoadSessionScreen -> {
-                showLoadScreean();
+                showLoadScreen();
                 yield ScreenName.LoadSessionScreen;
             }
             case MainScreen -> {
@@ -260,7 +271,7 @@ public class ScreenManager {
         getUserInputAndSwitchScreen();
     }
 
-    private void showLoadScreean(){
+    private void showLoadScreen() {
         DisplayConsoleView.displayLoadScreen(intBoard, intPlayer);
         getUserInputAndSwitchScreen();
     }

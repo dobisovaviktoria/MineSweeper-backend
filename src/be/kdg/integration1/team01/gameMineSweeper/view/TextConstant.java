@@ -10,11 +10,12 @@ public final class TextConstant {
     public static final String HELP_PAGE_OPTION = "H. Help";
     public static final String LEADERBOARD_PAGE_OPTION = "L. Leaderboard";
     public static final String LEADERBOARD_SEARCH_OPTION = "E. Search Player";
-    public static final String GAME_BOARD_PAGE_OPTION = "G. Game Board (Start)";
+    public static final String GAME_BOARD_PAGE_OPTION = "G. Mine Sweeper Game (Start)";
     public static final String LOGIN_OPTION = "O. Login";
     public static final String REGISTER_OPTION = "I. Register";
     public static final String ALL_PLAYERS_OPTION = "A. All Players";
     public static final String ENTER_NAME_LEADERBOARD = "Enter name:";
+    public static final String PAUSE_GAME = "Press \"P\" to pause the game and return to main page";
     public static final String ENTER_NUMBER_OF_OPTION = "Please enter the letter of the option: ";
     public static final String ENTER_ROW_NUMBER = "Enter the row number: ";
     public static final String ENTER_COLUMN_NUMBER = "Enter the column number: ";
@@ -25,6 +26,21 @@ public final class TextConstant {
     public static final String YOUR_BOARD_DIMENSION = "Your board dimension is: ";
     public static final String NO_PREVIOUS_GAME = "Sorry, you don't have any saved games.";
     public static final String DO_YOU_WANT_FLAG = "Do you want to flag it (n default/y)? ";
+    public static final String INVALID_COMMAND = Ansi.Red.colorize("Invalid option! please enter a valid option.");
+    public static final String INVALID_POINT = Ansi.Red.colorize("Invalid point!");
+    public static final String INVALID_INPUT = Ansi.Red.colorize("Invalid input! please enter a valid input.");
+    public static final String INVALID_ROW_COLUMN_NUMBER = Ansi.Red.colorize("Invalid row or column number!\nPlease enter a valid row and column between 1 and %s");
+    public static final String MINE_AND_REVEAL_COUNT = "Mine: %-14s Revealed Cells: %s of %s";
+    public static final String NAME_INVALID = "Name is invalid";
+    public static final String MINESWEEPER_GAME_TITLE = "Mine Sweeper Game";
+    public static final String PLAYER_INFORMATION_SUB_TITLE = "Player Information";
+    public static final String ENTER_NAME = "Please enter your name: ";
+    public static final String DEFAULT_PLAYER_NAME = "Player ";
+    public static final String OPTIONS = "The options:";
+    public static final String NO_PLAYERS = "There are no players stored";
+    public static final String PRESS_ENTER = Ansi.Green.colorize("Press ENTER to continue!");
+    public static final String QUIT_GAME = Ansi.Purple.colorize("Thank you for playing Mine Sweeper!");
+    public static final String SCORE = "Your Score: %d%n";
     public static final String MAIN_SCREEN_TITLE = """
              __    __    ___  _        __   ___   ___ ___    ___
             |  |__|  |  /  _]| |      /  ] /   \\ |   |   |  /  _]
@@ -140,18 +156,6 @@ public final class TextConstant {
                                 |     ||  |  ||   |   ||     |                           
                                 |___,_||__|__||___|___||_____|
             """;
-    public static final String INVALID_COMMAND = Ansi.Red.colorize("Invalid option! please enter a valid option.");
-    public static final String INVALID_POINT = Ansi.Red.colorize("Invalid point!");
-    public static final String INVALID_INPUT = Ansi.Red.colorize("Invalid input! please enter a valid input.");
-    public static final String INVALID_ROW_COLUMN_NUMBER = Ansi.Red.colorize("Invalid row or column number!\nPlease enter a valid row and column between 1 and %s");
-    public static final String MINE_AND_REVEAL_COUNT = "Mine: %-14s Revealed Cells: %s of %s";
-    public static final String NAME_INVALID = "Name is invalid";
-    public static final String MINESWEEPER_GAME_TITLE = "Mine Sweeper Game";
-    public static final String PLAYER_INFORMATION_SUB_TITLE = "Player Information";
-    public static final String ENTER_NAME = "Please enter your name: ";
-    public static final String DEFAULT_PLAYER_NAME = "Player ";
-    public static final String OPTIONS = "The options:";
-    public static final String NO_PLAYERS = "There are no players stored";
     public static final String LOST_GAME = """
                                                               _____  ___   ____   ____   __ __  __                                                                  
                                                              / ___/ /   \\ |    \\ |    \\ |  |  ||  |                                                                 
@@ -194,7 +198,6 @@ public final class TextConstant {
             |     ||     ||     |    |  |  ||  |  | \\   / |     |     \\      / |     ||  |  |
             |____/  \\___/  \\__,_|    |__|__||__|__|  \\_/  |_____|      \\_/\\_/   \\___/ |__|__|
             """;
-    public static final String SCORE = "Your Score: %d%n";
     public static final String BANNER = """
              ___ ___  ____  ____     ___       _____ __    __    ___    ___  ____   ___  ____  
             |   |   ||    ||    \\   /  _]     / ___/|  |__|  |  /  _]  /  _]|    \\ /  _]|    \\ 
@@ -204,7 +207,5 @@ public final class TextConstant {
             |   |   | |  | |  |  ||     |     \\    | \\      / |     ||     ||  | |     ||  .  \\
             |___|___||____||__|__||_____|      \\___|  \\_/\\_/  |_____||_____||__| |_____||__|\\_|
              """;
-    public static final String PRESS_ENTER = Ansi.Green.colorize("Press ENTER to continue!");
-    public static final String QUIT_GAME = Ansi.Purple.colorize("Thank you for playing Mine Sweeper!");
 }
 

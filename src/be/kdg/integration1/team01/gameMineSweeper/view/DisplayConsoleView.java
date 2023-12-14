@@ -150,14 +150,15 @@ public final class DisplayConsoleView {
         displayAskUserEnterOption();
     }
 
-    public static void displayLoadScreen(IntBoard intBoard, IntPlayer intPlayer){
-        if (intBoard == null){
+    public static void displayLoadScreen(IntBoard intBoard, IntPlayer intPlayer) {
+        if (intBoard == null) {
             System.out.println(TextConstant.LOAD_SCREEN_TITLE);
             System.out.println(TextConstant.NO_PREVIOUS_GAME);
         } else {
             System.out.println(TextConstant.LOAD_SCREEN_TITLE);
             System.out.println(TextConstant.YOUR_BOARD_ID + intBoard.getId());
-            System.out.println(TextConstant.YOUR_BOARD_DIMENSION + intBoard.getRowCount()*intBoard.getColumnCount());;
+            System.out.println(TextConstant.YOUR_BOARD_DIMENSION + intBoard.getRowCount() * intBoard.getColumnCount());
+            ;
             System.out.println(TextConstant.YOUR_LEVEL + intBoard.getLevel());
             System.out.println(TextConstant.YOUR_SCORE + intBoard.getScore());
         }
@@ -338,6 +339,10 @@ public final class DisplayConsoleView {
 
     public static void displayBanner() {
         System.out.println(TextConstant.BANNER);
+    }
+
+    public static void displayPauseGame() {
+        System.out.println(TextConstant.PAUSE_GAME);
     }
 }
 
