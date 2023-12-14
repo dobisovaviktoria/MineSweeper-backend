@@ -3,6 +3,7 @@ package be.kdg.integration1.team01.gameMineSweeper.view;
 import be.kdg.integration1.team01.gameMineSweeper.model.Ansi;
 
 public final class TextConstant {
+    public static final String LOAD_GAME = "D. Load Game";
     public static final String QUIT_OPTION = "Q. Quit";
     public static final String MAIN_PAGE_OPTION = "M. Main Page";
     public static final String RULES_PAGE_OPTION = "R. Rules";
@@ -18,11 +19,16 @@ public final class TextConstant {
     public static final String ENTER_ROW_NUMBER = "Enter the row number: ";
     public static final String ENTER_COLUMN_NUMBER = "Enter the column number: ";
     public static final String LEADERBOARD_SEARCH_NAME_TEXT = "High scores of ";
+    public static final String YOUR_SCORE = "Your score is: ";
+    public static final String YOUR_BOARD_ID = "Your board id is: ";
+    public static final String YOUR_LEVEL = "Your level is: ";
+    public static final String YOUR_BOARD_DIMENSION = "Your board dimension is: ";
     public static final String DO_YOU_WANT_FLAG = "Do you want to flag it (n default/y)? ";
     public static final String MAIN_SCREEN_TITLE = "Welcome";
     public static final String LOGIN_SCREEN_TITLE = "Login";
     public static final String REGISTER_SCREEN_TITLE = "Register";
     public static final String ALL_PLAYERS_SCREEN_TITLE = "All Players";
+    public static final String LOAD_SCREEN_TITLE = "Load screen";
     public static final String LEADERBOARD_SEARCH_TITLE = """
               _____   ___   ____  ____      __  __ __
              / ___/  /  _] /    ||    \\    /  ]|  |  |

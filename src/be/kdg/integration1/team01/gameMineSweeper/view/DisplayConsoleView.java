@@ -1,6 +1,7 @@
 package be.kdg.integration1.team01.gameMineSweeper.view;
 
 import be.kdg.integration1.team01.gameMineSweeper.model.Cell;
+import be.kdg.integration1.team01.gameMineSweeper.model.IntBoard;
 import be.kdg.integration1.team01.gameMineSweeper.model.IntPlayer;
 import be.kdg.integration1.team01.gameMineSweeper.model.Utility;
 
@@ -143,9 +144,18 @@ public final class DisplayConsoleView {
         System.out.println(TextConstant.HELP_PAGE_OPTION);
         System.out.println(TextConstant.LEADERBOARD_PAGE_OPTION);
         System.out.println(TextConstant.GAME_BOARD_PAGE_OPTION);
+        System.out.println(TextConstant.LOAD_GAME);
         System.out.println(TextConstant.QUIT_OPTION);
 
         displayAskUserEnterOption();
+    }
+
+    public static void displayLoadScreen(IntBoard intBoard){
+        System.out.println(TextConstant.LOAD_SCREEN_TITLE);
+        System.out.println(TextConstant.YOUR_BOARD_ID + intBoard.getId());
+        System.out.println(TextConstant.YOUR_BOARD_DIMENSION + intBoard.getRowCount()*intBoard.getColumnCount());;
+        System.out.println(TextConstant.YOUR_LEVEL + intBoard.getLevel());
+        System.out.println(TextConstant.YOUR_SCORE + intBoard.getScore());
     }
 
     public static void displayHelpScreen() {

@@ -327,6 +327,91 @@ public class DBOperations {
         }
     }
 
+    public static IntBoard retrieveBoard(int playerID) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet resultSet = null;
+        IntBoard intBoard = null;
+        try {
+            connection = DatabaseConnection.getConnection();
+            String sql = "select id, " +
+                    "       player_id, " +
+                    "       row_count, " +
+                    "       column_count, " +
+                    "       score, " +
+                    "       level, " +
+                    "       created_at " +
+                    "from int_board " +
+                    "where player_id = ? " +
+                    "order by created_at desc " +
+                    "limit 1;";
+            preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, playerID);
+            resultSet = preparedStatement.executeQuery();
+            intBoard = new IntBoard();
+//                System.out.printf("%-15s | %-6s | %-20s\n","Name", "Score", "Time");
+        if (resultSet.next()){
+            intBoard.setId(resultSet.getInt("id"));
+            intBoard.setPlayerId(resultSet.getInt("player_id"));
+            intBoard.setRowCount(resultSet.getInt("row_count"));
+            intBoard.setColumnCount(resultSet.getInt("column_count"));
+            intBoard.setScore(resultSet.getInt("score"));
+            intBoard.setLevel(resultSet.getString("level"));
+            intBoard.setCreatedAt(resultSet.getString("created_at"));
+            return intBoard;
+        }
+        return null;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        } finally {
+            closeConnection(connection);
+            closePrepareStatement(preparedStatement);
+            closeResultSet(resultSet);
+        }
+    }
+
+    public static ArrayList<IntSquare> retrieveSquares(int boardId) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        ResultSet resultSet = null;
+        ArrayList<IntSquare> squares = null;
+        IntSquare intSquare = null;
+        try {
+            connection = DatabaseConnection.getConnection();
+            String sql = "select board_id, " +
+                    "       row_number, " +
+                    "       column_number, " +
+                    "       cell_content, " +
+                    "       is_revealed " +
+                    "from int_square " +
+                    "where board_id = ?;";
+            preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, boardId);
+            resultSet = preparedStatement.executeQuery();
+            squares = new ArrayList<IntSquare>();
+//                System.out.printf("%-15s | %-6s | %-20s\n","Name", "Score", "Time");
+            while (resultSet.next()){
+                intSquare = new IntSquare();
+                intSquare.setBoardId(resultSet.getInt("board_id"));
+                intSquare.setId(resultSet.getInt("id"));
+                intSquare.setRowNumber(resultSet.getInt("row_number"));
+                intSquare.setColumnNumber(resultSet.getInt("column_number"));
+                intSquare.setCellContent(resultSet.getString("cell_content"));
+                intSquare.setRevealed(resultSet.getBoolean("is_revealed"));
+                squares.add(intSquare);
+            }
+            return squares;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        } finally {
+            closeConnection(connection);
+            closePrepareStatement(preparedStatement);
+            closeResultSet(resultSet);
+        }
+    }
+
     public static void configDatabase() {
         createDatabase();
         createIntPlayerTable();
@@ -489,6 +574,6 @@ public class DBOperations {
     }
 
     public static void main(String[] args) {
-//        searchPlayerScore("intplayer");
+        retrieveBoard(1);
     }
 }

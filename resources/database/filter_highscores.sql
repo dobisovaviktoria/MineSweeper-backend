@@ -97,6 +97,30 @@ from int_player ip
 where ip.id = 1
 order by ib.score desc, ib.created_at desc;
 
+--retrieve board
+select id,
+       player_id,
+       row_count,
+       column_count,
+       score,
+       level,
+       created_at
+from int_board
+where player_id = 1
+order by created_at desc
+limit 1;
+
+--retrieve squares
+select board_id,
+       row_number,
+       column_number,
+       cell_content,
+       is_revealed
+from int_square
+where board_id = 1;
+
+
+
 
 ----------------------------------------------------------
 -- Sprint 1
