@@ -185,6 +185,11 @@ public class ScreenManager {
     private ScreenName displaySwitchScreen(ScreenName screenName) {
         currentScreen = screenName;
         return switch (screenName) {
+            case WelcomeScreen -> null;
+            case LoginScreen -> null;
+            case RegisterScreen -> null;
+            case AllPlayersScreen -> null;
+            case LoadSessionScreen -> null;
             case MainScreen -> {
                 showMainScreen();
                 yield ScreenName.MainScreen;
@@ -218,6 +223,11 @@ public class ScreenManager {
                 yield ScreenName.Quit;
             }
         };
+    }
+
+    private void showWelcomeScreen() {
+        DisplayConsoleView.displayMainScreen(intPlayer);
+        getUserInputAndSwitchScreen();
     }
 
     private void showMainScreen() {
