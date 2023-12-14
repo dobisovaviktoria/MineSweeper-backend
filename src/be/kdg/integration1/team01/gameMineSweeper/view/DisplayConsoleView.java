@@ -8,6 +8,47 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class DisplayConsoleView {
+
+    public static void displayWelcomeScreen() {
+        displayScreenTitle(TextConstant.MINESWEEPER_GAME_TITLE);
+
+        System.out.println("Team 1 is developing mine sweeper ASCII game.\n" +
+                "A minesweeper is a small warship designed to remove \n" +
+                "or detonate naval mines. Using various mechanisms \n" +
+                "intended to counter the threat posed by naval mines, \n" +
+                "minesweepers keep waterways clear for safe shipping.");
+
+        System.out.println();
+        displayWelcomeScreenOptions();
+    }
+
+    public static void displayWelcomeScreenOptions() {
+        System.out.println(TextConstant.OPTIONS);
+        System.out.println(TextConstant.LOGIN_OPTION);
+        System.out.println(TextConstant.REGISTER_OPTION);
+        System.out.println(TextConstant.ALL_PLAYERS_OPTION);
+    }
+
+    public static void displayLogin() {
+        displayScreenTitle(TextConstant.LOGIN_SCREEN_TITLE);
+    }
+
+    public static void displayRegister() {
+        displayScreenTitle(TextConstant.REGISTER_SCREEN_TITLE);
+    }
+
+    public static void displayAllPlayers(ArrayList<IntPlayer> players) {
+        displayScreenTitle(TextConstant.ALL_PLAYERS_SCREEN_TITLE);
+        if (players != null && !players.isEmpty()) {
+            System.out.printf("%-4s %s\n", "ID", "Name");
+            for (IntPlayer player : players) {
+                System.out.printf("%-4s %s\n", player.getId(), player.getFullName());
+            }
+        } else {
+            displayNoPlayers();
+        }
+    }
+
     public static void displayAskUserSearchInput() {
         displayScreenTitle(TextConstant.LEADERBOARD_SEARCH_TITLE);
         System.out.println(TextConstant.ENTER_NAME_LEADERBOARD);

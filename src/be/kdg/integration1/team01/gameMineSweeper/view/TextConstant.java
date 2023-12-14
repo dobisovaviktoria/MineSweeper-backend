@@ -8,8 +8,11 @@ public final class TextConstant {
     public static final String RULES_PAGE_OPTION = "R. Rules";
     public static final String HELP_PAGE_OPTION = "H. Help";
     public static final String LEADERBOARD_PAGE_OPTION = "L. Leaderboard";
-    public static final String LEADERBOARD_SEARCH_OPTION = "E. Search intPlayer";
-    public static final String GAME_BOARD_PAGE_OPTION = "G. Game board (start)";
+    public static final String LEADERBOARD_SEARCH_OPTION = "E. Search Player";
+    public static final String GAME_BOARD_PAGE_OPTION = "G. Game Board (Start)";
+    public static final String LOGIN_OPTION = "O. Login";
+    public static final String REGISTER_OPTION = "I. Register";
+    public static final String ALL_PLAYERS_OPTION = "A. All Players";
     public static final String ENTER_NAME_LEADERBOARD = "Enter name:";
     public static final String ENTER_NUMBER_OF_OPTION = "Please enter the letter of the option: ";
     public static final String ENTER_ROW_NUMBER = "Enter the row number: ";
@@ -17,6 +20,9 @@ public final class TextConstant {
     public static final String LEADERBOARD_SEARCH_NAME_TEXT = "High scores of ";
     public static final String DO_YOU_WANT_FLAG = "Do you want to flag it (n default/y)? ";
     public static final String MAIN_SCREEN_TITLE = "Welcome";
+    public static final String LOGIN_SCREEN_TITLE = "Login";
+    public static final String REGISTER_SCREEN_TITLE = "Register";
+    public static final String ALL_PLAYERS_SCREEN_TITLE = "All Players";
     public static final String LEADERBOARD_SEARCH_TITLE = """
               _____   ___   ____  ____      __  __ __
              / ___/  /  _] /    ||    \\    /  ]|  |  |
@@ -94,9 +100,9 @@ public final class TextConstant {
     public static final String MINE_AND_REVEAL_COUNT = "Mine: %-14s Revealed Cells: %s of %s";
     public static final String NAME_INVALID = "Name is invalid";
     public static final String MINESWEEPER_GAME_TITLE = "Mine Sweeper Game";
-    public static final String PLAYER_INFORMATION_SUB_TITLE = "IntPlayer Information";
+    public static final String PLAYER_INFORMATION_SUB_TITLE = "Player Information";
     public static final String ENTER_NAME = "Please enter your name: ";
-    public static final String DEFAULT_PLAYER_NAME = "IntPlayer ";
+    public static final String DEFAULT_PLAYER_NAME = "Player ";
     public static final String OPTIONS = "The options:";
     public static final String NO_PLAYERS = "There are no players stored";
     public static final String LOST_GAME = """
@@ -151,7 +157,7 @@ public final class TextConstant {
             |   |   | |  | |  |  ||     |     \\    | \\      / |     ||     ||  | |     ||  .  \\
             |___|___||____||__|__||_____|      \\___|  \\_/\\_/  |_____||_____||__| |_____||__|\\_|
              """;
-    public static final String PRESS_ENTER = Ansi.Green.colorize("Press enter to continue!");
+    public static final String PRESS_ENTER = Ansi.Green.colorize("Press ENTER to continue!");
     public static final String QUIT_GAME = Ansi.Purple.colorize("Thank you for playing Mine Sweeper!");
 }
 

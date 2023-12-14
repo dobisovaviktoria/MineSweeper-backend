@@ -1,14 +1,19 @@
 package be.kdg.integration1.team01.gameMineSweeper.view;
 
 public enum ScreenName {
-    MainScreen("m", "rhlgq"),
-    HelpScreen("h", "mq"),
-    MineSweeperBoard("g", "l"),
-    LeaderboardScreen("l", "meq"),
-    SearchLeaderBoardScreen("e", "mlq"),
-    RulesScreen("r", "mq"),
-    InvalidScreen("invalid", ""),
-    Quit("q", "");
+    WelcomeScreen("w", "oiaq"), // login, register player, all players, quit
+    LoginScreen("o", "mw"), // main, welcome
+    RegisterScreen("i", "mw"), // main, welcome
+    AllPlayersScreen("a", "w"), // welcome
+    MainScreen("m", "rhlgq"), // rules, help, game, quit
+    LoadSessionScreen("d", "mhrg"), // main, help, rules, game, quit
+    HelpScreen("h", "mq"), // main, quit
+    MineSweeperBoard("g", "l"), // leaderboard
+    LeaderboardScreen("l", "meq"), // main, search, quit
+    SearchLeaderBoardScreen("e", "mlq"), // main, leaderboard, quit
+    RulesScreen("r", "mq"), // main, quit
+    InvalidScreen("invalid", ""), //
+    Quit("q", ""); //
 
     public final String letter;
     public final String subScreen;
