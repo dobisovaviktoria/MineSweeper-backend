@@ -41,15 +41,7 @@ public final class TextConstant {
     public static final String PRESS_ENTER = Ansi.Green.colorize("Press ENTER to continue!");
     public static final String QUIT_GAME = Ansi.Purple.colorize("Thank you for playing Mine Sweeper!");
     public static final String SCORE = "Your Score: %d%n";
-    public static final String MAIN_SCREEN_TITLE = """
-             __    __    ___  _        __   ___   ___ ___    ___
-            |  |__|  |  /  _]| |      /  ] /   \\ |   |   |  /  _]
-            |  |  |  | /  [_ | |     /  / |     || _   _ | /  [_
-            |  |  |  ||    _]| |___ /  /  |  O  ||  \\_/  ||    _]
-            |  `  '  ||   [_ |     /   \\_ |     ||   |   ||   [_
-             \\      / |     ||     \\     ||     ||   |   ||     |
-              \\_/\\_/  |_____||_____|\\____| \\___/ |___|___||_____|
-            """;
+    public static final String MAIN_SCREEN_TITLE = "Welcome";
     public static final String LOGIN_SCREEN_TITLE = """
              _       ___    ____  ____  ____ 
             | |     /   \\  /    ||    ||    \\
