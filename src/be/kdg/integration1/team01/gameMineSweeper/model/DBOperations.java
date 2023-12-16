@@ -272,6 +272,7 @@ public class DBOperations {
             String sql = "select ip.id, " +
                     "       initcap(ip.first_name) as first_name, " +
                     "       initcap(ip.last_name) as last_name, " +
+                    "       ib.player_id, " +
                     "       ib.row_count, " +
                     "       ib.column_count, " +
                     "       ib.score, " +

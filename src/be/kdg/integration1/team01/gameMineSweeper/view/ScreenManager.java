@@ -282,7 +282,8 @@ public class ScreenManager {
         if (name != null && !name.isEmpty() && !name.isBlank()) {
             ArrayList<IntPlayer> intPlayers = DBOperations.searchPlayerScore(name);
             DisplayConsoleView.displayLeaderBoardSearch(intPlayers);
-            DBOperations.searchPlayerScore(getUserSearch());
+            DBOperations.searchPlayerScore(intPlayer.getFullName());
+            keyboard.nextLine();
             getUserInputAndSwitchScreen();
         }
     }

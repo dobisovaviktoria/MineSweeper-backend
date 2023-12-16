@@ -87,7 +87,6 @@ public final class DisplayConsoleView {
     public static void displayLeaderBoardSearchOptions() {
         System.out.println(TextConstant.OPTIONS);
         System.out.println(TextConstant.MAIN_PAGE_OPTION);
-        System.out.println(TextConstant.LEADERBOARD_SEARCH_OPTION);
         System.out.println(TextConstant.LEADERBOARD_PAGE_OPTION);
         System.out.println(TextConstant.QUIT_OPTION);
 
@@ -98,10 +97,10 @@ public final class DisplayConsoleView {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 
         if (intPlayers != null && !intPlayers.isEmpty()) {
-            System.out.printf("%-15s | %-6s | %-20s | %-6s\n", "Name", "Score", "Time", "Board Dimension");
+            System.out.printf("%-30s | %-6s | %-20s | %-6s\n", "Name", "Score", "Time", "Board Dimension");
 
             for (IntPlayer intPlayer : intPlayers) {
-                System.out.printf("%-15s | %-6s | %-20s | %-6s\n",
+                System.out.printf("%-30s | %-6s | %-20s | %-6s\n",
                         intPlayer.getFullName(),
                         intPlayer.getIntBoard().getScore(),
                         intPlayer.getIntBoard().getCreatedAt(),

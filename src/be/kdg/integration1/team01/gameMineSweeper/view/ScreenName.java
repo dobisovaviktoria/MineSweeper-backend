@@ -10,7 +10,7 @@ public enum ScreenName {
     HelpScreen("h", "mq"), // main, quit
     MineSweeperBoard("g", "lm"), // leaderboard
     LeaderboardScreen("l", "meq"), // main, search, quit
-    SearchLeaderBoardScreen("e", "mlq"), // main, leaderboard, quit
+    SearchLeaderBoardScreen("e", "mlq"), // main, search, leaderboard, quit
     RulesScreen("r", "mq"), // main, quit
     InvalidScreen("invalid", ""), //
     EmptyScreen("empty", "m"), // main
