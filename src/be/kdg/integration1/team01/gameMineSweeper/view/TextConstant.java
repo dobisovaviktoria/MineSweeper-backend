@@ -15,6 +15,7 @@ public final class TextConstant {
     public static final String REGISTER_OPTION = "I. Register";
     public static final String ALL_PLAYERS_OPTION = "A. All Players";
     public static final String ENTER_NAME_LEADERBOARD = "Enter name:";
+    public static final String PAUSE_GAME_LETTER = "p";
     public static final String PAUSE_GAME = "Press \"P\" to pause the game and return to main page";
     public static final String ENTER_NUMBER_OF_OPTION = "Please enter the letter of the option: ";
     public static final String ENTER_ROW_NUMBER = "Enter the row number: ";
@@ -34,8 +35,11 @@ public final class TextConstant {
     public static final String NAME_INVALID = "Name is invalid";
     public static final String MINESWEEPER_GAME_TITLE = "Mine Sweeper Game";
     public static final String PLAYER_INFORMATION_SUB_TITLE = "Player Information";
-    public static final String ENTER_NAME = "Please enter your name: ";
-    public static final String DEFAULT_PLAYER_NAME = "Player ";
+    public static final String ENTER_FIRST_NAME = "Please enter first name: ";
+    public static final String ENTER_LAST_NAME = "Please enter last name: ";
+    public static final String ENTER_ID = "Please enter your ID: ";
+    public static final String PLAYER_EXISTS = Ansi.Red.colorize("Player is already exists.");
+    public static final String PLAYER_NOT_EXISTS = Ansi.Red.colorize("Player does not exists.");
     public static final String OPTIONS = "The options:";
     public static final String NO_PLAYERS = "There are no players stored";
     public static final String PRESS_ENTER = Ansi.Green.colorize("Press ENTER to continue!");

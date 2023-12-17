@@ -44,7 +44,7 @@ public class DBOperations {
         }
     }
 
-    public static IntPlayer insertPlayer(IntPlayer intPlayer) {
+    public static IntPlayer insertPlayer(String firstName, String lastName) {
         Connection connection = null;
         ResultSet resultSet = null;
         PreparedStatement preparedStatement = null;
@@ -57,24 +57,23 @@ public class DBOperations {
             preparedStatement = connection.prepareStatement(sql);
 
             // Set parameters for query
-            preparedStatement.setString(1, intPlayer.getFirstName());
-            preparedStatement.setString(2, intPlayer.getLastName());
+            preparedStatement.setString(1, firstName);
+            preparedStatement.setString(2, lastName);
 
             //Execute the query
-            preparedStatement.executeUpdate();
+            resultSet = preparedStatement.executeQuery();
 
-            // Get returned inserted row
-            resultSet = preparedStatement.getGeneratedKeys();
-            resultSet.first();
-            insertedPlayer = new IntPlayer(
-                    resultSet.getInt("id"),
-                    resultSet.getString("first_name"),
-                    resultSet.getString("last_name")
-            );
-            System.out.println("Player inserted successfully");
-            return insertedPlayer;
+            if (resultSet.next()) {
+                insertedPlayer = new IntPlayer(
+                        resultSet.getInt("id"),
+                        resultSet.getString("first_name"),
+                        resultSet.getString("last_name")
+                );
+                return insertedPlayer;
+            }
+            return null;
         } catch (SQLException e) {
-            e.printStackTrace();
+//            e.printStackTrace();
             return null;
         } finally {
             closeConnection(connection);
@@ -166,7 +165,7 @@ public class DBOperations {
         try {
             connection = DatabaseConnection.getConnection();
             String sql = "insert into int_square (board_id, row_number, column_number, cell_content, is_revealed) " +
-                    "values (?, ?, ?, ?,?);";
+                    "values (?, ?, ?, ?, ?);";
             preparedStatement = connection.prepareStatement(sql);
             int count = 0;
 
@@ -195,9 +194,8 @@ public class DBOperations {
         }
     }
 
-    public static List<IntPlayer> getHighPlayersScores() {
+    public static ArrayList<IntPlayer> getHighPlayersScores() {
         Connection connection = null;
-        PreparedStatement preparedStatement = null;
         ResultSet resultSet = null;
         Statement statement = null;
         try {
@@ -257,8 +255,45 @@ public class DBOperations {
             return null;
         } finally {
             closeConnection(connection);
-            closePrepareStatement(preparedStatement);
             closeResultSet(resultSet);
+            closeStatement(statement);
+        }
+    }
+
+    public static ArrayList<IntPlayer> getAllPlayers() {
+        Connection connection = null;
+        ResultSet resultSet = null;
+        Statement statement = null;
+        IntPlayer intPlayer = null;
+        try {
+            connection = DatabaseConnection.getConnection();
+            statement = connection.createStatement();
+            String query = "select * " +
+                    "from int_player " +
+                    "order by id; ";
+            
+            resultSet = statement.executeQuery(query);
+            ArrayList<IntPlayer> intPlayers = new ArrayList<>();
+
+            while (resultSet.next()) {
+                intPlayer = new IntPlayer(
+                        resultSet.getInt("id"),
+                        resultSet.getString("first_name"),
+                        resultSet.getString("last_name")
+                );
+                intPlayers.add(intPlayer);
+            }
+
+            if (!intPlayers.isEmpty())
+                return intPlayers;
+            return null;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        } finally {
+            closeConnection(connection);
+            closeResultSet(resultSet);
+            closeStatement(statement);
         }
     }
 
@@ -352,17 +387,17 @@ public class DBOperations {
             resultSet = preparedStatement.executeQuery();
             intBoard = new IntBoard();
 //                System.out.printf("%-15s | %-6s | %-20s\n","Name", "Score", "Time");
-        if (resultSet.next()){
-            intBoard.setId(resultSet.getInt("id"));
-            intBoard.setPlayerId(resultSet.getInt("player_id"));
-            intBoard.setRowCount(resultSet.getInt("row_count"));
-            intBoard.setColumnCount(resultSet.getInt("column_count"));
-            intBoard.setScore(resultSet.getInt("score"));
-            intBoard.setLevel(resultSet.getString("level"));
-            intBoard.setCreatedAt(resultSet.getString("created_at"));
-            return intBoard;
-        }
-        return null;
+            if (resultSet.next()) {
+                intBoard.setId(resultSet.getInt("id"));
+                intBoard.setPlayerId(resultSet.getInt("player_id"));
+                intBoard.setRowCount(resultSet.getInt("row_count"));
+                intBoard.setColumnCount(resultSet.getInt("column_count"));
+                intBoard.setScore(resultSet.getInt("score"));
+                intBoard.setLevel(resultSet.getString("level"));
+                intBoard.setCreatedAt(resultSet.getString("created_at"));
+                return intBoard;
+            }
+            return null;
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
@@ -393,7 +428,7 @@ public class DBOperations {
             resultSet = preparedStatement.executeQuery();
             squares = new ArrayList<IntSquare>();
 //                System.out.printf("%-15s | %-6s | %-20s\n","Name", "Score", "Time");
-            while (resultSet.next()){
+            while (resultSet.next()) {
                 intSquare = new IntSquare();
                 intSquare.setBoardId(resultSet.getInt("board_id"));
                 intSquare.setId(resultSet.getInt("id"));
