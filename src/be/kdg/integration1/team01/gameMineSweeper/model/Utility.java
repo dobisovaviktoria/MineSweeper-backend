@@ -16,4 +16,8 @@ public class Utility {
     public static float getRunningTimeInSeconds(long startTime, long endTime) {
         return (float) ((endTime - startTime) / 1000);
     }
+
+    public static boolean isValidString(String input) {
+        return input != null && !input.isBlank() && !input.isEmpty();
+    }
 }

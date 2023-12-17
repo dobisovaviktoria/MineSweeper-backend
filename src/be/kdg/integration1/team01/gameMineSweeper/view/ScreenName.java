@@ -1,10 +1,10 @@
 package be.kdg.integration1.team01.gameMineSweeper.view;
 
 public enum ScreenName {
-    WelcomeScreen("w", "oiaq"), // login, register player, all players, quit
-    LoginScreen("o", "mw"), // main, welcome
-    RegisterScreen("i", "mw"), // main, welcome
-    AllPlayersScreen("a", "w"), // welcome
+    WelcomeScreen("w", "oiawq"), // login, register player, all players, welcome, quit
+    LoginScreen("o", "mwiaoq"), // main, welcome, register, all players, login, quit
+    RegisterScreen("i", "mwiaoq"), // main, welcome, register, all players, login, quit
+    AllPlayersScreen("a", "wiaoq"), // welcome, register, all players, login, quit
     MainScreen("m", "rhlgqd"), // rules, help, game, quit, load
     LoadSessionScreen("d", "mq"), // main, quit
     HelpScreen("h", "mq"), // main, quit
@@ -13,7 +13,6 @@ public enum ScreenName {
     SearchLeaderBoardScreen("e", "mlq"), // main, search, leaderboard, quit
     RulesScreen("r", "mq"), // main, quit
     InvalidScreen("invalid", ""), //
-    EmptyScreen("empty", "m"), // main
     Quit("q", ""); //
 
     public final String letter;

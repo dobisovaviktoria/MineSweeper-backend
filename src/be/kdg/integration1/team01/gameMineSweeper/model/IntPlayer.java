@@ -29,6 +29,8 @@ public class IntPlayer {
     }
 
     public String getFirstName() {
+        if (firstName != null)
+            return firstName.toUpperCase();
         return firstName;
     }
 
@@ -38,6 +40,8 @@ public class IntPlayer {
     }
 
     public String getLastName() {
+        if (lastName != null)
+            return lastName.toUpperCase();
         return lastName;
     }
 
@@ -67,7 +71,7 @@ public class IntPlayer {
     }
 
     public String getFullName() {
-        return String.format("%s %s", firstName, lastName);
+        return String.format("%s %s", getFirstName(), getLastName());
     }
 
     private boolean isNameValid(String name) {

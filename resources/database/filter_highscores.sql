@@ -1,12 +1,12 @@
 -- Sprint 2
 insert into int_player (first_name, last_name)
-values ('intPlayer 1', 'intPlayer 1'),
-       ('intPlayer 2', 'intPlayer 1'),
-       ('intPlayer 3', 'intPlayer 1'),
-       ('intPlayer 4', 'intPlayer 1'),
-       ('intPlayer 5', 'intPlayer 1'),
-       ('intPlayer 6', 'intPlayer 1'),
-       ('intPlayer 7', 'intPlayer 1')
+values ('Player 1', 'Player 1'),
+       ('Player 2', 'Player 1'),
+       ('Player 3', 'Player 1'),
+       ('Player 4', 'Player 1'),
+       ('Player 5', 'Player 1'),
+       ('Player 6', 'Player 1'),
+       ('Player 7', 'Player 1')
 returning *;
 
 insert into int_board (player_id, row_count, column_count, score, level)
@@ -44,7 +44,7 @@ VALUES (1, 1, 1, 'M'),
        (1, 13, 13, 'M')
 returning *;
 
--- Get top 5 intPlayers
+-- Get top 5 Players
 select ip.id,
        initcap(ip.first_name)                        as first_name,
        initcap(ip.last_name)                         as last_name,
@@ -62,7 +62,7 @@ order by ib.score desc, ib.created_at desc
     FETCH FIRST 5 ROWS
 WITH TIES;
 
--- Search by intPlayer name
+-- Search by Player name
 select ip.id,
        initcap(ip.first_name)                        as first_name,
        initcap(ip.last_name)                         as last_name,
@@ -81,7 +81,7 @@ where lower(concat(first_name, ' ', last_name)) like lower('intplayer 3%')
 order by ib.score desc, ib.created_at desc;
 
 
--- Get intPlayer session
+-- Get Player session
 select ip.id,
        initcap(ip.first_name)                        as first_name,
        initcap(ip.last_name)                         as last_name,
@@ -121,8 +121,10 @@ select board_id,
 from int_square
 where board_id = 1;
 
-
-
+-- get all players
+select *
+from int_player
+order by id;
 
 ----------------------------------------------------------
 -- Sprint 1

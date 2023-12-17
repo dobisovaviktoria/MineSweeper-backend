@@ -15,8 +15,8 @@ public class ScreenManager {
     private final MineSweeperBoard mineSweeperBoard;
     protected IntPlayer intPlayer;
     protected IntBoard intBoard;
-    private ScreenName currentScreen = ScreenName.EmptyScreen;
-    private final String startScreen = ScreenName.MainScreen.letter;
+    private ScreenName currentScreen;
+    private final String startScreen = ScreenName.WelcomeScreen.letter;
 
     /**
      * Instantiates a new Screen board - constructor.
@@ -34,8 +34,7 @@ public class ScreenManager {
      * The screens of the game are starting from here
      */
     public void start() {
-        DisplayConsoleView.displayAskPlayerInformation();
-        getPlayerInformation();
+        DisplayConsoleView.displayBanner();
 
         while (true) {
             switchScreen(startScreen);
@@ -49,7 +48,6 @@ public class ScreenManager {
      * and display the game board
      */
     public void playGame() {
-//        DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), Constant.MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), intPlayer);
         System.out.println(mineSweeperBoard.toString());
         getInputPosition();
     }
@@ -71,7 +69,7 @@ public class ScreenManager {
             DisplayConsoleView.displayAskUserRowNumber();
             row = keyboard.next();
 
-            handlePauseGame(row);
+            if (handlePauseGame(row)) return;
 
             // Ask intPlayer for column number
             DisplayConsoleView.displayAskUserColumnNumber();
@@ -88,7 +86,7 @@ public class ScreenManager {
     }
 
     private boolean handlePauseGame(String input) {
-        if ("p".equalsIgnoreCase(input) && currentScreen == ScreenName.MineSweeperBoard) {
+        if (TextConstant.PAUSE_GAME_LETTER.equalsIgnoreCase(input) && currentScreen == ScreenName.MineSweeperBoard) {
             switchScreen(ScreenName.MainScreen.letter);
             return true;
         }
@@ -178,15 +176,12 @@ public class ScreenManager {
      * @param userInputOption the screen name
      */
     public ScreenName switchScreen(String userInputOption) {
-
         ScreenName screenName = ScreenName.valueOfLabel(userInputOption);
-        if (currentScreen == screenName)
-            return currentScreen;
-
         return handleSwitchScreen(screenName);
     }
 
     public ScreenName handleSwitchScreen(ScreenName screenName) {
+        if (currentScreen == null) currentScreen = screenName;
         if (currentScreen.subScreen.contains(screenName.letter.toLowerCase())) {
             return displaySwitchScreen(screenName);
         }
@@ -196,11 +191,22 @@ public class ScreenManager {
     private ScreenName displaySwitchScreen(ScreenName screenName) {
         currentScreen = screenName;
         return switch (screenName) {
-            case WelcomeScreen -> null;
-            case LoginScreen -> null;
-            case RegisterScreen -> null;
-            case AllPlayersScreen -> null;
-            case EmptyScreen -> null;
+            case WelcomeScreen -> {
+                showWelcomeScreen();
+                yield ScreenName.WelcomeScreen;
+            }
+            case LoginScreen -> {
+                showLoginScreen();
+                yield ScreenName.LoginScreen;
+            }
+            case RegisterScreen -> {
+                showRegisterScreen();
+                yield ScreenName.RegisterScreen;
+            }
+            case AllPlayersScreen -> {
+                showAllPlayersScreen();
+                yield ScreenName.AllPlayersScreen;
+            }
             case LoadSessionScreen -> {
                 showLoadScreen();
                 yield ScreenName.LoadSessionScreen;
@@ -241,7 +247,28 @@ public class ScreenManager {
     }
 
     private void showWelcomeScreen() {
-        DisplayConsoleView.displayMainScreen(intPlayer);
+        DisplayConsoleView.displayWelcomeScreen();
+        getUserInputAndSwitchScreen();
+    }
+
+    private void showLoginScreen() {
+        DisplayConsoleView.displayLoginScreen();
+        getLoginInformation();
+    }
+
+    private void showRegisterScreen() {
+        DisplayConsoleView.displayRegisterScreen();
+        getPlayerInformation();
+    }
+
+    private void showAllPlayersScreen() {
+        ArrayList<IntPlayer> players = DBOperations.getAllPlayers();
+        if (players != null) {
+            DisplayConsoleView.displayAllPlayersScreen(players);
+        } else {
+            DisplayConsoleView.displayNoPlayers();
+        }
+        DisplayConsoleView.displayWelcomeScreenOptions();
         getUserInputAndSwitchScreen();
     }
 
@@ -327,17 +354,57 @@ public class ScreenManager {
      * If the input is empty then generate a name
      */
     public void getPlayerInformation() {
-        String playerName = keyboard.nextLine();
-        if (playerName == null || playerName.isEmpty() || playerName.isBlank()) {
-            generateDefaultPlayerName();
-        }
-        intPlayer.setFirstName(playerName);
+        keyboard.nextLine();
+        DisplayConsoleView.displayEnterFirstName();
+        String firstName = keyboard.nextLine();
+
+        DisplayConsoleView.displayEnterLastName();
+        String lastName = keyboard.nextLine();
+
+        if (Utility.isValidString(firstName) && Utility.isValidString(lastName))
+            insertPlayerInformation(firstName, lastName);
+        else
+            getPlayerInformation();
     }
 
-    private void generateDefaultPlayerName() {
-        Random random = new Random();
-        intPlayer.setFirstName(TextConstant.DEFAULT_PLAYER_NAME + random.nextInt(Constant.RANDOM_PLAYER_NUMBER_RANGE));
-        intPlayer.setLastName(TextConstant.DEFAULT_PLAYER_NAME + random.nextInt(Constant.RANDOM_PLAYER_NUMBER_RANGE) + 1);
+    public void getLoginInformation() {
+        try {
+            keyboard.nextLine();
+            DisplayConsoleView.displayEnterFirstName();
+            String firstName = keyboard.nextLine();
+
+            DisplayConsoleView.displayEnterId();
+            String id = keyboard.next();
+
+            if (Utility.isValidString(firstName))
+                verifyPlayerInformation(Integer.parseInt(id), firstName);
+            else
+                getLoginInformation();
+        } catch (Exception ex) {
+            DisplayConsoleView.displayInvalidInput();
+            getLoginInformation();
+        }
+    }
+
+    private void verifyPlayerInformation(int id, String firstName) {
+        intPlayer = DBOperations.verifyPlayer(id, firstName);
+        if (intPlayer == null) {
+            DisplayConsoleView.displayPlayerNotExists();
+            switchScreen(ScreenName.AllPlayersScreen.letter);
+        } else {
+            switchScreen(ScreenName.MainScreen.letter);
+        }
+    }
+
+    private void insertPlayerInformation(String firstName, String lastName) {
+        intPlayer = DBOperations.insertPlayer(firstName, lastName);
+        if (intPlayer == null) {
+            DisplayConsoleView.displayPlayerExists();
+            DisplayConsoleView.displayWelcomeScreenOptions();
+            getUserInputAndSwitchScreen();
+        } else {
+            switchScreen(ScreenName.MainScreen.letter);
+        }
     }
 }
 

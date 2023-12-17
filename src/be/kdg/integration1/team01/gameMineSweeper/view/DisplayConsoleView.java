@@ -11,8 +11,6 @@ import java.util.List;
 public final class DisplayConsoleView {
 
     public static void displayWelcomeScreen() {
-        displayScreenTitle(TextConstant.MINESWEEPER_GAME_TITLE);
-
         System.out.println("Team 1 is developing mine sweeper ASCII game.\n" +
                 "A minesweeper is a small warship designed to remove \n" +
                 "or detonate naval mines. Using various mechanisms \n" +
@@ -28,32 +26,51 @@ public final class DisplayConsoleView {
         System.out.println(TextConstant.LOGIN_OPTION);
         System.out.println(TextConstant.REGISTER_OPTION);
         System.out.println(TextConstant.ALL_PLAYERS_OPTION);
+        System.out.println(TextConstant.QUIT_OPTION);
+
+        displayAskUserEnterOption();
     }
 
-    public static void displayLogin() {
+    public static void displayLoginScreen() {
         displayScreenTitle(TextConstant.LOGIN_SCREEN_TITLE);
     }
 
-    public static void displayRegister() {
+    public static void displayEnterFirstName() {
+        System.out.println(TextConstant.ENTER_FIRST_NAME);
+    }
+
+    public static void displayPlayerExists() {
+        System.out.println(TextConstant.PLAYER_EXISTS);
+    }
+
+    public static void displayPlayerNotExists() {
+        System.out.println(TextConstant.PLAYER_NOT_EXISTS);
+    }
+
+    public static void displayEnterLastName() {
+        System.out.println(TextConstant.ENTER_LAST_NAME);
+    }
+
+    public static void displayEnterId() {
+        System.out.println(TextConstant.ENTER_ID);
+    }
+
+    public static void displayRegisterScreen() {
         displayScreenTitle(TextConstant.REGISTER_SCREEN_TITLE);
     }
 
-    public static void displayAllPlayers(ArrayList<IntPlayer> players) {
+    public static void displayAllPlayersScreen(ArrayList<IntPlayer> players) {
         displayScreenTitle(TextConstant.ALL_PLAYERS_SCREEN_TITLE);
-        if (players != null && !players.isEmpty()) {
-            System.out.printf("%-4s %s\n", "ID", "Name");
-            for (IntPlayer player : players) {
-                System.out.printf("%-4s %s\n", player.getId(), player.getFullName());
-            }
-        } else {
-            displayNoPlayers();
+        System.out.printf("%-4s %s\n", "ID", "Name");
+        for (IntPlayer player : players) {
+            System.out.printf("%-4s %s\n", player.getId(), player.getFullName());
         }
+        System.out.println();
     }
 
     public static void displayAskUserSearchInput() {
         displayScreenTitle(TextConstant.LEADERBOARD_SEARCH_TITLE);
         System.out.println(TextConstant.ENTER_NAME_LEADERBOARD);
-
     }
 
     public static void displayLeaderBoardSearch(ArrayList<IntPlayer> intPlayers) {
@@ -125,7 +142,7 @@ public final class DisplayConsoleView {
     }
 
     public static void displayMainScreen(IntPlayer intPlayer) {
-        displayScreenTitle(TextConstant.MAIN_SCREEN_TITLE, intPlayer.getFullName());
+        displayScreenTitle(TextConstant.MAIN_SCREEN_TITLE, intPlayer.getFullName(), intPlayer.getId());
 
         System.out.println("Team 1 is developing mine sweeper ASCII game.\n" +
                 "A minesweeper is a small warship designed to remove \n" +
@@ -227,6 +244,12 @@ public final class DisplayConsoleView {
         System.out.println();
     }
 
+    public static void displayScreenTitle(String title, String playerName, int id) {
+        System.out.println();
+        System.out.printf("%s %s | ID: %s\n", title, playerName, id);
+        System.out.println();
+    }
+
     public static void displayAskUserEnterOption() {
         System.out.println();
         System.out.println(TextConstant.ENTER_NUMBER_OF_OPTION);
@@ -306,13 +329,6 @@ public final class DisplayConsoleView {
     public static void displayScore(IntPlayer intPlayer) {
         int score = intPlayer.getIntBoards().isEmpty() ? 0 : intPlayer.getIntBoards().getFirst().getScore();
         System.out.printf(TextConstant.SCORE, score);
-    }
-
-    public static void displayAskPlayerInformation() {
-        displayBanner();
-        //displayScreenTitle(TextConstant.MINESWEEPER_GAME_TITLE);
-        System.out.println(TextConstant.PLAYER_INFORMATION_SUB_TITLE);
-        System.out.println(TextConstant.ENTER_NAME);
     }
 
     public static void displayNoPlayers() {
