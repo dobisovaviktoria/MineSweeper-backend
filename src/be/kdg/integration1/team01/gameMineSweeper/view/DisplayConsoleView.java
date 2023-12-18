@@ -322,6 +322,7 @@ public final class DisplayConsoleView {
     public static void displayScore(IntPlayer intPlayer) {
         int score = intPlayer.getIntBoard().getScore();
         System.out.printf(TextConstant.SCORE, score);
+        System.out.println();
     }
 
     public static void displayNoPlayers() {

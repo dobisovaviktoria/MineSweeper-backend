@@ -119,9 +119,6 @@ public class ScreenManager {
         endTime = Utility.getCurrentTime();
         int runningTime = Utility.getRunningTimeInSeconds(startTime, endTime);
 
-        // Temp score
-        intPlayer.getIntBoard().setScore(intPlayer.getIntBoard().getScore() + ((int) runningTime));
-
         // Insert board if id = -1, means it is not inserted
         if (intPlayer.getIntBoard().getId() == -1) {
             // Set board player id
@@ -163,13 +160,21 @@ public class ScreenManager {
             DisplayConsoleView.displayInvalidPosition(Constant.GRID_SIZE);
             keyboard.nextLine();
             getInputPosition();
-        } else if (mineSweeperState == MineSweeperState.WonGame ||
-                mineSweeperState == MineSweeperState.LostGame ||
+        } else if (mineSweeperState == MineSweeperState.WonGame
+                ) {
+            System.out.println(mineSweeperBoard.toString());
+            DisplayConsoleView.wonGame();
+            goToLeaderboard();
+            saveGame();
+        } else if (mineSweeperState == MineSweeperState.LostGame ||
                 mineSweeperState == MineSweeperState.MineCell) {
             System.out.println(mineSweeperBoard.toString());
+            DisplayConsoleView.lostGame();
             goToLeaderboard();
+            saveGame();
         } else if (mineSweeperState == MineSweeperState.ContinuePlaying ||
                 mineSweeperState == MineSweeperState.RevealedNeighbours) {
+            intPlayer.getIntBoard().setScore(mineSweeperBoard.getRevealedCellCount() * Constant.POINTS_VALUE);
             handleMineSweeperBoard();
         }
 

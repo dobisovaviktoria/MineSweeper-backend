@@ -374,10 +374,6 @@ public class DBOperations {
                 intBoard.setIntGameDuration(intGameDuration);
                 intPlayer.setIntBoard(intBoard);
                 intPlayers.add(intPlayer);
-                System.out.printf("%-15s | %-6s | %-15s\n",
-                        resultSet.getString("column_count"),
-                        resultSet.getString("first_name"),
-                        resultSet.getString("board_created_at"));
             }
             if (!intPlayers.isEmpty())
                 return intPlayers;
