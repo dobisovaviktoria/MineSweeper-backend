@@ -132,14 +132,13 @@ public class ScreenManager {
             intPlayer.getIntBoard().setColumnCount(Constant.GRID_SIZE);
             IntBoard intBoard = insertBoard(intPlayer.getIntBoard());
             intPlayer.setIntBoard(intBoard);
-            intPlayer.getIntBoard().setIntSquares(Arrays.stream(mineSweeperBoard.getCells()).toArray());
-            DBOperations.insertSquares(intPlayer.getIntBoard().getId(),intPlayer.getIntBoard().getIntSquares());
-
+            insertSquares();
         }
 
+        insertSquares();
+
         // Update Score
-        if (intPlayer.getIntBoard().getId() > -1)
-            DBOperations.updateBoardScore(intPlayer.getIntBoard());
+        DBOperations.updateBoardScore(intPlayer.getIntBoard());
 
         // Insert Duration
         IntGameDuration gameDuration = new IntGameDuration();
@@ -151,6 +150,13 @@ public class ScreenManager {
         if (canSwitchScreens == true) {
             goToMainScreen();
         }
+    }
+
+    private void insertSquares() {
+        DBOperations.deleteSquares(intPlayer.getIntBoard().getId());
+        ArrayList<IntSquare> intSquares = Utility.cellsToSquares(mineSweeperBoard.getCells());
+        intPlayer.getIntBoard().setIntSquares(intSquares);
+        DBOperations.insertSquares(intPlayer.getIntBoard().getId(), intPlayer.getIntBoard().getIntSquares());
     }
 
     private void goToMainScreen() {

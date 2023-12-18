@@ -113,10 +113,10 @@ public final class DisplayConsoleView {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 
         if (intPlayers != null && !intPlayers.isEmpty()) {
-            System.out.printf("%-30s | %-6s | %-20s | %-16s | %-16s\n", "Name", "Score", "Time", "Board Dimension", "Game Duration");
+            System.out.printf("%-30s | %-6s | %-20s | %-18s | %-18s\n", "Name", "Score", "Time", "Board Dimension", "Game Duration");
 
             for (IntPlayer intPlayer : intPlayers) {
-                System.out.printf("%-30s | %-6s | %-20s | %-16s| %-16s\n",
+                System.out.printf("%-30s | %-6s | %-20s | %-18s| %-18s\n",
                         intPlayer.getFullName(),
                         intPlayer.getIntBoard().getScore(),
                         intPlayer.getIntBoard().getCreatedAt(),

@@ -184,7 +184,7 @@ public class DBOperations {
         }
     }
 
-    public static void insertSquares(int boardId, IntSquare[][] intSquares) {
+    public static void insertSquares(int boardId, ArrayList<IntSquare> intSquares) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         try {
@@ -194,24 +194,40 @@ public class DBOperations {
             preparedStatement = connection.prepareStatement(sql);
             int count = 0;
 
-            for (int row = 0; row < intSquares.length; row++) {
-                for (int column = 0; column < intSquares.length; column++) {
-                    // Set parameters for query
-                    preparedStatement.setInt(1, boardId);
-                    preparedStatement.setInt(2, intSquares[row][column].getRowNumber());
-                    preparedStatement.setInt(3, intSquares[row][column].getColumnNumber());
-                    preparedStatement.setString(4, intSquares[row][column].getCellContent());
-                    preparedStatement.setBoolean(5, intSquares[row][column].isRevealed());
+            for (IntSquare square : intSquares) {
+                // Set parameters for query
+                preparedStatement.setInt(1, boardId);
+                preparedStatement.setInt(2, square.getRowNumber());
+                preparedStatement.setInt(3, square.getColumnNumber());
+                preparedStatement.setString(4, square.getCellContent());
+                preparedStatement.setBoolean(5, square.isRevealed());
 
-                    preparedStatement.addBatch();
-                    count++;
-                    // execute every 100 rows or less
-                    if (count % 100 == 0 || count == intSquares.length) {
-                        preparedStatement.executeBatch();
-                    }
+                preparedStatement.addBatch();
+                count++;
+                // execute every 100 rows or less
+                if (count % 100 == 0 || count == intSquares.size()) {
+                    preparedStatement.executeBatch();
                 }
             }
 
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            closeConnection(connection);
+            closePrepareStatement(preparedStatement);
+        }
+    }
+
+    public static void deleteSquares(int boardId) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        try {
+            connection = DatabaseConnection.getConnection();
+            String sql = "delete from int_square " +
+                    "where board_id = ?";
+            preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setInt(1, boardId);
+            preparedStatement.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
         } finally {
@@ -588,8 +604,10 @@ public class DBOperations {
                     "        CONSTRAINT fk_board_id REFERENCES int_board (id), " +
                     "    row_number    int NOT NULL, " +
                     "    column_number int NOT NULL, " +
-                    "    cell_content  char(5) " +
-                    ");";
+                    "    cell_content  char(5), " +
+                    "    is_revealed   boolean default false, " +
+                    "    is_flagged    boolean default false " +
+                    "); ";
             statement = conn.createStatement();
             statement.executeUpdate(createSql);
 

@@ -50,5 +50,6 @@ CREATE TABLE IF NOT EXISTS int_square
     row_number    int NOT NULL,
     column_number int NOT NULL,
     cell_content  char(5),
-    is_revealed   boolean default false
+    is_revealed   boolean default false,
+    is_flagged    boolean default false
 );

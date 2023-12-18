@@ -7,17 +7,19 @@ public class IntSquare {
     private int columnNumber;
     private String cellContent;
     private boolean isRevealed;
+    private boolean isFlagged;
 
     public IntSquare() {
     }
 
-    public IntSquare(int id, int boardId, int rowNumber, int columnNumber, String cellContent, boolean isRevealed) {
+    public IntSquare(int id, int boardId, int rowNumber, int columnNumber, String cellContent, boolean isRevealed, boolean isFlagged) {
         this.id = id;
         this.boardId = boardId;
         this.rowNumber = rowNumber;
         this.columnNumber = columnNumber;
         this.cellContent = cellContent;
         this.isRevealed = isRevealed;
+        this.isFlagged = isFlagged;
     }
 
     public int getId() {
@@ -66,5 +68,13 @@ public class IntSquare {
 
     public void setRevealed(boolean revealed) {
         isRevealed = revealed;
+    }
+
+    public boolean isFlagged() {
+        return isFlagged;
+    }
+
+    public void setFlagged(boolean flagged) {
+        isFlagged = flagged;
     }
 }
