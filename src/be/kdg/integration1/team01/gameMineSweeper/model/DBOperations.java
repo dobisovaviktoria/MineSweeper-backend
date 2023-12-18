@@ -184,7 +184,7 @@ public class DBOperations {
         }
     }
 
-    public static void insertSquares(ArrayList<IntSquare> intSquares) {
+    public static void insertSquares(IntSquare[][] intSquares) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         try {
@@ -194,22 +194,23 @@ public class DBOperations {
             preparedStatement = connection.prepareStatement(sql);
             int count = 0;
 
-            for (IntSquare intSquare : intSquares) {
-                // Set parameters for query
-                preparedStatement.setInt(1, intSquare.getBoardId());
-                preparedStatement.setInt(2, intSquare.getRowNumber());
-                preparedStatement.setInt(3, intSquare.getColumnNumber());
-                preparedStatement.setString(4, intSquare.getCellContent());
-                preparedStatement.setBoolean(5, intSquare.isRevealed());
+            for (int row = 0; row < intSquares.length; row++) {
+                for (int column = 0; column < intSquares.length; column++) {
+                    // Set parameters for query
+                    preparedStatement.setInt(1, intSquares[row][column].getBoardId());
+                    preparedStatement.setInt(2, intSquares[row][column].getRowNumber());
+                    preparedStatement.setInt(3, intSquares[row][column].getColumnNumber());
+                    preparedStatement.setString(4, intSquares[row][column].getCellContent());
+                    preparedStatement.setBoolean(5, intSquares[row][column].isRevealed());
 
-                preparedStatement.addBatch();
-                count++;
-                // execute every 100 rows or less
-                if (count % 100 == 0 || count == intSquares.size()) {
-                    preparedStatement.executeBatch();
+                    preparedStatement.addBatch();
+                    count++;
+                    // execute every 100 rows or less
+                    if (count % 100 == 0 || count == intSquares.length) {
+                        preparedStatement.executeBatch();
+                    }
                 }
             }
-            System.out.println("Squares inserted successfully");
 
         } catch (SQLException e) {
             e.printStackTrace();

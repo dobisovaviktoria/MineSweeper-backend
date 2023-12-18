@@ -12,7 +12,7 @@ public class IntBoard {
     private String level = "1";
     private String createdAt;
     private IntGameDuration intGameDuration;
-    private ArrayList<IntSquare> intSquares;
+    private IntSquare[][] intSquares;
 
     public IntBoard() {
     }
@@ -98,13 +98,13 @@ public class IntBoard {
         return intGameDuration;
     }
 
-    public ArrayList<IntSquare> getIntSquares() {
+    public IntSquare[][] getIntSquares() {
         if (intSquares == null)
-            return intSquares = new ArrayList<>();
+            return intSquares = new IntSquare[0][0];
         return intSquares;
     }
 
-    public void setIntSquares(ArrayList<IntSquare> intSquares) {
+    public void setIntSquares(IntSquare[][] intSquares) {
         this.intSquares = intSquares;
     }
 }

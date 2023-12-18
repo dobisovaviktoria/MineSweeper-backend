@@ -58,7 +58,7 @@ public class ScreenManager {
         getInputPosition();
     }
 
-    private void showMineSweeperView(){
+    private void showMineSweeperView() {
         System.out.println(mineSweeperBoard.toString());
         DisplayConsoleView
                 .displayMineAndRevealCount(Constant.MINE_COUNT,
@@ -167,11 +167,12 @@ public class ScreenManager {
             keyboard.nextLine();
             getInputPosition();
         } else if (mineSweeperState == MineSweeperState.WonGame
-                ) {
+        ) {
             showMineSweeperView();
             DisplayConsoleView.wonGame();
             saveGame(false);
             intPlayer.setIntBoard(null);
+            mineSweeperBoard.initMineSweeperGridBoard();
             goToLeaderboard();
         } else if (mineSweeperState == MineSweeperState.LostGame ||
                 mineSweeperState == MineSweeperState.MineCell) {
@@ -179,6 +180,7 @@ public class ScreenManager {
             DisplayConsoleView.lostGame();
             saveGame(false);
             intPlayer.setIntBoard(null);
+            mineSweeperBoard.initMineSweeperGridBoard();
             goToLeaderboard();
         } else if (mineSweeperState == MineSweeperState.ContinuePlaying ||
                 mineSweeperState == MineSweeperState.RevealedNeighbours) {
@@ -263,7 +265,7 @@ public class ScreenManager {
     }
 
     private ScreenName displaySwitchScreen(ScreenName screenName) {
-        if (screenName != ScreenName.InvalidScreen){
+        if (screenName != ScreenName.InvalidScreen) {
             currentScreen = screenName;
         }
         return switch (screenName) {
