@@ -125,6 +125,7 @@ public class ScreenManager {
             intPlayer.getIntBoard().setPlayerId(intPlayer.getId());
             intPlayer.getIntBoard().setRowCount(Constant.GRID_SIZE);
             intPlayer.getIntBoard().setColumnCount(Constant.GRID_SIZE);
+            intPlayer.getIntBoard().setScore((int) runningTime);
             IntBoard intBoard = insertBoard(intPlayer.getIntBoard());
             intPlayer.setIntBoard(intBoard);
         }
