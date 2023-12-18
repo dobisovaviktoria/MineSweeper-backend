@@ -3,6 +3,7 @@ package be.kdg.integration1.team01.gameMineSweeper.view;
 import be.kdg.integration1.team01.gameMineSweeper.model.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
@@ -131,6 +132,8 @@ public class ScreenManager {
             intPlayer.getIntBoard().setColumnCount(Constant.GRID_SIZE);
             IntBoard intBoard = insertBoard(intPlayer.getIntBoard());
             intPlayer.setIntBoard(intBoard);
+            intPlayer.getIntBoard().setIntSquares(Arrays.stream(mineSweeperBoard.getCells()).toArray());
+            DBOperations.insertSquares(intPlayer.getIntBoard().getId(),intPlayer.getIntBoard().getIntSquares());
 
         }
 

@@ -184,7 +184,7 @@ public class DBOperations {
         }
     }
 
-    public static void insertSquares(ArrayList<IntSquare> intSquares) {
+    public static void insertSquares(int boardId,ArrayList<IntSquare> intSquares) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         try {
@@ -196,7 +196,7 @@ public class DBOperations {
 
             for (IntSquare intSquare : intSquares) {
                 // Set parameters for query
-                preparedStatement.setInt(1, intSquare.getBoardId());
+                preparedStatement.setInt(1, boardId);
                 preparedStatement.setInt(2, intSquare.getRowNumber());
                 preparedStatement.setInt(3, intSquare.getColumnNumber());
                 preparedStatement.setString(4, intSquare.getCellContent());
