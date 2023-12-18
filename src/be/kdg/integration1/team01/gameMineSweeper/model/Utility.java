@@ -13,8 +13,8 @@ public class Utility {
         return System.currentTimeMillis();
     }
 
-    public static float getRunningTimeInSeconds(long startTime, long endTime) {
-        return (float) ((endTime - startTime) / 1000);
+    public static int getRunningTimeInSeconds(long startTime, long endTime) {
+        return (int) ((endTime - startTime) / 1000);
     }
 
     public static boolean isValidString(String input) {

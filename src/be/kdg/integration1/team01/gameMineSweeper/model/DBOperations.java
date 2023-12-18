@@ -184,7 +184,7 @@ public class DBOperations {
         }
     }
 
-    public static void insertSquares(IntSquare[] intSquares) {
+    public static void insertSquares(ArrayList<IntSquare> intSquares) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         try {
@@ -205,7 +205,7 @@ public class DBOperations {
                 preparedStatement.addBatch();
                 count++;
                 // execute every 100 rows or less
-                if (count % 100 == 0 || count == intSquares.length) {
+                if (count % 100 == 0 || count == intSquares.size()) {
                     preparedStatement.executeBatch();
                 }
             }

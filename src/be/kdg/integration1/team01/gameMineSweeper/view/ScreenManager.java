@@ -117,8 +117,9 @@ public class ScreenManager {
     private void saveGame() {
         // Calc running time
         endTime = Utility.getCurrentTime();
-        float runningTime = Utility.getRunningTimeInSeconds(startTime, endTime);
+        int runningTime = Utility.getRunningTimeInSeconds(startTime, endTime);
 
+        // Temp score
         intPlayer.getIntBoard().setScore(intPlayer.getIntBoard().getScore() + ((int) runningTime));
 
         // Insert board if id = -1, means it is not inserted
@@ -129,6 +130,7 @@ public class ScreenManager {
             intPlayer.getIntBoard().setColumnCount(Constant.GRID_SIZE);
             IntBoard intBoard = insertBoard(intPlayer.getIntBoard());
             intPlayer.setIntBoard(intBoard);
+
         }
 
         // Update Score
