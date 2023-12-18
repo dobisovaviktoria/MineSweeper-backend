@@ -375,6 +375,10 @@ public class MineSweeperBoard {
         this.revealedCellCount = revealedCellCount;
     }
 
+    public void setCells(Cell[][] cells){
+        this.cells = cells;
+    }
+
     /**
      * Position to list index.
      * List index is starting from 0

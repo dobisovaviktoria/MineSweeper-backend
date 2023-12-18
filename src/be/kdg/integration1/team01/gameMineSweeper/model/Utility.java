@@ -30,8 +30,6 @@ public class Utility {
             for (int column = 0; column < cells[row].length; column++) {
 
                 Cell cell = cells[row][column];
-                if (cell.getNeighbours() == 0)
-                    break;
 
                 intSquare = new IntSquare();
 
@@ -42,6 +40,9 @@ public class Utility {
                     intSquare.setCellContent(Constant.MINE_CELL_SYMBOLS);
                 else if (cell.getNeighbours() > 0)
                     intSquare.setCellContent(cell.getNeighbours() + "");
+                else {
+                    intSquare.setCellContent(Constant.EMPTY_CELL_SYMBOLS);
+                }
 
                 intSquare.setFlagged(cell.getFlagged());
                 intSquare.setRevealed(cell.getRevealed());
@@ -51,4 +52,30 @@ public class Utility {
         }
         return squares;
     }
+
+    public static Cell[][] squaresToCells(ArrayList<IntSquare> intSquares) {
+        Cell[][] cells = new Cell[Constant.GRID_SIZE][Constant.GRID_SIZE];
+        Cell cell = null;
+        for (int i = 0; i < intSquares.size(); i++) {
+
+                IntSquare square= intSquares.get(i);
+
+                cell = new Cell();
+
+                if (Constant.MINE_CELL_SYMBOLS.equalsIgnoreCase(square.getCellContent().trim())){
+                    cell.setMine(true);
+                }  else if (!square.getCellContent().isEmpty() && !square.getCellContent().isBlank() && !Constant.MINE_CELL_SYMBOLS.equalsIgnoreCase(square.getCellContent())){
+                    cell.setNeighbours(Integer.parseInt(square.getCellContent().trim()));
+                } else {
+                    cell.setNeighbours(0);
+                }
+
+                cell.setFlagged(square.isFlagged());
+                cell.setRevealed(square.isRevealed());
+
+                cells[square.getRowNumber()][square.getColumnNumber()] = cell;
+        }
+        return cells;
+    }
+
 }

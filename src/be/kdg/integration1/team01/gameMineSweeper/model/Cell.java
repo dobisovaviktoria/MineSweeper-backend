@@ -17,6 +17,14 @@ public class Cell {
         return isRevealed;
     }
 
+    public void setRevealed(boolean revealed) {
+        isRevealed = revealed;
+    }
+
+    public void setMine(boolean mine) {
+        isMine = mine;
+    }
+
     public void setMineCell() {
         isMine = true;
     }

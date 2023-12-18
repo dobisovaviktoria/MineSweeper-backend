@@ -117,10 +117,12 @@ limit 1;
 
 --retrieve squares
 select board_id,
+       id as square_id,
        row_number,
        column_number,
        cell_content,
-       is_revealed
+       is_revealed,
+       is_flagged
 from int_square
 where board_id = 1;
 

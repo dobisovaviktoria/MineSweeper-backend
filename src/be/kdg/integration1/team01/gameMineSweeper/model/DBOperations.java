@@ -458,10 +458,12 @@ public class DBOperations {
         try {
             connection = DatabaseConnection.getConnection();
             String sql = "select board_id, " +
+                    "       id as square_id, " +
                     "       row_number, " +
                     "       column_number, " +
                     "       cell_content, " +
-                    "       is_revealed " +
+                    "       is_revealed, " +
+                    "       is_flagged " +
                     "from int_square " +
                     "where board_id = ?;";
             preparedStatement = connection.prepareStatement(sql);
@@ -472,11 +474,12 @@ public class DBOperations {
             while (resultSet.next()) {
                 intSquare = new IntSquare();
                 intSquare.setBoardId(resultSet.getInt("board_id"));
-                intSquare.setId(resultSet.getInt("id"));
+                intSquare.setId(resultSet.getInt("square_id"));
                 intSquare.setRowNumber(resultSet.getInt("row_number"));
                 intSquare.setColumnNumber(resultSet.getInt("column_number"));
                 intSquare.setCellContent(resultSet.getString("cell_content"));
                 intSquare.setRevealed(resultSet.getBoolean("is_revealed"));
+                intSquare.setFlagged(resultSet.getBoolean("is_flagged"));
                 squares.add(intSquare);
             }
             if (!squares.isEmpty())

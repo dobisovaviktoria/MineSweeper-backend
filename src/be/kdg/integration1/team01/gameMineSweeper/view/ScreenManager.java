@@ -159,6 +159,15 @@ public class ScreenManager {
         DBOperations.insertSquares(intPlayer.getIntBoard().getId(), intPlayer.getIntBoard().getIntSquares());
     }
 
+    private void loadGame(){
+        IntBoard board = DBOperations.retrieveBoard(intPlayer.getId());
+        ArrayList<IntSquare> intSquares = DBOperations.retrieveSquares(board.getId());
+        board.setIntSquares(intSquares);
+        Cell[][] cells = Utility.squaresToCells(intSquares);
+        mineSweeperBoard.setCells(cells);
+        intPlayer.setIntBoard(board);
+    }
+
     private void goToMainScreen() {
         switchScreen(ScreenName.MainScreen.letter);
     }
@@ -386,8 +395,10 @@ public class ScreenManager {
     }
 
     private void showLoadScreen() {
+        loadGame();
         DisplayConsoleView.displayLoadScreen(intPlayer);
-        getUserInputAndSwitchScreen();
+        //getUserInputAndSwitchScreen();
+        switchScreen(ScreenName.MineSweeperBoard.letter);
     }
 
     private void showSearchLeaderBoardScreen() {
@@ -424,6 +435,7 @@ public class ScreenManager {
             input = input.toLowerCase().charAt(0) + "";
             switchScreen(input);
         } catch (Exception ex) {
+            ex.printStackTrace();
             handleUserInputAndSwitchScreenException();
         }
     }
