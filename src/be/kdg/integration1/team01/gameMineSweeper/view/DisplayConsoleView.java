@@ -1,7 +1,6 @@
 package be.kdg.integration1.team01.gameMineSweeper.view;
 
 import be.kdg.integration1.team01.gameMineSweeper.model.Cell;
-import be.kdg.integration1.team01.gameMineSweeper.model.IntBoard;
 import be.kdg.integration1.team01.gameMineSweeper.model.IntPlayer;
 import be.kdg.integration1.team01.gameMineSweeper.model.Utility;
 
@@ -114,14 +113,15 @@ public final class DisplayConsoleView {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 
         if (intPlayers != null && !intPlayers.isEmpty()) {
-            System.out.printf("%-30s | %-6s | %-20s | %-6s\n", "Name", "Score", "Time", "Board Dimension");
+            System.out.printf("%-30s | %-6s | %-20s | %-16s | %-16s\n", "Name", "Score", "Time", "Board Dimension", "Game Duration");
 
             for (IntPlayer intPlayer : intPlayers) {
-                System.out.printf("%-30s | %-6s | %-20s | %-6s\n",
+                System.out.printf("%-30s | %-6s | %-20s | %-16s| %-16s\n",
                         intPlayer.getFullName(),
                         intPlayer.getIntBoard().getScore(),
                         intPlayer.getIntBoard().getCreatedAt(),
-                        intPlayer.getIntBoard().getRowCount() * intPlayer.getIntBoard().getColumnCount()
+                        intPlayer.getIntBoard().getRowCount() + " * " + intPlayer.getIntBoard().getColumnCount(),
+                        intPlayer.getIntBoard().getIntGameDuration().getDuration()
                 );
             }
         } else {
@@ -143,14 +143,6 @@ public final class DisplayConsoleView {
 
     public static void displayMainScreen(IntPlayer intPlayer) {
         displayScreenTitle(TextConstant.MAIN_SCREEN_TITLE, intPlayer.getFullName(), intPlayer.getId());
-
-        System.out.println("Team 1 is developing mine sweeper ASCII game.\n" +
-                "A minesweeper is a small warship designed to remove \n" +
-                "or detonate naval mines. Using various mechanisms \n" +
-                "intended to counter the threat posed by naval mines, \n" +
-                "minesweepers keep waterways clear for safe shipping.");
-
-        System.out.println();
         displayMainScreenOptions();
     }
 
@@ -166,17 +158,17 @@ public final class DisplayConsoleView {
         displayAskUserEnterOption();
     }
 
-    public static void displayLoadScreen(IntBoard intBoard, IntPlayer intPlayer) {
-        if (intBoard == null) {
-            System.out.println(TextConstant.LOAD_SCREEN_TITLE);
+    public static void displayLoadScreen(IntPlayer intPlayer) {
+        System.out.println(TextConstant.LOAD_SCREEN_TITLE);
+        if (intPlayer.getIntBoard() == null) {
             System.out.println(TextConstant.NO_PREVIOUS_GAME);
         } else {
-            System.out.println(TextConstant.LOAD_SCREEN_TITLE);
-            System.out.println(TextConstant.YOUR_BOARD_ID + intBoard.getId());
-            System.out.println(TextConstant.YOUR_BOARD_DIMENSION + intBoard.getRowCount() * intBoard.getColumnCount());
-            ;
-            System.out.println(TextConstant.YOUR_LEVEL + intBoard.getLevel());
-            System.out.println(TextConstant.YOUR_SCORE + intBoard.getScore());
+            System.out.println(TextConstant.YOUR_BOARD_ID + intPlayer.getIntBoard().getId());
+            System.out.println(TextConstant.YOUR_BOARD_DIMENSION +
+                    intPlayer.getIntBoard().getRowCount() * intPlayer.getIntBoard().getColumnCount());
+
+            System.out.println(TextConstant.YOUR_LEVEL + intPlayer.getIntBoard().getLevel());
+            System.out.println(TextConstant.YOUR_SCORE + intPlayer.getIntBoard().getScore());
         }
         System.out.println();
         displayCommonSubScreenOptions();
@@ -324,10 +316,11 @@ public final class DisplayConsoleView {
 
     public static void displayMineAndRevealCount(int mineCount, int revealCount, int gridSize) {
         System.out.printf(TextConstant.MINE_AND_REVEAL_COUNT, mineCount, revealCount, gridSize);
+        System.out.println();
     }
 
     public static void displayScore(IntPlayer intPlayer) {
-        int score = intPlayer.getIntBoards().isEmpty() ? 0 : intPlayer.getIntBoards().getFirst().getScore();
+        int score = intPlayer.getIntBoard().getScore();
         System.out.printf(TextConstant.SCORE, score);
     }
 
@@ -356,8 +349,8 @@ public final class DisplayConsoleView {
         System.out.println(TextConstant.BANNER);
     }
 
-    public static void displayPauseGame() {
-        System.out.println(TextConstant.PAUSE_GAME);
+    public static void displayPauseSaveGame() {
+        System.out.println(TextConstant.PAUSE_SAVE_GAME);
     }
 }
 

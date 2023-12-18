@@ -8,7 +8,6 @@ public class IntPlayer {
     private int id;
     private String firstName;
     private String lastName;
-    private ArrayList<IntBoard> intBoards;
     private IntBoard intBoard;
 
     public IntPlayer() {
@@ -48,16 +47,6 @@ public class IntPlayer {
     public void setLastName(String lastName) {
         if (isNameValid(lastName))
             this.lastName = lastName;
-    }
-
-    public ArrayList<IntBoard> getIntBoards() {
-        if (intBoards == null)
-            return intBoards = new ArrayList<IntBoard>();
-        return intBoards;
-    }
-
-    public void setIntBoards(ArrayList<IntBoard> intBoards) {
-        this.intBoards = intBoards;
     }
 
     public IntBoard getIntBoard() {

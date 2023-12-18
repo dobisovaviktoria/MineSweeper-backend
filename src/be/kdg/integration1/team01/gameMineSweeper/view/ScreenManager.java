@@ -4,7 +4,6 @@ import be.kdg.integration1.team01.gameMineSweeper.model.*;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 import java.util.Scanner;
 
 /**
@@ -14,9 +13,10 @@ public class ScreenManager {
     private final Scanner keyboard;
     private final MineSweeperBoard mineSweeperBoard;
     protected IntPlayer intPlayer;
-    protected IntBoard intBoard;
     private ScreenName currentScreen;
     private final String startScreen = ScreenName.WelcomeScreen.letter;
+    private long startTime;
+    private long endTime;
 
     /**
      * Instantiates a new Screen board - constructor.
@@ -34,6 +34,7 @@ public class ScreenManager {
      * The screens of the game are starting from here
      */
     public void start() {
+        DBOperations.configDatabase();
         DisplayConsoleView.displayBanner();
 
         while (true) {
@@ -48,8 +49,22 @@ public class ScreenManager {
      * and display the game board
      */
     public void playGame() {
+        startTime = Utility.getCurrentTime();
+        handleMineSweeperBoard();
+    }
+
+    private void handleMineSweeperBoard() {
         System.out.println(mineSweeperBoard.toString());
+        DisplayConsoleView
+                .displayMineAndRevealCount(Constant.MINE_COUNT,
+                        mineSweeperBoard.getRevealedCellCount(),
+                        Constant.GRID_SIZE * Constant.GRID_SIZE);
+        DisplayConsoleView.displayScore(intPlayer);
         getInputPosition();
+    }
+
+    private IntBoard insertBoard(IntBoard intBoard) {
+        return DBOperations.insertBoard(intBoard);
     }
 
     /**
@@ -58,24 +73,23 @@ public class ScreenManager {
      * then validate the input within the range of the board
      */
     public void getInputPosition() {
-
         String row;
         String column;
 
         try {
-            DisplayConsoleView.displayPauseGame();
+            DisplayConsoleView.displayPauseSaveGame();
 
             // Ask intPlayer for row number
             DisplayConsoleView.displayAskUserRowNumber();
             row = keyboard.next();
 
-            if (handlePauseGame(row)) return;
+            if (handleSavePauseAction(row)) return;
 
             // Ask intPlayer for column number
             DisplayConsoleView.displayAskUserColumnNumber();
             column = keyboard.next();
 
-            if (handlePauseGame(column)) return;
+            if (handleSavePauseAction(column)) return;
 
             processMove(Integer.parseInt(row), Integer.parseInt(column));
         } catch (Exception ex) {
@@ -85,12 +99,56 @@ public class ScreenManager {
         }
     }
 
-    private boolean handlePauseGame(String input) {
+    private boolean handleSavePauseAction(String input) {
         if (TextConstant.PAUSE_GAME_LETTER.equalsIgnoreCase(input) && currentScreen == ScreenName.MineSweeperBoard) {
-            switchScreen(ScreenName.MainScreen.letter);
+            pauseGame();
+            return true;
+        } else if (TextConstant.SAVE_GAME_LETTER.equalsIgnoreCase(input) && currentScreen == ScreenName.MineSweeperBoard) {
+            saveGame();
             return true;
         }
         return false;
+    }
+
+    private void pauseGame() {
+        goToMainScreen();
+    }
+
+    private void saveGame() {
+        // Calc running time
+        endTime = Utility.getCurrentTime();
+        float runningTime = Utility.getRunningTimeInSeconds(startTime, endTime);
+
+        // Insert board if id = -1, means it is not inserted
+        if (intPlayer.getIntBoard().getId() == -1) {
+            // Set board player id
+            intPlayer.getIntBoard().setPlayerId(intPlayer.getId());
+            intPlayer.getIntBoard().setRowCount(Constant.GRID_SIZE);
+            intPlayer.getIntBoard().setColumnCount(Constant.GRID_SIZE);
+            IntBoard intBoard = insertBoard(intPlayer.getIntBoard());
+            intPlayer.setIntBoard(intBoard);
+        }
+
+        // Update Score
+        if (intPlayer.getIntBoard().getId() > -1)
+            DBOperations.updateBoardScore(intPlayer.getIntBoard());
+
+        // Insert Duration
+        IntGameDuration gameDuration = new IntGameDuration();
+        gameDuration.setDuration(runningTime);
+        gameDuration.setBoardId(intPlayer.getIntBoard().getId());
+        IntGameDuration intGameDuration = insertDuration(gameDuration);
+        intPlayer.getIntBoard().setIntGameDuration(intGameDuration);
+
+        goToMainScreen();
+    }
+
+    private void goToMainScreen() {
+        switchScreen(ScreenName.MainScreen.letter);
+    }
+
+    private IntGameDuration insertDuration(IntGameDuration gameDuration) {
+        return DBOperations.insertDuration(gameDuration);
     }
 
     private void processMove(int row, int column) {
@@ -108,8 +166,7 @@ public class ScreenManager {
             goToLeaderboard();
         } else if (mineSweeperState == MineSweeperState.ContinuePlaying ||
                 mineSweeperState == MineSweeperState.RevealedNeighbours) {
-            System.out.println(mineSweeperBoard.toString());
-            getInputPosition();
+            handleMineSweeperBoard();
         }
 
 //        /* Check if the values with the range of the board
@@ -299,7 +356,7 @@ public class ScreenManager {
     }
 
     private void showLoadScreen() {
-        DisplayConsoleView.displayLoadScreen(intBoard, intPlayer);
+        DisplayConsoleView.displayLoadScreen(intPlayer);
         getUserInputAndSwitchScreen();
     }
 
@@ -392,7 +449,7 @@ public class ScreenManager {
             DisplayConsoleView.displayPlayerNotExists();
             switchScreen(ScreenName.AllPlayersScreen.letter);
         } else {
-            switchScreen(ScreenName.MainScreen.letter);
+            goToMainScreen();
         }
     }
 
@@ -403,7 +460,7 @@ public class ScreenManager {
             DisplayConsoleView.displayWelcomeScreenOptions();
             getUserInputAndSwitchScreen();
         } else {
-            switchScreen(ScreenName.MainScreen.letter);
+            goToMainScreen();
         }
     }
 }

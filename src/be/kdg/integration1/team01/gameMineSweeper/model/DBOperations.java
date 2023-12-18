@@ -101,19 +101,20 @@ public class DBOperations {
             preparedStatement.setString(5, intBoard.getLevel());
 
             //Execute the query
-            preparedStatement.executeUpdate();
-            resultSet = preparedStatement.getGeneratedKeys();
-            resultSet.first();
-            insertedBoard = new IntBoard(
-                    resultSet.getInt("id"),
-                    resultSet.getInt("player_id"),
-                    resultSet.getInt("row_count"),
-                    resultSet.getInt("column_count"),
-                    resultSet.getInt("score"),
-                    resultSet.getString("level")
-            );
-            System.out.println("Board inserted successfully");
-            return insertedBoard;
+            resultSet = preparedStatement.executeQuery();
+
+            if (resultSet.next()) {
+                insertedBoard = new IntBoard(
+                        resultSet.getInt("id"),
+                        resultSet.getInt("player_id"),
+                        resultSet.getInt("row_count"),
+                        resultSet.getInt("column_count"),
+                        resultSet.getInt("score"),
+                        resultSet.getString("level")
+                );
+                return insertedBoard;
+            }
+            return null;
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
@@ -121,6 +122,30 @@ public class DBOperations {
             closeConnection(connection);
             closePrepareStatement(preparedStatement);
             closeResultSet(resultSet);
+        }
+    }
+
+    public static void updateBoardScore(IntBoard intBoard) {
+        Connection connection = null;
+        PreparedStatement preparedStatement = null;
+        try {
+            connection = DatabaseConnection.getConnection();
+            String sql = "update int_board set score = ? " +
+                    "where id = ? ; ";
+
+            preparedStatement = connection.prepareStatement(sql);
+            // Set parameters for query
+            preparedStatement.setInt(1, intBoard.getScore());
+            preparedStatement.setInt(2, intBoard.getId());
+
+            //Execute the query
+            preparedStatement.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        } finally {
+            closeConnection(connection);
+            closePrepareStatement(preparedStatement);
         }
     }
 
@@ -139,16 +164,16 @@ public class DBOperations {
             preparedStatement.setFloat(2, intGameDuration.getDuration());
 
             //Execute the query
-            preparedStatement.executeUpdate();
-            resultSet = preparedStatement.getGeneratedKeys();
-            resultSet.first();
-            insertedIntGameDuration = new IntGameDuration(
-                    resultSet.getInt("id"),
-                    resultSet.getInt("board_id"),
-                    resultSet.getFloat("duration")
-            );
-            System.out.println("IntPlayer inserted successfully");
-            return insertedIntGameDuration;
+            resultSet = preparedStatement.executeQuery();
+            if (resultSet.next()) {
+                insertedIntGameDuration = new IntGameDuration(
+                        resultSet.getInt("id"),
+                        resultSet.getInt("board_id"),
+                        resultSet.getFloat("duration")
+                );
+                return insertedIntGameDuration;
+            }
+            return null;
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
@@ -201,39 +226,41 @@ public class DBOperations {
         try {
             connection = DatabaseConnection.getConnection();
             statement = connection.createStatement();
-            String query = "select ip.id, " +
-                    "initcap(ip.first_name) as first_name, " +
-                    "initcap(ip.last_name) as last_name, " +
-                    "ib.player_id, " +
-                    "ib.row_count, " +
-                    "ib.column_count, " +
-                    "ib.score, " +
-                    "ib.level, " +
-                    "igd.board_id, " +
-                    "igd.duration, " +
-                    "to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at " +
+            String query = "select ip.id                                  as player_id, " +
+                    "       initcap(ip.first_name)                        as first_name, " +
+                    "       initcap(ip.last_name)                         as last_name, " +
+                    "       ib.row_count, " +
+                    "       ib.column_count, " +
+                    "       ib.score, " +
+                    "       ib.level, " +
+                    "       gd.board_id, " +
+                    "       sum(gd.duration)                                game_duration, " +
+                    "       to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at " +
                     "from int_player ip " +
-                    "join int_board ib on ip.id = ib.player_id " +
-                    "join int_game_duration igd on ib.id = igd.board_id " +
-                    "order by ib.score desc, ib.created_at desc " +
-                    "FETCH FIRST 5 ROWS " +
+                    "         join int_board ib on ip.id = ib.player_id " +
+                    "         join int_game_duration gd on ib.id = gd.board_id " +
+                    "group by ip.id, initcap(ip.first_name), initcap(ip.last_name), ib.row_count, " +
+                    "ib.column_count, ib.score, ib.level, gd.board_id, " +
+                    "to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') " +
+                    "order by ib.score desc, board_created_at desc " +
+                    "    FETCH FIRST 5 ROWS " +
                     "WITH TIES; ";
+
             resultSet = statement.executeQuery(query);
             ArrayList<IntPlayer> intPlayers = new ArrayList<>();
-//                System.out.printf("%-15s | %-6s | %-20s | %-6s\n","Name", "Score", "Time");
+
             while (resultSet.next()) {
                 IntPlayer intPlayer = new IntPlayer(
-                        resultSet.getInt("id"),
+                        resultSet.getInt("player_id"),
                         resultSet.getString("first_name"),
                         resultSet.getString("last_name")
                 );
                 IntGameDuration intGameDuration = new IntGameDuration(
-                        resultSet.getInt("id"),
                         resultSet.getInt("board_id"),
-                        resultSet.getFloat("duration")
+                        resultSet.getFloat("game_duration")
                 );
                 IntBoard intBoard = new IntBoard(
-                        resultSet.getInt("id"),
+                        resultSet.getInt("board_id"),
                         resultSet.getInt("player_id"),
                         resultSet.getInt("row_count"),
                         resultSet.getInt("column_count"),
@@ -244,12 +271,10 @@ public class DBOperations {
                 intBoard.setIntGameDuration(intGameDuration);
                 intPlayer.setIntBoard(intBoard);
                 intPlayers.add(intPlayer);
-                System.out.printf("%-15s | %-6s | %-15s\n",
-                        resultSet.getString("column_count"),
-                        resultSet.getString("first_name"),
-                        resultSet.getString("board_created_at"));
             }
-            return intPlayers;
+            if (!intPlayers.isEmpty())
+                return intPlayers;
+            return null;
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
@@ -271,7 +296,7 @@ public class DBOperations {
             String query = "select * " +
                     "from int_player " +
                     "order by id; ";
-            
+
             resultSet = statement.executeQuery(query);
             ArrayList<IntPlayer> intPlayers = new ArrayList<>();
 
@@ -312,19 +337,20 @@ public class DBOperations {
                     "       ib.column_count, " +
                     "       ib.score, " +
                     "       ib.level, " +
-                    "       igd.board_id, " +
-                    "       igd.duration, " +
+                    "       gd.board_id, " +
+                    "       gd.duration, " +
                     "       to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at " +
                     "from int_player ip " +
                     "         join int_board ib on ip.id = ib.player_id " +
-                    "         join int_game_duration igd on ib.id = igd.board_id " +
+                    "         join int_game_duration gd on ib.id = gd.board_id " +
                     "where lower(concat(first_name, ' ', last_name)) like concat(lower(?), '%') " +
                     "order by ib.score desc, ib.created_at desc; ";
+
             preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setString(1, searchInput);
             resultSet = preparedStatement.executeQuery();
             intPlayers = new ArrayList<>();
-//                System.out.printf("%-15s | %-6s | %-20s\n","Name", "Score", "Time");
+
             while (resultSet.next()) {
                 IntPlayer intPlayer = new IntPlayer(
                         resultSet.getInt("id"),
@@ -353,7 +379,9 @@ public class DBOperations {
                         resultSet.getString("first_name"),
                         resultSet.getString("board_created_at"));
             }
-            return intPlayers;
+            if (!intPlayers.isEmpty())
+                return intPlayers;
+            return null;
         } catch (SQLException e) {
             e.printStackTrace();
             return null;
@@ -438,7 +466,9 @@ public class DBOperations {
                 intSquare.setRevealed(resultSet.getBoolean("is_revealed"));
                 squares.add(intSquare);
             }
-            return squares;
+            if (!squares.isEmpty())
+                return squares;
+            return null;
         } catch (SQLException e) {
             e.printStackTrace();
             return null;

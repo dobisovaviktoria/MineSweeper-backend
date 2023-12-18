@@ -4,14 +4,13 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 
 public class IntBoard {
-    private int id;
+    private int id = -1;
     private int playerId;
     private int rowCount;
     private int columnCount;
     private int score;
     private String level = "1";
     private String createdAt;
-    private ArrayList<IntGameDuration> intGameDurations;
     private IntGameDuration intGameDuration;
     private ArrayList<IntSquare> intSquares;
 
@@ -88,16 +87,6 @@ public class IntBoard {
         this.createdAt = createdAt;
     }
 
-    public ArrayList<IntGameDuration> getIntGameDurations() {
-        if (intGameDurations == null)
-            return intGameDurations = new ArrayList<IntGameDuration>();
-        return intGameDurations;
-    }
-
-    public void setIntGameDurations(ArrayList<IntGameDuration> intGameDurations) {
-        this.intGameDurations = intGameDurations;
-    }
-
     public void setIntGameDuration(IntGameDuration intGameDuration) {
         this.intGameDuration = intGameDuration;
     }
@@ -111,7 +100,7 @@ public class IntBoard {
 
     public ArrayList<IntSquare> getIntSquares() {
         if (intSquares == null)
-            return intSquares = new ArrayList<IntSquare>();
+            return intSquares = new ArrayList<>();
         return intSquares;
     }
 

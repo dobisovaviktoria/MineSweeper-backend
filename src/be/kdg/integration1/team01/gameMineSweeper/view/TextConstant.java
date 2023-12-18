@@ -16,7 +16,8 @@ public final class TextConstant {
     public static final String ALL_PLAYERS_OPTION = "A. All Players";
     public static final String ENTER_NAME_LEADERBOARD = "Enter name:";
     public static final String PAUSE_GAME_LETTER = "p";
-    public static final String PAUSE_GAME = "Press \"P\" to pause the game and return to main page";
+    public static final String SAVE_GAME_LETTER = "s";
+    public static final String PAUSE_SAVE_GAME = "Press \"P\" -> Pause || \"S\" -> Save then return to main page";
     public static final String ENTER_NUMBER_OF_OPTION = "Please enter the letter of the option: ";
     public static final String ENTER_ROW_NUMBER = "Enter the row number: ";
     public static final String ENTER_COLUMN_NUMBER = "Enter the column number: ";
