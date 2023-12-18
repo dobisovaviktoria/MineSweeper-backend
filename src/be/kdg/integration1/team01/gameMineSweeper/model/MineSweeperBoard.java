@@ -47,6 +47,7 @@ public class MineSweeperBoard {
         }
         addMines(cells);
         addNeighbours(cells);
+        revealedCellCount = 0;
     }
 
     /**

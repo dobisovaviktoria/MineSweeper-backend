@@ -54,13 +54,17 @@ public class ScreenManager {
     }
 
     private void handleMineSweeperBoard() {
+        showMineSweeperView();
+        getInputPosition();
+    }
+
+    private void showMineSweeperView(){
         System.out.println(mineSweeperBoard.toString());
         DisplayConsoleView
                 .displayMineAndRevealCount(Constant.MINE_COUNT,
                         mineSweeperBoard.getRevealedCellCount(),
                         Constant.GRID_SIZE * Constant.GRID_SIZE);
         DisplayConsoleView.displayScore(intPlayer);
-        getInputPosition();
     }
 
     private IntBoard insertBoard(IntBoard intBoard) {
@@ -104,7 +108,7 @@ public class ScreenManager {
             pauseGame();
             return true;
         } else if (TextConstant.SAVE_GAME_LETTER.equalsIgnoreCase(input) && currentScreen == ScreenName.MineSweeperBoard) {
-            saveGame();
+            saveGame(true);
             return true;
         }
         return false;
@@ -114,7 +118,7 @@ public class ScreenManager {
         goToMainScreen();
     }
 
-    private void saveGame() {
+    private void saveGame(boolean canSwitchScreens) {
         // Calc running time
         endTime = Utility.getCurrentTime();
         int runningTime = Utility.getRunningTimeInSeconds(startTime, endTime);
@@ -141,7 +145,9 @@ public class ScreenManager {
         IntGameDuration intGameDuration = insertDuration(gameDuration);
         intPlayer.getIntBoard().setIntGameDuration(intGameDuration);
 
-        goToMainScreen();
+        if (canSwitchScreens == true) {
+            goToMainScreen();
+        }
     }
 
     private void goToMainScreen() {
@@ -162,16 +168,18 @@ public class ScreenManager {
             getInputPosition();
         } else if (mineSweeperState == MineSweeperState.WonGame
                 ) {
-            System.out.println(mineSweeperBoard.toString());
+            showMineSweeperView();
             DisplayConsoleView.wonGame();
+            saveGame(false);
+            intPlayer.setIntBoard(null);
             goToLeaderboard();
-            saveGame();
         } else if (mineSweeperState == MineSweeperState.LostGame ||
                 mineSweeperState == MineSweeperState.MineCell) {
-            System.out.println(mineSweeperBoard.toString());
+            showMineSweeperView();
             DisplayConsoleView.lostGame();
+            saveGame(false);
+            intPlayer.setIntBoard(null);
             goToLeaderboard();
-            saveGame();
         } else if (mineSweeperState == MineSweeperState.ContinuePlaying ||
                 mineSweeperState == MineSweeperState.RevealedNeighbours) {
             intPlayer.getIntBoard().setScore(mineSweeperBoard.getRevealedCellCount() * Constant.POINTS_VALUE);
@@ -255,7 +263,9 @@ public class ScreenManager {
     }
 
     private ScreenName displaySwitchScreen(ScreenName screenName) {
-        currentScreen = screenName;
+        if (screenName != ScreenName.InvalidScreen){
+            currentScreen = screenName;
+        }
         return switch (screenName) {
             case WelcomeScreen -> {
                 showWelcomeScreen();
