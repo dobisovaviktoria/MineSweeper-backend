@@ -102,3 +102,5 @@ fabric.properties
 
 ### Mac OS ###
 .DS_Store
+
+**/.idea/sqldialects.xml

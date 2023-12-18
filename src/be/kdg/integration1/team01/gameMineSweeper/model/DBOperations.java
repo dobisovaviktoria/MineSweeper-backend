@@ -184,7 +184,7 @@ public class DBOperations {
         }
     }
 
-    public static void insertSquares(IntSquare[][] intSquares) {
+    public static void insertSquares(int boardId, IntSquare[][] intSquares) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         try {
@@ -197,7 +197,7 @@ public class DBOperations {
             for (int row = 0; row < intSquares.length; row++) {
                 for (int column = 0; column < intSquares.length; column++) {
                     // Set parameters for query
-                    preparedStatement.setInt(1, intSquares[row][column].getBoardId());
+                    preparedStatement.setInt(1, boardId);
                     preparedStatement.setInt(2, intSquares[row][column].getRowNumber());
                     preparedStatement.setInt(3, intSquares[row][column].getColumnNumber());
                     preparedStatement.setString(4, intSquares[row][column].getCellContent());
