@@ -14,6 +14,10 @@ public class IntGameDuration {
         this.duration = duration;
     }
 
+    public IntGameDuration(int boardId, float duration) {
+        this(0, boardId, duration);
+    }
+
     public int getId() {
         return id;
     }

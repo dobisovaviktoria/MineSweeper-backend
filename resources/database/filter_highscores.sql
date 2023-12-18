@@ -45,20 +45,23 @@ VALUES (1, 1, 1, 'M'),
 returning *;
 
 -- Get top 5 Players
-select ip.id,
+select ip.id                                         as player_id,
        initcap(ip.first_name)                        as first_name,
        initcap(ip.last_name)                         as last_name,
        ib.row_count,
        ib.column_count,
        ib.score,
        ib.level,
-       igd.board_id,
-       igd.duration,
+       gd.board_id,
+       sum(gd.duration)                              as game_duration,
        to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at
 from int_player ip
          join int_board ib on ip.id = ib.player_id
-         JOIN int_game_duration igd on ib.id = igd.board_id
-order by ib.score desc, ib.created_at desc
+         join int_game_duration gd on ib.id = gd.board_id
+group by ip.id, initcap(ip.first_name), initcap(ip.last_name),
+         ib.row_count, ib.column_count, ib.score, ib.level, gd.board_id,
+         to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS')
+order by ib.score desc, board_created_at desc
     FETCH FIRST 5 ROWS
 WITH TIES;
 
@@ -71,12 +74,12 @@ select ip.id,
        ib.column_count,
        ib.score,
        ib.level,
-       igd.board_id,
-       igd.duration,
+       gd.board_id,
+       gd.duration,
        to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at
 from int_player ip
          join int_board ib on ip.id = ib.player_id
-         join int_game_duration igd on ib.id = igd.board_id
+         join int_game_duration gd on ib.id = gd.board_id
 where lower(concat(first_name, ' ', last_name)) like lower('intplayer 3%')
 order by ib.score desc, ib.created_at desc;
 

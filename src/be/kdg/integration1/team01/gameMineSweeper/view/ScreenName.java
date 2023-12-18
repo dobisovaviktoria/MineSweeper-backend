@@ -8,7 +8,7 @@ public enum ScreenName {
     MainScreen("m", "rhlgqd"), // rules, help, game, quit, load
     LoadSessionScreen("d", "mq"), // main, quit
     HelpScreen("h", "mq"), // main, quit
-    MineSweeperBoard("g", "lm"), // leaderboard
+    MineSweeperBoard("g", "lmg"), // leaderboard
     LeaderboardScreen("l", "meq"), // main, search, quit
     SearchLeaderBoardScreen("e", "mlq"), // main, search, leaderboard, quit
     RulesScreen("r", "mq"), // main, quit
