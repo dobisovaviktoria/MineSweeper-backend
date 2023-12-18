@@ -119,13 +119,14 @@ public class ScreenManager {
         endTime = Utility.getCurrentTime();
         float runningTime = Utility.getRunningTimeInSeconds(startTime, endTime);
 
+        intPlayer.getIntBoard().setScore(intPlayer.getIntBoard().getScore() + ((int) runningTime));
+
         // Insert board if id = -1, means it is not inserted
         if (intPlayer.getIntBoard().getId() == -1) {
             // Set board player id
             intPlayer.getIntBoard().setPlayerId(intPlayer.getId());
             intPlayer.getIntBoard().setRowCount(Constant.GRID_SIZE);
             intPlayer.getIntBoard().setColumnCount(Constant.GRID_SIZE);
-            intPlayer.getIntBoard().setScore((int) runningTime);
             IntBoard intBoard = insertBoard(intPlayer.getIntBoard());
             intPlayer.setIntBoard(intBoard);
         }
