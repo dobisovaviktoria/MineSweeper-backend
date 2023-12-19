@@ -378,6 +378,15 @@ public class MineSweeperBoard {
     public void setCells(Cell[][] cells){
         this.cells = cells;
     }
+    public void countRevealedCells(){
+        for (int row = 0; row < cells.length; row++) {
+            for (int column = 0; column < cells[row].length; column++) {
+                if (cells[row][column].getRevealed() && !cells[row][column].getMine()){
+                    increaseRevealedCellCount();
+                }
+            }
+        }
+    }
 
     /**
      * Position to list index.

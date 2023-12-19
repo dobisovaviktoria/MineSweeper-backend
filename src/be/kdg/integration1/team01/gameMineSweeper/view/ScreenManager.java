@@ -161,11 +161,24 @@ public class ScreenManager {
 
     private void loadGame(){
         IntBoard board = DBOperations.retrieveBoard(intPlayer.getId());
+        if (board == null){
+            System.out.println(TextConstant.NO_PREVIOUS_GAME);
+            goToMainScreen();
+            return;
+        }
         ArrayList<IntSquare> intSquares = DBOperations.retrieveSquares(board.getId());
         board.setIntSquares(intSquares);
         Cell[][] cells = Utility.squaresToCells(intSquares);
         mineSweeperBoard.setCells(cells);
+        mineSweeperBoard.countRevealedCells();
         intPlayer.setIntBoard(board);
+        if (mineSweeperBoard.isWon()){
+            System.out.println(TextConstant.FINISHED_GAME);
+            showMineSweeperView();
+            mineSweeperBoard.initMineSweeperGridBoard();
+            goToLeaderboard();
+            return;
+        }
     }
 
     private void goToMainScreen() {
