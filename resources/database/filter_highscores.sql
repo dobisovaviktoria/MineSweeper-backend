@@ -131,6 +131,12 @@ select *
 from int_player
 order by id;
 
+-- delete squares
+delete
+from int_square
+where board_id = 11;
+
+
 ----------------------------------------------------------
 -- Sprint 1
 -- INSERT INTO INT_leaderboard (player_name, score, score_time)

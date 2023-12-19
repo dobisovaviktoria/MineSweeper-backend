@@ -38,9 +38,7 @@ public class ScreenManager {
         DBOperations.configDatabase();
         DisplayConsoleView.displayBanner();
 
-        while (true) {
-            switchScreen(startScreen);
-        }
+        switchScreen(startScreen);
     }
 
     /**
@@ -159,10 +157,11 @@ public class ScreenManager {
         DBOperations.insertSquares(intPlayer.getIntBoard().getId(), intPlayer.getIntBoard().getIntSquares());
     }
 
-    private void loadGame(){
+    private void loadGame() {
         IntBoard board = DBOperations.retrieveBoard(intPlayer.getId());
-        if (board == null){
+        if (board == null) {
             System.out.println(TextConstant.NO_PREVIOUS_GAME);
+            pressEnterToContinue();
             goToMainScreen();
             return;
         }
@@ -172,10 +171,11 @@ public class ScreenManager {
         mineSweeperBoard.setCells(cells);
         mineSweeperBoard.countRevealedCells();
         intPlayer.setIntBoard(board);
-        if (mineSweeperBoard.isWon()){
+        if (mineSweeperBoard.isWon()) {
             System.out.println(TextConstant.FINISHED_GAME);
             showMineSweeperView();
             mineSweeperBoard.initMineSweeperGridBoard();
+            pressEnterToContinue();
             goToLeaderboard();
             return;
         }
@@ -197,13 +197,13 @@ public class ScreenManager {
             DisplayConsoleView.displayInvalidPosition(Constant.GRID_SIZE);
             keyboard.nextLine();
             getInputPosition();
-        } else if (mineSweeperState == MineSweeperState.WonGame
-        ) {
+        } else if (mineSweeperState == MineSweeperState.WonGame) {
             showMineSweeperView();
             DisplayConsoleView.wonGame();
             saveGame(false);
             intPlayer.setIntBoard(null);
             mineSweeperBoard.initMineSweeperGridBoard();
+            pressEnterToContinue();
             goToLeaderboard();
         } else if (mineSweeperState == MineSweeperState.LostGame ||
                 mineSweeperState == MineSweeperState.MineCell) {
@@ -212,55 +212,13 @@ public class ScreenManager {
             saveGame(false);
             intPlayer.setIntBoard(null);
             mineSweeperBoard.initMineSweeperGridBoard();
+            pressEnterToContinue();
             goToLeaderboard();
         } else if (mineSweeperState == MineSweeperState.ContinuePlaying ||
                 mineSweeperState == MineSweeperState.RevealedNeighbours) {
             intPlayer.getIntBoard().setScore(mineSweeperBoard.getRevealedCellCount() * Constant.POINTS_VALUE);
             handleMineSweeperBoard();
         }
-
-//        /* Check if the values with the range of the board
-//         * if they are, the cell gets revealed
-//         * if not, asks for input once again
-//         */
-//        if (mineSweeperBoard.isInputPositionValid(row, column)) {
-//            /*
-//             * Check if cell is not revealed to reveal it
-//             * */
-//            if (mineSweeperBoard.checkUnrevealedCell(row, column, intPlayer)) {
-//
-//                if (mineSweeperBoard.checkWin()) {
-//                    DBOperations.insertPlayer(intPlayer);
-//                    DisplayConsoleView
-//                            .displayMineSweeperBoard(mineSweeperBoard.getCells(),
-//                                    Constant.MINE_COUNT,
-//                                    mineSweeperBoard.getRevealedCellCount(),
-//                                    intPlayer);
-//                    DisplayConsoleView.wonGame();
-//                    pressEnterToContinue();
-//
-//                    switchScreen(ScreenName.LeaderboardScreen);
-//                    return;
-//                }
-//
-//                if (mineSweeperBoard.checkMineCell(row, column)) {
-//                    DBOperations.insertPlayer(intPlayer);
-//                    DisplayConsoleView.displayMineSweeperBoard(mineSweeperBoard.getCells(), Constant.MINE_COUNT, mineSweeperBoard.getRevealedCellCount(), intPlayer);
-//                    DisplayConsoleView.lostGame();
-//                    mineSweeperBoard.initMineSweeperGridBoard();
-//                    pressEnterToContinue();
-//                    intPlayer.setScore(0);
-//                    switchScreen(ScreenName.LeaderboardScreen);
-//                } else {
-//                    intPlayer.setScore(intPlayer.getScore() + Constant.POINTS_VALUE);
-//                }
-//            } else {
-//                mineSweeperBoard.checkRevealedCell(row, column, intPlayer);
-//            }
-//
-//            playGame();
-//
-//        }
     }
 
     private void goToLeaderboard() {

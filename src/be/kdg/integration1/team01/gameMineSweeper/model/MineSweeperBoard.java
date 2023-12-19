@@ -375,13 +375,15 @@ public class MineSweeperBoard {
         this.revealedCellCount = revealedCellCount;
     }
 
-    public void setCells(Cell[][] cells){
+    public void setCells(Cell[][] cells) {
         this.cells = cells;
     }
-    public void countRevealedCells(){
+
+    public void countRevealedCells() {
+        revealedCellCount = 0;
         for (int row = 0; row < cells.length; row++) {
             for (int column = 0; column < cells[row].length; column++) {
-                if (cells[row][column].getRevealed() && !cells[row][column].getMine()){
+                if (cells[row][column].getRevealed() && !cells[row][column].getMine()) {
                     increaseRevealedCellCount();
                 }
             }
