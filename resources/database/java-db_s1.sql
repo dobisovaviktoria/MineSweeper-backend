@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS int_board
     revealed_cell_count int        default 0,
     level               varchar(1) default '1'
         CONSTRAINT ck_level check (level in ('1', '2', '3')),
-    can_play            boolean    default false,
+    can_play            boolean    default true,
     created_at          timestamp  default current_timestamp
 );
 
