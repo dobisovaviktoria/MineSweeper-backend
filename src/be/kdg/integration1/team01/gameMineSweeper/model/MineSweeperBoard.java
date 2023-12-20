@@ -9,7 +9,6 @@ public class MineSweeperBoard {
     private int gridSize;
     private int mineCount;
     private int revealedCellCount;
-    private int mineCellCount;
     private Cell[][] cells;
     private Random random;
 
@@ -31,7 +30,6 @@ public class MineSweeperBoard {
      * It could be used to reset the game when needed
      */
     public void initMineSweeperGridBoard() {
-        revealedCellCount = 0;
         /*
          * Declaration of empty cells based on GRID SIZE
          * */
@@ -358,15 +356,6 @@ public class MineSweeperBoard {
         return revealedCellCount;
     }
 
-    /**
-     * Gets mine cell count.
-     *
-     * @return the mine cell count
-     */
-    public int getMineCellCount() {
-        return mineCellCount;
-    }
-
     public void increaseRevealedCellCount() {
         revealedCellCount++;
     }
@@ -377,17 +366,6 @@ public class MineSweeperBoard {
 
     public void setCells(Cell[][] cells) {
         this.cells = cells;
-    }
-
-    public void countRevealedCells() {
-        revealedCellCount = 0;
-        for (int row = 0; row < cells.length; row++) {
-            for (int column = 0; column < cells[row].length; column++) {
-                if (cells[row][column].getRevealed() && !cells[row][column].getMine()) {
-                    increaseRevealedCellCount();
-                }
-            }
-        }
     }
 
     /**

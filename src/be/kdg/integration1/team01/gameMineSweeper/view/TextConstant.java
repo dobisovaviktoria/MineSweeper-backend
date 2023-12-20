@@ -43,6 +43,7 @@ public final class TextConstant {
     public static final String PLAYER_NOT_EXISTS = Ansi.Red.colorize("Player does not exists.");
     public static final String OPTIONS = "The options:";
     public static final String NO_PLAYERS = "There are no players stored";
+    public static final String NO_GAMES = "There are no saved games";
     public static final String PRESS_ENTER = Ansi.Green.colorize("Press ENTER to continue!");
     public static final String QUIT_GAME = Ansi.Purple.colorize("Thank you for playing Mine Sweeper!");
     public static final String SCORE = "Your Score: %d%n";

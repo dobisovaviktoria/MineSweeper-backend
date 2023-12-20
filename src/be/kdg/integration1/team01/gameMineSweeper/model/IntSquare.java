@@ -5,21 +5,23 @@ public class IntSquare {
     private int boardId;
     private int rowNumber;
     private int columnNumber;
-    private String cellContent;
     private boolean isRevealed;
+    private boolean isMine;
     private boolean isFlagged;
+    private int neighbours;
 
     public IntSquare() {
     }
 
-    public IntSquare(int id, int boardId, int rowNumber, int columnNumber, String cellContent, boolean isRevealed, boolean isFlagged) {
+    public IntSquare(int id, int boardId, int rowNumber, int columnNumber, boolean isRevealed, boolean isMine, boolean isFlagged, int neighbours) {
         this.id = id;
         this.boardId = boardId;
         this.rowNumber = rowNumber;
         this.columnNumber = columnNumber;
-        this.cellContent = cellContent;
         this.isRevealed = isRevealed;
+        this.isMine = isMine;
         this.isFlagged = isFlagged;
+        this.neighbours = neighbours;
     }
 
     public int getId() {
@@ -54,14 +56,6 @@ public class IntSquare {
         this.columnNumber = columnNumber;
     }
 
-    public String getCellContent() {
-        return cellContent;
-    }
-
-    public void setCellContent(String cellContent) {
-        this.cellContent = cellContent;
-    }
-
     public boolean isRevealed() {
         return isRevealed;
     }
@@ -76,5 +70,21 @@ public class IntSquare {
 
     public void setFlagged(boolean flagged) {
         isFlagged = flagged;
+    }
+
+    public boolean isMine() {
+        return isMine;
+    }
+
+    public void setMine(boolean mine) {
+        isMine = mine;
+    }
+
+    public int getNeighbours() {
+        return neighbours;
+    }
+
+    public void setNeighbours(int neighbours) {
+        this.neighbours = neighbours;
     }
 }

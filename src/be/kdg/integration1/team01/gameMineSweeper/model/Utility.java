@@ -35,17 +35,10 @@ public class Utility {
 
                 intSquare.setRowNumber(row);
                 intSquare.setColumnNumber(column);
-
-                if (cell.getMine())
-                    intSquare.setCellContent(Constant.MINE_CELL_SYMBOLS);
-                else if (cell.getNeighbours() > 0)
-                    intSquare.setCellContent(cell.getNeighbours() + "");
-                else {
-                    intSquare.setCellContent(Constant.EMPTY_CELL_SYMBOLS);
-                }
-
+                intSquare.setMine(cell.getMine());
                 intSquare.setFlagged(cell.getFlagged());
                 intSquare.setRevealed(cell.getRevealed());
+                intSquare.setNeighbours(cell.getNeighbours());
 
                 squares.add(intSquare);
             }
@@ -61,17 +54,10 @@ public class Utility {
             IntSquare square = intSquares.get(i);
 
             cell = new Cell();
-
-            if (Constant.MINE_CELL_SYMBOLS.equalsIgnoreCase(square.getCellContent())) {
-                cell.setMine(true);
-            } else if (!square.getCellContent().isEmpty() && !square.getCellContent().isBlank()) {
-                cell.setNeighbours(Integer.parseInt(square.getCellContent()));
-            } else {
-                cell.setNeighbours(0);
-            }
-
             cell.setFlagged(square.isFlagged());
+            cell.setMine(square.isMine());
             cell.setRevealed(square.isRevealed());
+            cell.setNeighbours(square.getNeighbours());
 
             cells[square.getRowNumber()][square.getColumnNumber()] = cell;
         }

@@ -2,7 +2,6 @@ package be.kdg.integration1.team01.gameMineSweeper.model;
 
 import java.sql.*;
 import java.util.ArrayList;
-import java.util.List;
 
 public class DBOperations {
 
@@ -89,8 +88,14 @@ public class DBOperations {
         IntBoard insertedBoard = null;
         try {
             connection = DatabaseConnection.getConnection();
-            String sql = "insert into int_board (player_id, row_count, column_count, score, level) " +
-                    "values (?, ?, ?, ?, ?) returning *; ";
+            String sql = "insert into int_board (player_id, " +
+                    "                       row_count, " +
+                    "                       column_count, " +
+                    "                       score, " +
+                    "                       revealed_cell_count, " +
+                    "                       level, " +
+                    "                       can_play) " +
+                    "values (?, ?, ?, ?, ?, ?, ?) returning *; ";
 
             preparedStatement = connection.prepareStatement(sql);
             // Set parameters for query
@@ -98,7 +103,9 @@ public class DBOperations {
             preparedStatement.setInt(2, intBoard.getRowCount());
             preparedStatement.setInt(3, intBoard.getColumnCount());
             preparedStatement.setInt(4, intBoard.getScore());
-            preparedStatement.setString(5, intBoard.getLevel());
+            preparedStatement.setInt(5, intBoard.getRevealedCellCount());
+            preparedStatement.setString(6, intBoard.getLevel());
+            preparedStatement.setBoolean(7, intBoard.isCanPlay());
 
             //Execute the query
             resultSet = preparedStatement.executeQuery();
@@ -110,7 +117,9 @@ public class DBOperations {
                         resultSet.getInt("row_count"),
                         resultSet.getInt("column_count"),
                         resultSet.getInt("score"),
-                        resultSet.getString("level")
+                        resultSet.getInt("revealed_cell_count"),
+                        resultSet.getString("level"),
+                        resultSet.getBoolean("can_play")
                 );
                 return insertedBoard;
             }
@@ -125,18 +134,22 @@ public class DBOperations {
         }
     }
 
-    public static void updateBoardScore(IntBoard intBoard) {
+    public static void updateBoard(IntBoard intBoard) {
         Connection connection = null;
         PreparedStatement preparedStatement = null;
         try {
             connection = DatabaseConnection.getConnection();
-            String sql = "update int_board set score = ? " +
+            String sql = "update int_board set score = ?, " +
+                    "revealed_cell_count = ?, " +
+                    "can_play = ? " +
                     "where id = ? ; ";
 
             preparedStatement = connection.prepareStatement(sql);
             // Set parameters for query
             preparedStatement.setInt(1, intBoard.getScore());
-            preparedStatement.setInt(2, intBoard.getId());
+            preparedStatement.setInt(2, intBoard.getRevealedCellCount());
+            preparedStatement.setBoolean(3, intBoard.isCanPlay());
+            preparedStatement.setInt(4, intBoard.getId());
 
             //Execute the query
             preparedStatement.executeUpdate();
@@ -169,7 +182,7 @@ public class DBOperations {
                 insertedIntGameDuration = new IntGameDuration(
                         resultSet.getInt("id"),
                         resultSet.getInt("board_id"),
-                        resultSet.getFloat("duration")
+                        resultSet.getInt("duration")
                 );
                 return insertedIntGameDuration;
             }
@@ -189,8 +202,14 @@ public class DBOperations {
         PreparedStatement preparedStatement = null;
         try {
             connection = DatabaseConnection.getConnection();
-            String sql = "insert into int_square (board_id, row_number, column_number, cell_content, is_revealed) " +
-                    "values (?, ?, ?, ?, ?);";
+            String sql = "insert into int_square (board_id, " +
+                    "                        row_number, " +
+                    "                        column_number, " +
+                    "                        is_revealed, " +
+                    "                        is_flagged, " +
+                    "                        is_mine, " +
+                    "                        neighbours) " +
+                    "values (?, ?, ?, ?, ?, ?, ?); ";
             preparedStatement = connection.prepareStatement(sql);
             int count = 0;
 
@@ -199,8 +218,10 @@ public class DBOperations {
                 preparedStatement.setInt(1, boardId);
                 preparedStatement.setInt(2, square.getRowNumber());
                 preparedStatement.setInt(3, square.getColumnNumber());
-                preparedStatement.setString(4, square.getCellContent());
-                preparedStatement.setBoolean(5, square.isRevealed());
+                preparedStatement.setBoolean(4, square.isRevealed());
+                preparedStatement.setBoolean(5, square.isFlagged());
+                preparedStatement.setBoolean(6, square.isMine());
+                preparedStatement.setInt(7, square.getNeighbours());
 
                 preparedStatement.addBatch();
                 count++;
@@ -274,7 +295,7 @@ public class DBOperations {
                 );
                 IntGameDuration intGameDuration = new IntGameDuration(
                         resultSet.getInt("board_id"),
-                        resultSet.getFloat("game_duration")
+                        resultSet.getInt("game_duration")
                 );
                 IntBoard intBoard = new IntBoard(
                         resultSet.getInt("board_id"),
@@ -346,20 +367,17 @@ public class DBOperations {
         ArrayList<IntPlayer> intPlayers = null;
         try {
             connection = DatabaseConnection.getConnection();
-            String sql = "select ip.id, " +
+            String sql = "select ip.id as player_id, " +
                     "       initcap(ip.first_name) as first_name, " +
                     "       initcap(ip.last_name) as last_name, " +
-                    "       ib.player_id, " +
+                    "       ib.id as board_id, " +
                     "       ib.row_count, " +
                     "       ib.column_count, " +
                     "       ib.score, " +
                     "       ib.level, " +
-                    "       gd.board_id, " +
-                    "       gd.duration, " +
                     "       to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at " +
                     "from int_player ip " +
                     "         join int_board ib on ip.id = ib.player_id " +
-                    "         join int_game_duration gd on ib.id = gd.board_id " +
                     "where lower(concat(first_name, ' ', last_name)) like concat(lower(?), '%') " +
                     "order by ib.score desc, ib.created_at desc; ";
 
@@ -370,17 +388,12 @@ public class DBOperations {
 
             while (resultSet.next()) {
                 IntPlayer intPlayer = new IntPlayer(
-                        resultSet.getInt("id"),
+                        resultSet.getInt("player_id"),
                         resultSet.getString("first_name"),
                         resultSet.getString("last_name")
                 );
-                IntGameDuration intGameDuration = new IntGameDuration(
-                        resultSet.getInt("id"),
-                        resultSet.getInt("board_id"),
-                        resultSet.getFloat("duration")
-                );
                 IntBoard intBoard = new IntBoard(
-                        resultSet.getInt("id"),
+                        resultSet.getInt("board_id"),
                         resultSet.getInt("player_id"),
                         resultSet.getInt("row_count"),
                         resultSet.getInt("column_count"),
@@ -388,7 +401,6 @@ public class DBOperations {
                         resultSet.getString("level"),
                         resultSet.getString("board_created_at")
                 );
-                intBoard.setIntGameDuration(intGameDuration);
                 intPlayer.setIntBoard(intBoard);
                 intPlayers.add(intPlayer);
             }
@@ -412,12 +424,14 @@ public class DBOperations {
         IntBoard intBoard = null;
         try {
             connection = DatabaseConnection.getConnection();
-            String sql = "select id, " +
+            String sql = "select id as board_id, " +
                     "       player_id, " +
                     "       row_count, " +
                     "       column_count, " +
                     "       score, " +
+                    "       revealed_cell_count, " +
                     "       level, " +
+                    "       can_play, " +
                     "       created_at " +
                     "from int_board " +
                     "where player_id = ? " +
@@ -429,12 +443,14 @@ public class DBOperations {
             intBoard = new IntBoard();
 //                System.out.printf("%-15s | %-6s | %-20s\n","Name", "Score", "Time");
             if (resultSet.next()) {
-                intBoard.setId(resultSet.getInt("id"));
+                intBoard.setId(resultSet.getInt("board_id"));
                 intBoard.setPlayerId(resultSet.getInt("player_id"));
                 intBoard.setRowCount(resultSet.getInt("row_count"));
                 intBoard.setColumnCount(resultSet.getInt("column_count"));
                 intBoard.setScore(resultSet.getInt("score"));
+                intBoard.setRevealedCellCount(resultSet.getInt("revealed_cell_count"));
                 intBoard.setLevel(resultSet.getString("level"));
+                intBoard.setCanPlay(resultSet.getBoolean("can_play"));
                 intBoard.setCreatedAt(resultSet.getString("created_at"));
                 return intBoard;
             }
@@ -461,11 +477,12 @@ public class DBOperations {
                     "       id as square_id, " +
                     "       row_number, " +
                     "       column_number, " +
-                    "       cell_content, " +
                     "       is_revealed, " +
-                    "       is_flagged " +
+                    "       is_flagged, " +
+                    "       is_mine, " +
+                    "       neighbours " +
                     "from int_square " +
-                    "where board_id = ?;";
+                    "where board_id = ?; ";
             preparedStatement = connection.prepareStatement(sql);
             preparedStatement.setInt(1, boardId);
             resultSet = preparedStatement.executeQuery();
@@ -477,9 +494,10 @@ public class DBOperations {
                 intSquare.setId(resultSet.getInt("square_id"));
                 intSquare.setRowNumber(resultSet.getInt("row_number"));
                 intSquare.setColumnNumber(resultSet.getInt("column_number"));
-                intSquare.setCellContent(resultSet.getString("cell_content"));
                 intSquare.setRevealed(resultSet.getBoolean("is_revealed"));
                 intSquare.setFlagged(resultSet.getBoolean("is_flagged"));
+                intSquare.setMine(resultSet.getBoolean("is_mine"));
+                intSquare.setNeighbours(resultSet.getInt("neighbours"));
                 squares.add(intSquare);
             }
             if (!squares.isEmpty())
@@ -551,16 +569,18 @@ public class DBOperations {
             conn = DatabaseConnection.getConnection();
             String createSql = "CREATE TABLE IF NOT EXISTS int_board " +
                     "( " +
-                    "    id           serial PRIMARY KEY, " +
-                    "    player_id    int " +
+                    "    id                  serial PRIMARY KEY, " +
+                    "    player_id           int " +
                     "        CONSTRAINT fk_player_id REFERENCES int_player (id), " +
-                    "    row_count    int NOT NULL, " +
-                    "    column_count int NOT NULL, " +
-                    "    score        int       default 0, " +
-                    "    level        char(1)   default '1' " +
+                    "    row_count           int NOT NULL, " +
+                    "    column_count        int NOT NULL, " +
+                    "    score               int        default 0, " +
+                    "    revealed_cell_count int        default 0, " +
+                    "    level               varchar(1) default '1' " +
                     "        CONSTRAINT ck_level check (level in ('1', '2', '3')), " +
-                    "    created_at    timestamp default current_timestamp " +
-                    ");";
+                    "    can_play            boolean    default true, " +
+                    "    created_at          timestamp  default current_timestamp " +
+                    "); ";
             statement = conn.createStatement();
             statement.executeUpdate(createSql);
 
@@ -583,7 +603,7 @@ public class DBOperations {
                     "    board_id int " +
                     "        CONSTRAINT fk_board_id REFERENCES int_board (id), " +
                     "    duration numeric NOT NULL " +
-                    ");";
+                    "); ";
             statement = conn.createStatement();
             statement.executeUpdate(createSql);
 
@@ -607,9 +627,10 @@ public class DBOperations {
                     "        CONSTRAINT fk_board_id REFERENCES int_board (id), " +
                     "    row_number    int NOT NULL, " +
                     "    column_number int NOT NULL, " +
-                    "    cell_content  varchar(5), " +
                     "    is_revealed   boolean default false, " +
-                    "    is_flagged    boolean default false " +
+                    "    is_mine       boolean default false, " +
+                    "    is_flagged    boolean default false, " +
+                    "    neighbours    int     default 0 " +
                     "); ";
             statement = conn.createStatement();
             statement.executeUpdate(createSql);
@@ -656,9 +677,5 @@ public class DBOperations {
         } catch (Exception ex) {
 
         }
-    }
-
-    public static void main(String[] args) {
-        retrieveBoard(1);
     }
 }

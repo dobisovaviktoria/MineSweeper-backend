@@ -23,15 +23,17 @@ CREATE TABLE IF NOT EXISTS int_player
 
 CREATE TABLE IF NOT EXISTS int_board
 (
-    id           serial PRIMARY KEY,
-    player_id    int
+    id                  serial PRIMARY KEY,
+    player_id           int
         CONSTRAINT fk_player_id REFERENCES int_player (id),
-    row_count    int NOT NULL,
-    column_count int NOT NULL,
-    score        int       default 0,
-    level        char(1)   default '1'
+    row_count           int NOT NULL,
+    column_count        int NOT NULL,
+    score               int        default 0,
+    revealed_cell_count int        default 0,
+    level               varchar(1) default '1'
         CONSTRAINT ck_level check (level in ('1', '2', '3')),
-    created_at   timestamp default current_timestamp
+    can_play            boolean    default false,
+    created_at          timestamp  default current_timestamp
 );
 
 CREATE TABLE IF NOT EXISTS int_game_duration
@@ -49,7 +51,8 @@ CREATE TABLE IF NOT EXISTS int_square
         CONSTRAINT fk_board_id REFERENCES int_board (id),
     row_number    int NOT NULL,
     column_number int NOT NULL,
-    cell_content  varchar(5),
     is_revealed   boolean default false,
-    is_flagged    boolean default false
+    is_mine       boolean default false,
+    is_flagged    boolean default false,
+    neighbours    int     default 0
 );

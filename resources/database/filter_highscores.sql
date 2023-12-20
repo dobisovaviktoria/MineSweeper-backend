@@ -9,13 +9,19 @@ values ('Player 1', 'Player 1'),
        ('Player 7', 'Player 1')
 returning *;
 
-insert into int_board (player_id, row_count, column_count, score, level)
-VALUES (1, 9, 9, 50, 1),
-       (2, 9, 9, 60, 1),
-       (3, 9, 9, 70, 1),
-       (4, 9, 9, 80, 1),
-       (5, 9, 9, 90, 1),
-       (6, 9, 9, 100, 1)
+insert into int_board (player_id,
+                       row_count,
+                       column_count,
+                       score,
+                       revealed_cell_count,
+                       level,
+                       can_play)
+VALUES (1, 9, 9, 50, 1, false),
+       (2, 9, 9, 60, 1, false),
+       (3, 9, 9, 70, 1, false),
+       (4, 9, 9, 80, 1, false),
+       (5, 9, 9, 90, 1, false),
+       (6, 9, 9, 100, 1, false)
 returning *;
 
 insert into int_game_duration (board_id, duration)
@@ -28,20 +34,14 @@ values (1, 5),
        (3, 11)
 returning *;
 
-insert into int_square (board_id, row_number, column_number, cell_content)
-VALUES (1, 1, 1, 'M'),
-       (1, 2, 2, 'M'),
-       (1, 3, 3, 'M'),
-       (1, 4, 4, 'M'),
-       (1, 5, 5, 'M'),
-       (1, 6, 6, 'M'),
-       (1, 7, 7, 'M'),
-       (1, 8, 8, 'M'),
-       (1, 9, 9, 'M'),
-       (1, 10, 10, 'M'),
-       (1, 11, 11, 'M'),
-       (1, 12, 12, 'M'),
-       (1, 13, 13, 'M')
+insert into int_square (board_id,
+                        row_number,
+                        column_number,
+                        is_revealed,
+                        is_flagged,
+                        is_mine,
+                        neighbours)
+VALUES (1, 1, 1, false, false, false, 0)
 returning *;
 
 -- Get top 5 Players
@@ -66,36 +66,31 @@ order by ib.score desc, board_created_at desc
 WITH TIES;
 
 -- Search by Player name
-select ip.id,
+select ip.id                                         as player_id,
        initcap(ip.first_name)                        as first_name,
        initcap(ip.last_name)                         as last_name,
-       ib.player_id,
+       ib.id                                         as board_id,
        ib.row_count,
        ib.column_count,
        ib.score,
        ib.level,
-       gd.board_id,
-       gd.duration,
        to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at
 from int_player ip
          join int_board ib on ip.id = ib.player_id
-         join int_game_duration gd on ib.id = gd.board_id
-where lower(concat(first_name, ' ', last_name)) like lower('intplayer 3%')
+where lower(concat(first_name, ' ', last_name)) like lower('tam%')
 order by ib.score desc, ib.created_at desc;
 
 
 -- Get Player session
-select ip.id,
+select ip.id                                         as player_id,
        initcap(ip.first_name)                        as first_name,
        initcap(ip.last_name)                         as last_name,
-       ib.player_id,
        ib.row_count,
        ib.column_count,
        ib.score,
        to_char(ib.created_at, 'yyyy/mm/dd HH:MI:SS') as board_created_at,
        i.row_number,
-       i.column_number,
-       i.cell_content
+       i.column_number
 from int_player ip
          join int_board ib on ip.id = ib.player_id
          join int_square i on ib.id = i.board_id
@@ -103,12 +98,14 @@ where ip.id = 1
 order by ib.score desc, ib.created_at desc;
 
 --retrieve board
-select id,
+select id as board_id,
        player_id,
        row_count,
        column_count,
        score,
+       revealed_cell_count,
        level,
+       can_play,
        created_at
 from int_board
 where player_id = 1
@@ -120,9 +117,10 @@ select board_id,
        id as square_id,
        row_number,
        column_number,
-       cell_content,
        is_revealed,
-       is_flagged
+       is_flagged,
+       is_mine,
+       neighbours
 from int_square
 where board_id = 1;
 

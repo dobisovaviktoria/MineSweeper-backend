@@ -81,7 +81,6 @@ public final class DisplayConsoleView {
                     System.out.println(TextConstant.LEADERBOARD_SEARCH_NAME_TEXT + intPlayerName.getFullName());
                     name = false;
                 }
-
             }
             System.out.printf("%-6s | %-20s | %-6s\n", "Score", "Time", "Board Dimension");
 
@@ -89,11 +88,11 @@ public final class DisplayConsoleView {
                 System.out.printf("%-6s | %-20s | %-6s\n",
                         intPlayer.getIntBoard().getScore(),
                         intPlayer.getIntBoard().getCreatedAt(),
-                        intPlayer.getIntBoard().getRowCount() * intPlayer.getIntBoard().getColumnCount()
+                        intPlayer.getIntBoard().getRowCount() + " * " + intPlayer.getIntBoard().getColumnCount()
                 );
             }
         } else {
-            displayNoPlayers();
+            displayNoGames();
         }
 
         System.out.println();
@@ -113,10 +112,10 @@ public final class DisplayConsoleView {
         displayScreenTitle(TextConstant.LEADERBOARD_SCREEN_TITLE);
 
         if (intPlayers != null && !intPlayers.isEmpty()) {
-            System.out.printf("%-30s | %-6s | %-20s | %-18s | %-18s\n", "Name", "Score", "Time", "Board Dimension", "Game Duration");
+            System.out.printf("%-30s | %-6s | %-20s | %-16s | %-18s\n", "Name", "Score", "Time", "Board Dimension", "Game Duration");
 
             for (IntPlayer intPlayer : intPlayers) {
-                System.out.printf("%-30s | %-6s | %-20s | %-18s| %-18s\n",
+                System.out.printf("%-30s | %-6s | %-20s | %-16s | %-18s\n",
                         intPlayer.getFullName(),
                         intPlayer.getIntBoard().getScore(),
                         intPlayer.getIntBoard().getCreatedAt(),
@@ -125,7 +124,7 @@ public final class DisplayConsoleView {
                 );
             }
         } else {
-            displayNoPlayers();
+            displayNoGames();
         }
 
         System.out.println();
@@ -327,6 +326,10 @@ public final class DisplayConsoleView {
 
     public static void displayNoPlayers() {
         System.out.println(TextConstant.NO_PLAYERS);
+    }
+
+    public static void displayNoGames() {
+        System.out.println(TextConstant.NO_GAMES);
     }
 
     public static void lostGame() {
