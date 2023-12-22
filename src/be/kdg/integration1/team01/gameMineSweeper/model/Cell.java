@@ -29,10 +29,6 @@ public class Cell {
         isMine = true;
     }
 
-    public void addNeighbour() {
-        neighbours++;
-    }
-
     public boolean getMine() {
         return isMine;
     }
