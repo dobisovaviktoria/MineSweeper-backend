@@ -4,8 +4,6 @@ import be.kdg.integration1.team01.gameMineSweeper.view.ScreenManager;
 
 public class MineSweeper {
     public static void main(String[] args) {
-//        GameControl gameControl = new GameControl();
-//        gameControl.start();
         ScreenManager screenManager = new ScreenManager();
         screenManager.start();
     }

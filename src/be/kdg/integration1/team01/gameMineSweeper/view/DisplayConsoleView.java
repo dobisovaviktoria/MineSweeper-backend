@@ -261,50 +261,6 @@ public final class DisplayConsoleView {
         System.out.println();
     }
 
-    public static void displayMineSweeperBoard(Cell[][] cells, int mineCount, int revealCount, IntPlayer intPlayer) {
-
-        /*
-         * Get grid size from cells.length
-         * */
-        int gridSize = cells.length;
-
-        /*
-         * Print numbers at the top
-         * */
-        System.out.print(Utility.padRight("", 4, " "));
-        for (int number = 0; number < gridSize; number++) {
-            System.out.printf(Utility.padRight((number + 1) + "", 5, " "));
-        }
-        System.out.println();
-
-        /*
-         * Print cells value
-         * */
-        for (int row = 0; row < gridSize; row++) {
-            System.out.printf(Utility.padRight((row + 1) + "", 3, " "));
-            for (int column = 0; column < gridSize; column++) {
-                System.out.printf(Utility.padRight(cells[row][column].toString(), 5, " "));
-            }
-            System.out.println();
-        }
-
-        for (int i = 0; i < gridSize; i++) {
-            System.out.printf("%-7s", "-");
-        }
-
-        System.out.println();
-
-        displayMineAndRevealCount(mineCount, revealCount, gridSize * gridSize);
-
-        displayScore(intPlayer);
-
-        for (int i = 0; i < gridSize; i++) {
-            System.out.printf("%-5s", "-");
-        }
-
-        System.out.println();
-    }
-
     public static void displayAskUserRowNumber() {
         System.out.println(TextConstant.ENTER_ROW_NUMBER);
     }

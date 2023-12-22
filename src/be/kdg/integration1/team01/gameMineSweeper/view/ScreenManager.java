@@ -44,7 +44,6 @@ public class ScreenManager {
      * Play game.
      * When the user choose Game board screen
      * then the game start from here
-     * and display the game board
      */
     public void playGame() {
         startTime = Utility.getCurrentTime();
@@ -248,13 +247,6 @@ public class ScreenManager {
         }
     }
 
-    /**
-     * Switch screen.
-     * This method filters the screen and display
-     * the one that intPlayer chose.
-     *
-     * @param userInputOption the screen name
-     */
     public ScreenName switchScreen(String userInputOption) {
         ScreenName screenName = ScreenName.valueOfLabel(userInputOption);
         return handleSwitchScreen(screenName);
@@ -433,9 +425,8 @@ public class ScreenManager {
     }
 
     /**
-     * Gets intPlayer information.
-     * Get the input information from the intPlayer
-     * If the input is empty then generate a name
+     * Gets Player information.
+     * Get the input information from the Player
      */
     public void getPlayerInformation() {
         keyboard.nextLine();
